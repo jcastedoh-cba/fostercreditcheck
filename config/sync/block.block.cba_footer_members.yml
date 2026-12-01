@@ -1,0 +1,25 @@
+uuid: e0aaea87-aef7-43c0-ad45-dc150800283c
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer_members
+  module:
+    - system
+  theme:
+    - cba
+id: cba_footer_members
+theme: cba
+region: footer_members
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer_members'
+settings:
+  id: 'system_menu_block:footer_members'
+  label: 'Policies and Notifications'
+  label_display: '1'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

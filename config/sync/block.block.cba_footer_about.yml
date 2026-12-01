@@ -1,0 +1,25 @@
+uuid: 3ed893c2-fa97-4177-a602-faf3a5a7348d
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer_about
+  module:
+    - system
+  theme:
+    - cba
+id: cba_footer_about
+theme: cba
+region: footer_about
+weight: 0
+provider: null
+plugin: 'system_menu_block:footer_about'
+settings:
+  id: 'system_menu_block:footer_about'
+  label: 'CBA Websites'
+  label_display: '1'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

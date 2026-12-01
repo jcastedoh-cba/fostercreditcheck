@@ -1,0 +1,23 @@
+uuid: 765f9e0c-a74e-48f9-ae41-d76f2480f086
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000015'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_disclaimer
+theme: cba
+region: footer_bottom
+weight: -10
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000015'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000015'
+  label: 'Foster Credit Check disclaimer'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,23 @@
+uuid: 42399fd4-1bf7-42f2-ab1e-ccdae8c25302
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000017'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_seal
+theme: cba
+region: footer_seal
+weight: 0
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000017'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000017'
+  label: 'CBA transparency seal'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

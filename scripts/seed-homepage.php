@@ -218,3 +218,5 @@ $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_se
 if ($search?->status()) {
   $search->getPlugin()->updateIndex();
 }
+
+require __DIR__ . '/seed-footer.php';

@@ -1,0 +1,23 @@
+uuid: f96c66e7-900b-47eb-8337-82405bd012b9
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000012'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_mission
+theme: cba
+region: footer_about
+weight: 5
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000012'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000012'
+  label: 'CBA mission'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }
