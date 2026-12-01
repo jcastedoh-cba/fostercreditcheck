@@ -10,3 +10,11 @@ public_footer:
       css/public-footer.css: {}
   dependencies:
     - cba/global
+back_to_top:
+  css:
+    theme:
+      css/back-to-top.css: {}
+  js:
+    js/back-to-top.js: {}
+  dependencies:
+    - back_to_top/back_to_top_js

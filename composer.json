@@ -12,6 +12,7 @@
         "chi-teck/drupal-code-generator": "^4@alpha",
         "composer/installers": "^2.0",
         "drupal/admin_toolbar": "^3.6",
+        "drupal/back_to_top": "^3.0",
         "drupal/block_class": "^4.0",
         "drupal/bootstrap": "^5.0",
         "drupal/config_split": "^2.0",

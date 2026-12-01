@@ -35,3 +35,13 @@ function foster_homepage_page_attachments(array &$attachments): void {
     $attachments['#attached']['library'][] = 'foster_homepage/public_footer';
   }
 }
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function foster_homepage_page_attachments_alter(array &$attachments): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'cba'
+    && in_array('back_to_top/back_to_top_js', $attachments['#attached']['library'] ?? [], TRUE)) {
+    $attachments['#attached']['library'][] = 'foster_homepage/back_to_top';
+  }
+}
