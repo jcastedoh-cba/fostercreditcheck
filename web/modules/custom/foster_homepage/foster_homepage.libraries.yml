@@ -4,3 +4,9 @@ public_header:
       css/public-header.css: {}
   dependencies:
     - cba/global
+public_footer:
+  css:
+    theme:
+      css/public-footer.css: {}
+  dependencies:
+    - cba/global

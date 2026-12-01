@@ -32,5 +32,6 @@ function foster_homepage_theme(): array {
 function foster_homepage_page_attachments(array &$attachments): void {
   if (\Drupal::theme()->getActiveTheme()->getName() === 'cba') {
     $attachments['#attached']['library'][] = 'foster_homepage/public_header';
+    $attachments['#attached']['library'][] = 'foster_homepage/public_footer';
   }
 }

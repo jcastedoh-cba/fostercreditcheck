@@ -10,7 +10,7 @@ dependencies:
     - cba
 id: cba_footer_mission
 theme: cba
-region: footer_about
+region: footer_contact
 weight: 5
 provider: null
 plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000012'

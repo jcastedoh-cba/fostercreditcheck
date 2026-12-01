@@ -84,7 +84,7 @@ $footer_blocks = [
 <p class="cba-footer-brand"><img src="/themes/custom/cba/assets/images/cba-footer-logo.png" alt="Credit Builders Alliance"></p>
 HTML
   ],
-  'mission' => [12, 'footer_about', 5, 'CBA mission', '0', <<<'HTML'
+  'mission' => [12, 'footer_contact', 5, 'CBA mission', '0', <<<'HTML'
 <p>Credit Builders Alliance is a national nonprofit network that helps community organizations connect people with poor or limited credit to the financial mainstream by building credit.</p>
 HTML
   ],
@@ -106,8 +106,8 @@ HTML
 <p>© 2026 CBA - Foster Credit Check. All Rights Reserved.</p>
 HTML
   ],
-  'seal' => [17, 'footer_seal', 0, 'CBA transparency seal', '0', <<<'HTML'
-<p class="cba-footer-seal"><a href="https://www.guidestar.org/profile/shared/9452690c-5a28-490b-b52d-de3b3fffa034"><img src="/modules/custom/foster_homepage/assets/cba-transparency-seal.svg" alt="Candid transparency seal for Credit Builders Alliance" width="108" height="108" loading="lazy"></a></p>
+  'sponsor' => [18, 'footer_brand', -10, 'Footer sponsor acknowledgment', '0', <<<'HTML'
+<p class="foster-footer-sponsor"><span>Support provided by:</span><img src="/modules/custom/foster_homepage/assets/experian-logo.png" alt="Experian" width="438" height="150" loading="lazy"></p>
 HTML
   ],
 ];
