@@ -20,6 +20,7 @@ function foster_homepage_theme(): array {
       'variables' => [
         'slides' => [],
         'heading' => '',
+        'introduction' => [],
         'hero' => FALSE,
       ],
     ],

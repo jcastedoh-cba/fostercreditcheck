@@ -3,16 +3,26 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.slideshow.field_body
     - field.field.paragraph.slideshow.field_heading
     - field.field.paragraph.slideshow.field_item
     - paragraphs.paragraphs_type.slideshow
   module:
     - paragraphs
+    - text
 id: paragraph.slideshow.default
 targetEntityType: paragraph
 bundle: slideshow
 mode: default
 content:
+  field_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
   field_heading:
     type: string_textfield
     weight: 0
@@ -23,7 +33,7 @@ content:
     third_party_settings: {  }
   field_item:
     type: paragraphs
-    weight: 1
+    weight: 2
     region: content
     settings:
       title: Paragraph

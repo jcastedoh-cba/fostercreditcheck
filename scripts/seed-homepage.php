@@ -54,44 +54,10 @@ if (!$existing) {
   ]);
   $media->save();
 
-  $item = static function (string $title, string $body, ?array $link = NULL): Paragraph {
-    $values = [
-      'type' => 'item',
-      'field_heading' => $title,
-      'field_body' => ['value' => '<p>' . $body . '</p>', 'format' => 'basic_html'],
-    ];
-    if ($link) {
-      $values['field_cta'] = ['uri' => $link[0], 'title' => $link[1]];
-    }
-    return Paragraph::create($values);
-  };
-  $section = static function (string $type, array $items, array $values = []): Paragraph {
-    return Paragraph::create([
-      'type' => $type,
-      'field_item' => array_map(static fn (Paragraph $item): array => ['entity' => $item], $items),
-    ] + $values);
-  };
-
-  $hero = $item('Foster Credit Check', 'Helping you navigate the federal credit check mandate for youth in foster care.');
-  $hero->set('field_media', ['target_id' => $media->id()]);
-
-  $intro = $section('rich_text', [
-    $item('Start with a credit report review', 'Credit checks can help caseworkers spot errors and possible identity theft before young people leave foster care. How to request a report depends on the young person’s age and your agency’s arrangements.', ['internal:/credit-check-steps', 'Review the credit check steps']),
+  $hero = Paragraph::create([
+    'type' => 'item',
+    'field_media' => ['target_id' => $media->id()],
   ]);
-  $ages = $section('accordion', [
-    $item('Under 14 years old', 'Ask your agency how it handles requests for younger children and where to get help if you suspect identity theft.'),
-    $item('Ages 14 to 17', 'Start with your agency’s process. The credit reporting agencies have channels for authorized child welfare staff.', ['internal:/connect-with-cras', 'Connect with the credit bureaus']),
-    $item('Age 18 and older', 'Young adults can request their own credit reports. A caseworker can help them review the results and identify next steps.', ['https://www.annualcreditreport.com/', 'Request a credit report']),
-  ]);
-  $steps = $section('slideshow', [
-    $item('Review', 'Discuss the sections of the credit report together and flag entries that do not look familiar.', ['internal:/credit-check-steps', 'Credit report review']),
-    $item('Inventory', 'Keep a list of incorrect or disputed items so you can track each one.', [$public_site . '/wp-content/uploads/2022/12/Dispute-log.pdf', 'Download the dispute log (PDF)']),
-    $item('Identify', 'Determine whether the issue appears to be a reporting error or a sign of identity theft.', ['internal:/identity-theft', 'Identity theft resources']),
-    $item('Work with the young person', 'Help them dispute inaccurate information and follow up on any suspected identity theft.', ['internal:/disputes', 'Dispute an error']),
-  ], ['field_heading' => 'What if there’s a problem?']);
-  $resources = $section('hero_banner', [
-    $item('Resources for caseworkers and young people', 'Find credit education tools, guidance on protecting credit, and resources for young people preparing for adulthood.', ['internal:/resources', 'Explore resources']),
-  ], ['field_banner_background' => 'blue']);
 
   $homepage = Node::create([
     'type' => 'page',
@@ -101,7 +67,6 @@ if (!$existing) {
     'uid' => 1,
     'path' => ['alias' => '/home', 'pathauto' => 0],
     'field_home_hero' => ['entity' => $hero],
-    'field_content_sections' => array_map(static fn (Paragraph $section): array => ['entity' => $section], [$intro, $ages, $steps, $resources]),
   ]);
   $homepage->save();
   $site_config->set('page.front', '/home')->save();
@@ -205,47 +170,6 @@ foreach ($pending_pages as $uuid => [$title, $alias]) {
 $local_guide_links = [];
 foreach ($navigation['main'] as [, $uri]) {
   $local_guide_links[$public_site . substr($uri, strlen('internal:')) . '/'] = $uri;
-}
-
-// Update existing homepage links while preserving the original revisions.
-if ($existing) {
-  $homepage = reset($existing);
-  $homepage_changed = FALSE;
-  foreach ($homepage->get('field_content_sections') as $section_reference) {
-    $section = $section_reference->entity;
-    if (!$section?->hasField('field_item')) {
-      continue;
-    }
-
-    $section_changed = FALSE;
-    foreach ($section->get('field_item') as $item_reference) {
-      $item = $item_reference->entity;
-      $cta = $item?->hasField('field_cta') ? $item->get('field_cta')->first() : NULL;
-      $local_uri = $local_guide_links[$cta?->uri ?? ''] ?? NULL;
-      if ($local_uri === NULL) {
-        continue;
-      }
-
-      $cta->set('uri', $local_uri);
-      $item->setNewRevision(TRUE);
-      $item->save();
-      $item_reference->target_revision_id = $item->getRevisionId();
-      $section_changed = TRUE;
-    }
-
-    if ($section_changed) {
-      $section->setNewRevision(TRUE);
-      $section->save();
-      $section_reference->target_revision_id = $section->getRevisionId();
-      $homepage_changed = TRUE;
-    }
-  }
-
-  if ($homepage_changed) {
-    $homepage->setNewRevision(TRUE);
-    $homepage->setRevisionLogMessage('Point homepage guide links to local pages.');
-    $homepage->save();
-  }
 }
 
 $menu_links = \Drupal::entityTypeManager()->getStorage('menu_link_content');

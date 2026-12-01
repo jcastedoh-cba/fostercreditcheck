@@ -69,10 +69,14 @@ final class CbaCarouselFormatter extends EntityReferenceRevisionsEntityFormatter
 
     $host = $items->getEntity();
     $hero = (bool) $this->getSetting('hero');
+    $introduction = !$hero && $host->hasField('field_body') && !$host->get('field_body')->isEmpty()
+      ? $host->get('field_body')->view(['label' => 'hidden'])
+      : [];
     $build = $slides ? [[
       '#theme' => 'foster_homepage_carousel',
       '#slides' => $slides,
       '#heading' => !$hero && $host->hasField('field_heading') ? $host->get('field_heading')->value : '',
+      '#introduction' => $introduction,
       '#hero' => $hero,
       '#attached' => ['library' => ['cba/site-features']],
     ]] : [];

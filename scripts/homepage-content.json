@@ -1,0 +1,85 @@
+{
+    "hero": {
+        "heading": "FOSTER CREDIT CHECK",
+        "body": "<p>Helping you navigate the Federal Credit Check Mandate<br> for Youth in Foster Care</p>"
+    },
+    "requirement": {
+        "heading": "WHAT IS THE REQUIREMENT?",
+        "body": "<p>The <a href=\"https://www.congress.gov/112/plaws/publ34/PLAW-112publ34.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><b>Child and Family Services Improvement and Innovation Act of 2011</b></a> (Public Law No. 112-34) requires all state child welfare agencies to ensure that youth in foster care who are<b> </b>16 and older receive a free copy of any credit reports <b>annually</b> and get assistance in interpreting and resolving any inaccuracies on reports. In 2014, the Preventing Sex Trafficking and Strengthening Families Act (PL 113-183) was enacted that <b>lowered the age to 14</b>.</p>\n<p>To comply with this law, child welfare agencies have arrangements with the three nationwide credit bureaus, <strong>Experian, Equifax, and TransUnion.</strong> Caseworkers can request the information online for an individual youth or they can make a batch request to pull the reports for multiple foster youth at the same time. <br> </p>\n<h3>WHY THIS PROVISION?</h3>\n<p>Youth in foster care are vulnerable to credit errors due to inaccurate reporting, identity theft, and because many people have access to their personal information as they move from one place to the next. These errors present major barriers for youth when transitioning out of the foster care system and into adulthood.</p>"
+    },
+    "access": {
+        "heading": "HOW DO I ACCESS CREDIT REPORTS?",
+        "body": "<p>Depending on the age of the youth, the process for accessing credit reports varies. See below for details on how to obtain a credit report.</p>"
+    },
+    "ages": [
+        {
+            "heading": "Under 14 years old",
+            "body": "<p>Reports can be requested electronically from each credit bureau. Start by <a href=\"/connect-with-cras\" title=\"connecting with the Credit Reporting Agencies\">connecting with the Credit Reporting Agencies</a>.</p>"
+        },
+        {
+            "heading": "14-17 years of age",
+            "body": "<p>Check with your county! As a result of the federal credit check mandate, the credit reporting agencies created specific channels to enable Child Welfare Agencies to access reports electronically for youth in care. For more information:<br><a href=\"https://files.consumerfinance.gov/f/documents/cfpb_adult-fin-ed_help-youth-in-foster-care-start-and-maintain-good-credit.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Steps on how to check if your county has access to credit check sites with the bureaus.</a></p>"
+        },
+        {
+            "heading": "18 years and older",
+            "body": "<p>For youth still in care, caseworkers can request. Otherwise, youth can<a href=\"https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-copy-of-my-credit-reports-en-5/\" target=\"_blank\" rel=\"noopener noreferrer\"> request their own credit report</a> through <a href=\"http://www.annualcreditreport.com\" target=\"_blank\" rel=\"noopener noreferrer\">www.annualcreditreport.com</a>. Additionally, <a href=\"http://www.experian.com/go\" target=\"_blank\" rel=\"noopener noreferrer\">Experian Go</a> is available to assist with establishing credit and pulling a credit score.</p>"
+        }
+    ],
+    "report": {
+        "heading": "WHAT'S ON A CREDIT REPORT?",
+        "cards": [
+            "PERSONAL IDENTIFYING INFORMATION (PII)",
+            "CREDIT HISTORY",
+            "PUBLIC RECORDS",
+            "INQUIRIES"
+        ],
+        "link": {
+            "label": "LEARN MORE ABOUT THE REPORT",
+            "url": "/credit-check-steps",
+            "new_tab": false
+        }
+    },
+    "problem": {
+        "heading": "WHAT IF THERE'S A PROBLEM?",
+        "body": "<p>What should I do if there is an error on a credit report or evidence of identity theft for a youth in foster care?</p>",
+        "steps": [
+            {
+                "label": "STEP 1",
+                "heading": "REVIEW",
+                "body": "<p>Review credit report in detail. Discuss each section and what the information means. For more information click <a href=\"/credit-check-steps\" title=\"Review Credit Report in Detail Information\">here</a>.</p>"
+            },
+            {
+                "label": "STEP 2",
+                "heading": "INVENTORY",
+                "body": "<p>Inventory all and any inaccurate information. You can find a credit report dispute log <a href=\"https://www.fostercreditcheck.org/wp-content/uploads/2022/12/Dispute-log.pdf\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Dispute Log PDF\">here</a>.</p>"
+            },
+            {
+                "label": "STEP 3",
+                "heading": "IDENTIFY",
+                "body": "<p>Identify if inaccurate accounts/information are a result of <a href=\"/disputes\">simple errors</a> or signs of <a href=\"/identity-theft\">identity theft</a></p>"
+            },
+            {
+                "label": "STEP 4",
+                "heading": "WORK",
+                "body": "<p>Work with the youth to either dispute errors or resolve identity theft</p>"
+            }
+        ]
+    },
+    "actions": [
+        {
+            "label": "IDENTITY THEFT",
+            "url": "/identity-theft",
+            "new_tab": false
+        },
+        {
+            "label": "DISPUTE",
+            "url": "/disputes",
+            "new_tab": false
+        }
+    ],
+    "follow_up": "<p>Additional resources from the Consumer Financial Protection Bureau (CFPB) can be found <a href=\"https://www.consumerfinance.gov/ask-cfpb/im-a-caseworker-for-a-youth-in-foster-care-what-should-i-do-if-there-is-an-error-on-a-credit-report-or-evidence-of-identity-theft-for-a-youth-in-foster-care-en-1869/\" title=\"Ask a caseworker\">here</a>.</p>",
+    "testimonial": {
+        "quote": "<p>Young people need to understand credit and how a good credit score can help them in their transition to adulthood. Caseworkers, volunteers, and mentors can provide the education and support that young people need to make credit work for them, and to avoid credit and identity theft problems in the future.</p>",
+        "credit": "<p><em>Jennifer Miller</em><br> <em>ChildFocus</em></p>"
+    }
+}

@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.paragraph.slideshow.field_body
     - field.field.paragraph.slideshow.field_heading
     - field.field.paragraph.slideshow.field_item
     - paragraphs.paragraphs_type.slideshow
@@ -17,12 +18,13 @@ content:
     type: foster_carousel
     label: hidden
     settings:
-      hero: false
       view_mode: default
-      link: false
+      link: ''
+      hero: false
     third_party_settings: {  }
     weight: 0
     region: content
 hidden:
+  field_body: true
   field_heading: true
   search_api_excerpt: true

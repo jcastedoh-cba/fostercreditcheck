@@ -1,6 +1,9 @@
 {% if heading %}
   <h2 class="cba-item__heading">{{ heading }}</h2>
 {% endif %}
+{% if introduction %}
+  {{ introduction }}
+{% endif %}
 <section class="cba-slider" aria-label="{{ heading ?: 'Foster Credit Check'|t }}"{% if not hero %} aria-roledescription="{{ 'carousel'|t }}" data-cba-slider data-autoplay="false"{% endif %}>
   <div class="cba-slider__slides">
     {% for slide in slides %}
