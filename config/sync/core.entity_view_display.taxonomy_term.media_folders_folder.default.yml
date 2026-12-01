@@ -1,0 +1,25 @@
+uuid: a9048270-c226-40c6-a616-f9794820eb00
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.media_folders_folder
+  module:
+    - text
+_core:
+  default_config_hash: FgYJROUUrnNbVmGTHxeeLkxYpDKLpkF6tIuUujz3kAs
+id: taxonomy_term.media_folders_folder.default
+targetEntityType: taxonomy_term
+bundle: media_folders_folder
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

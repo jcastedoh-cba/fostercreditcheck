@@ -1,0 +1,11 @@
+uuid: 3ec85f2c-3a26-45be-857b-61d44abfe890
+langcode: en
+status: true
+dependencies:
+  module:
+    - entityqueue
+id: entity_subqueue.token
+label: Token
+description: null
+targetEntityType: entity_subqueue
+cache: true

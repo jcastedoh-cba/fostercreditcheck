@@ -12,15 +12,12 @@
         "aws/aws-sdk-php": "^3.377",
         "chi-teck/drupal-code-generator": "^4@alpha",
         "composer/installers": "^2.0",
-        "cweagans/composer-patches": "^2.0",
         "dompdf/dompdf": "^3.1",
         "drupal/address": "^2.0",
         "drupal/admin_toolbar": "^3.6",
         "drupal/better_exposed_filters": "^7.1",
         "drupal/block_class": "^4.0",
         "drupal/bootstrap": "^5.0",
-        "drupal/commerce": "^3.2",
-        "drupal/commerce_paypal": "^2.1",
         "drupal/config_split": "^2.0",
         "drupal/content_lock": "^3.0",
         "drupal/core-composer-scaffold": "^11",
@@ -35,9 +32,7 @@
         "drupal/extlink": "^3.0",
         "drupal/facets": "^3.0",
         "drupal/field_group": "^4.0",
-        "drupal/force_password_change": "^2.0",
         "drupal/google_tag": "^2.0",
-        "drupal/honeypot": "^2.2",
         "drupal/kint": "^2.3",
         "drupal/masquerade": "^2.2",
         "drupal/media_folders": "^1.0",
@@ -45,7 +40,6 @@
         "drupal/migrate_plus": "^6.0",
         "drupal/migrate_tools": "^6.1",
         "drupal/paragraphs": "^1.21",
-        "drupal/password_policy": "^4.0",
         "drupal/pathauto": "^1.14",
         "drupal/redirect": "^1.12",
         "drupal/reroute_email": "^2.3@RC",
@@ -56,17 +50,12 @@
         "drupal/shield": "^1.8",
         "drupal/simple_sitemap": "^4.2",
         "drupal/simple_styleguide": "^2.0",
-        "drupal/styleguide": "^2.2",
-        "drupal/tb_megamenu": "^1.10",
         "drupal/token_or": "^2.3",
         "drupal/twig_tweak": "^3.4",
         "drupal/ultimate_cron": "^2.0@beta",
         "drupal/views_data_export": "^1.8",
         "drupal/viewsreference": "^2.0@beta",
-        "drupal/webform": "^6.2",
-        "drupal/zoom_video": "^1.4",
-        "drush/drush": "^13.7",
-        "wikimedia/composer-merge-plugin": "^2.1"
+        "drush/drush": "^13.7"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -76,13 +65,11 @@
     "config": {
         "allow-plugins": {
             "composer/installers": true,
-            "cweagans/composer-patches": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/core-composer-scaffold": true,
             "drupal/core-project-message": true,
             "php-http/discovery": true,
             "phpstan/extension-installer": true,
-            "wikimedia/composer-merge-plugin": true,
             "symfony/runtime": true
         },
         "sort-packages": true
@@ -91,11 +78,6 @@
         "drupal-scaffold": {
             "locations": {
                 "web-root": "web/"
-            }
-        },
-        "patches": {
-            "drupal/tb_megamenu": {
-                "PHP 8.4 explicit nullable saveError parameters": "patches/tb_megamenu-php84-nullable-types.patch"
             }
         },
         "installer-paths": {
@@ -125,11 +107,6 @@
             ],
             "web/themes/custom/{$name}": [
                 "type:drupal-custom-theme"
-            ]
-        },
-        "merge-plugin": {
-            "include": [
-                "web/modules/contrib/webform/composer.libraries.json"
             ]
         },
         "drupal-core-project-message": {
