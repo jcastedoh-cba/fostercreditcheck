@@ -54,6 +54,18 @@
   min-width: 0;
 }
 
+.cba-footer--main #block-cba-footer-mission,
+.cba-footer--main #block-cba-footer-disclaimer {
+  margin: 0 auto;
+  text-align: center;
+  width: 80%;
+}
+
+/* Existing disclaimer blocks store their previous alignment inline. */
+.cba-footer--main #block-cba-footer-disclaimer p {
+  text-align: inherit !important;
+}
+
 .cba-footer--main #block-cba-footer-mission p:last-child {
   margin-bottom: 0;
 }
