@@ -2,9 +2,10 @@
 
 /**
  * @file
- * Adds the initial Foster Credit Check homepage and navigation.
+ * Adds the initial Foster Credit Check pages and navigation.
  */
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\File\FileExists;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\media\Entity\Media;
@@ -104,35 +105,88 @@ if (!$existing) {
   ]);
   $homepage->save();
   $site_config->set('page.front', '/home')->save();
-  $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');
-  if ($search?->status()) {
-    $search->getPlugin()->updateIndex();
+}
+
+$guides = [
+  'credit-check-steps' => [
+    'Credit Report Review',
+    'The guide explains how to read a minor’s credit report. It covers personal details, account history, public records, and credit inquiries.',
+    'Use the original guide to identify unfamiliar accounts, spot errors, and find links for disputing information or getting identity theft help.',
+  ],
+  'identity-theft' => [
+    'Identity Theft',
+    'The guide covers signs that someone may have used a young person’s identity or credit accounts without permission.',
+    'The original guide brings together reporting resources, dispute information, fraud alerts, credit freezes, and privacy tips for handling sensitive documents.',
+  ],
+  'disputes' => [
+    'Disputes',
+    'The disputes guide helps caseworkers and young people find the right process when a credit report contains incorrect information.',
+    'The original guide links to sample dispute letters, explains which documents may be needed, and lists credit bureau contacts for disputes involving minors and young adults.',
+  ],
+  'credit-freezes' => [
+    'Credit Freezes',
+    'A credit freeze limits access to a credit report. This guide introduces freezes and where to find instructions for placing or lifting one.',
+    'The original guide organizes Equifax, Experian, and TransUnion resources by age group so caseworkers and young adults can find the relevant instructions.',
+  ],
+  'resources' => [
+    'Resources',
+    'Browse resources for caseworkers and young people in foster care, including credit education, identity protection, and tools for reviewing credit reports.',
+    'The original resource directory includes the CBA toolkit, materials from public agencies, and links to credit education for young people preparing for adulthood.',
+  ],
+  'connect-with-cras' => [
+    'Connect with the Credit Bureaus',
+    'This guide connects child welfare staff with Equifax, Experian, and TransUnion for questions about foster youth credit reports.',
+    'The original guide lists the bureau contacts and covers agency arrangements, caseworker access, and options for sending individual or batch requests.',
+  ],
+];
+
+$aliases = \Drupal::service('path_alias.manager');
+$sequence = 1;
+foreach ($guides as $slug => [$title, $overview, $contents]) {
+  $uuid = sprintf('a8bfe5d1-7432-42a8-ad81-%012d', $sequence++);
+  $alias = '/' . $slug;
+  if ($node_storage->loadByProperties(['uuid' => $uuid]) || $aliases->getPathByAlias($alias) !== $alias) {
+    continue;
   }
+  $source = Html::escape($public_site . $alias . '/');
+  $body = '<p>' . Html::escape($overview) . '</p>'
+    . '<p>' . Html::escape($contents) . '</p>'
+    . '<p><a href="' . $source . '">Read the full Foster Credit Check guide</a></p>';
+  Node::create([
+    'type' => 'page',
+    'uuid' => $uuid,
+    'title' => $title,
+    'status' => TRUE,
+    'uid' => 1,
+    'path' => ['alias' => $alias, 'pathauto' => 0],
+    'body' => ['value' => $body, 'format' => 'basic_html'],
+  ])->save();
 }
 
 $navigation = [
   'main' => [
-    ['Credit Report Review', $public_site . '/credit-check-steps/'],
-    ['Identity Theft', $public_site . '/identity-theft/'],
-    ['Disputes', $public_site . '/disputes/'],
-    ['Credit Freezes', $public_site . '/credit-freezes/'],
-    ['Resources', $public_site . '/resources/'],
-    ['Connect with the Credit Bureaus', $public_site . '/connect-with-cras/'],
+    1 => ['Credit Report Review', $public_site . '/credit-check-steps/', 0],
+    2 => ['Identity Theft', $public_site . '/identity-theft/', 1],
+    3 => ['Disputes', $public_site . '/disputes/', 2],
+    4 => ['Credit Freezes', $public_site . '/credit-freezes/', 3],
+    5 => ['Resources', $public_site . '/resources/', 4],
+    6 => ['Connect with the Credit Bureaus', $public_site . '/connect-with-cras/', 5],
   ],
   'utility-menu' => [
-    ['Credit Builders Alliance', 'https://creditbuildersalliance.org/'],
-    ['Training Institute', 'https://cbatraininginstitute.org/'],
-    ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/'],
-    ['Rent Reporting Center', 'https://rentreportingcenter.org/'],
-    ['LinkedIn', 'https://www.linkedin.com/company/creditbuildersalliance'],
+    7 => ['Credit Builders Alliance', 'https://creditbuildersalliance.org/', 0],
+    9 => ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/', 2],
+    10 => ['Rent Reporting Center', 'https://rentreportingcenter.org/', 3],
+    12 => ['Find a Member', 'https://www.creditbuildersalliance.org/find-a-member', 4],
+    13 => ['Pay Your Invoice', 'https://creditbuildersalliance.org/pay-your-invoice/', 5],
+    14 => ['Marketplace', 'https://creditbuildersalliance.org/cba-marketplace/', 6],
   ],
 ];
 
 $menu_links = \Drupal::entityTypeManager()->getStorage('menu_link_content');
-$sequence = 1;
+$menu_uuid = static fn (int $id): string => sprintf('fc52f21b-9356-4810-8d96-%012d', $id);
 foreach ($navigation as $menu => $links) {
-  foreach ($links as $weight => [$title, $uri]) {
-    $uuid = sprintf('fc52f21b-9356-4810-8d96-%012d', $sequence++);
+  foreach ($links as $id => [$title, $uri, $weight]) {
+    $uuid = $menu_uuid($id);
     if (!$menu_links->loadByProperties(['uuid' => $uuid, 'menu_name' => $menu])) {
       MenuLinkContent::create([
         'uuid' => $uuid,
@@ -143,4 +197,21 @@ foreach ($navigation as $menu => $links) {
       ])->save();
     }
   }
+}
+
+// Retire only the original seeded links replaced by the shared utility bar.
+foreach ([
+  8 => ['Training Institute', 'https://cbatraininginstitute.org/'],
+  11 => ['LinkedIn', 'https://www.linkedin.com/company/creditbuildersalliance'],
+] as $id => [$title, $uri]) {
+  $links = $menu_links->loadByProperties(['uuid' => $menu_uuid($id), 'menu_name' => 'utility-menu']);
+  $link = reset($links);
+  if ($link && $link->isEnabled() && $link->label() === $title && $link->get('link')->uri === $uri) {
+    $link->set('enabled', FALSE)->save();
+  }
+}
+
+$search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');
+if ($search?->status()) {
+  $search->getPlugin()->updateIndex();
 }
