@@ -5,3 +5,17 @@ field.formatter.settings.foster_carousel:
     hero:
       type: boolean
       label: 'Render the page hero'
+
+block.settings.foster_site_alert:
+  type: block_settings
+  label: 'Foster site alert settings'
+  mapping:
+    message:
+      type: text
+      label: 'Announcement message'
+    link_label:
+      type: label
+      label: 'Link label'
+    link_destination:
+      type: string
+      label: 'Link destination'

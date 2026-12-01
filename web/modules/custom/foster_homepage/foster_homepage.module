@@ -10,6 +10,12 @@
  */
 function foster_homepage_theme(): array {
   return [
+    'foster_homepage_site_alert' => [
+      'variables' => [
+        'message' => '',
+        'link' => [],
+      ],
+    ],
     'foster_homepage_carousel' => [
       'variables' => [
         'slides' => [],
