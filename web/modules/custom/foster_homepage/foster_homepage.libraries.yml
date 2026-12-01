@@ -1,0 +1,6 @@
+public_header:
+  css:
+    theme:
+      css/public-header.css: {}
+  dependencies:
+    - cba/global

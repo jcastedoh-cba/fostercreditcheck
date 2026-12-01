@@ -1,0 +1,4 @@
+.cba-header .cba-header__actions,
+.cba-header [data-cba-mobile-actions] {
+  display: none;
+}
