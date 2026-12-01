@@ -23,10 +23,10 @@ $footer_menus = [
   'footer_members' => [
     'label' => 'Policies and Notifications',
     'links' => [
-      5 => ['Privacy Policy', 'https://www.fostercreditcheck.org/privacy-policy-2/'],
+      5 => ['Privacy Policy', 'internal:/privacy-policy-2'],
       6 => ['Data Security Commitment', 'https://www.creditbuildersalliance.org/about-cba/data-security-commitment/'],
-      7 => ['Resources', 'https://www.fostercreditcheck.org/resources/'],
-      8 => ['CBA Newsletter Signup', 'https://www.fostercreditcheck.org/newsletter/'],
+      7 => ['Resources', 'internal:/resources'],
+      8 => ['CBA Newsletter Signup', 'internal:/newsletter'],
     ],
   ],
 ];
@@ -57,7 +57,9 @@ foreach ($footer_menus as $menu_id => $menu) {
   $weight = 0;
   foreach ($menu['links'] as $id => [$title, $uri]) {
     $uuid = $footer_uuid($id);
-    if (!$footer_link_storage->loadByProperties(['uuid' => $uuid])) {
+    $existing_links = $footer_link_storage->loadByProperties(['uuid' => $uuid]);
+    $link = reset($existing_links);
+    if (!$link) {
       MenuLinkContent::create([
         'uuid' => $uuid,
         'title' => $title,
@@ -65,6 +67,10 @@ foreach ($footer_menus as $menu_id => $menu) {
         'link' => ['uri' => $uri],
         'weight' => $weight,
       ])->save();
+    }
+    elseif (str_starts_with($uri, 'internal:') && $link->get('link')->uri === 'https://www.fostercreditcheck.org' . substr($uri, strlen('internal:')) . '/') {
+      $link->get('link')->first()->set('uri', $uri);
+      $link->save();
     }
     $weight++;
   }
@@ -91,7 +97,7 @@ HTML
   'contact' => [13, 'footer_contact', 0, 'Contact', '1', <<<'HTML'
 <p><strong>Credit Builders Alliance<sup>®</sup></strong><br>1701 K Street NW, Suite 1000<br>Washington, DC 20006</p>
 <p><a href="tel:+12027309390">202-730-9390</a><br><a href="mailto:info@creditbuildersalliance.org">info@creditbuildersalliance.org</a></p>
-<p><a href="https://www.fostercreditcheck.org/feedback/">Feedback</a></p>
+<p><a href="/feedback">Feedback</a></p>
 HTML
   ],
   'social' => [14, 'footer_social', 0, 'Footer social links', '0', <<<'HTML'
@@ -113,9 +119,11 @@ HTML
 ];
 
 $footer_content_storage = $footer_entities->getStorage('block_content');
-foreach ($footer_blocks as [$id, , , $label, , $body]) {
+foreach ($footer_blocks as $block_id => [$id, , , $label, , $body]) {
   $uuid = $footer_uuid($id);
-  if (!$footer_content_storage->loadByProperties(['uuid' => $uuid])) {
+  $existing_blocks = $footer_content_storage->loadByProperties(['uuid' => $uuid]);
+  $block = reset($existing_blocks);
+  if (!$block) {
     BlockContent::create([
       'uuid' => $uuid,
       'type' => 'basic',
@@ -124,6 +132,14 @@ foreach ($footer_blocks as [$id, , , $label, , $body]) {
       'status' => TRUE,
       'body' => ['value' => $body, 'format' => 'full_html'],
     ])->save();
+  }
+  elseif ($block_id === 'contact' && ($body_item = $block->get('body')->first())) {
+    $updated = str_replace('href="https://www.fostercreditcheck.org/feedback/"', 'href="/feedback"', $body_item->value);
+    if ($updated !== $body_item->value) {
+      $body_item->set('value', $updated);
+      $block->setNewRevision(TRUE);
+      $block->save();
+    }
   }
 }
 
