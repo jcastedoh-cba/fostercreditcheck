@@ -17,3 +17,6 @@ weight_id: 0
 filter_html_clean_css_identifier: ''
 maxlength_attributes: 255
 maxlength_id: 255
+attribute_keys_stored: '[]'
+attribute_value_stored: '[]'
+attributes_inline: '[]'

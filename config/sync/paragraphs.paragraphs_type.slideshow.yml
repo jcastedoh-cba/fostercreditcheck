@@ -1,0 +1,10 @@
+uuid: 9ae1582b-c1be-4d52-a0ce-500c1f0eff12
+langcode: en
+status: true
+dependencies: {  }
+id: slideshow
+label: Slideshow
+icon_uuid: null
+icon_default: null
+description: 'A sequence of Items displayed as a visitor-controlled CBA slideshow.'
+behavior_plugins: {  }

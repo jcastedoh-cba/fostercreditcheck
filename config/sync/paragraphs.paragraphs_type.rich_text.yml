@@ -1,0 +1,10 @@
+uuid: 1a601fa4-7697-4438-a77c-7f473326b565
+langcode: en
+status: true
+dependencies: {  }
+id: rich_text
+label: 'Section Content'
+icon_uuid: null
+icon_default: null
+description: 'One or more Items with headings, text, media, and links.'
+behavior_plugins: {  }

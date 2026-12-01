@@ -1,0 +1,10 @@
+uuid: ac692221-99d5-4445-b531-74c86b95feb2
+langcode: en
+status: true
+dependencies: {  }
+id: accordion
+label: Accordion
+icon_uuid: null
+icon_default: null
+description: 'Groups reusable items into expandable sections.'
+behavior_plugins: {  }

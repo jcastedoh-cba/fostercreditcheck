@@ -1,0 +1,8 @@
+uuid: c4258668-a42b-4fa0-8b87-87c410505363
+langcode: en
+status: true
+dependencies: {  }
+id: utility-menu
+label: 'Utility menu'
+description: 'CBA family sites and social link.'
+locked: false

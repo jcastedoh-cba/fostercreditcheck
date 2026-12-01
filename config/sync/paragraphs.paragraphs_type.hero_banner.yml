@@ -1,0 +1,10 @@
+uuid: dc0337d1-42e4-4ddd-af0f-5a5faa0e32e1
+langcode: en
+status: true
+dependencies: {  }
+id: hero_banner
+label: 'Hero / Banner'
+icon_uuid: null
+icon_default: null
+description: 'Displays one or more items as hero panels.'
+behavior_plugins: {  }

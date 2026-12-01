@@ -1,0 +1,7 @@
+field.formatter.settings.foster_carousel:
+  type: field.formatter.settings.entity_reference_revisions_entity_view
+  label: 'CBA carousel formatter settings'
+  mapping:
+    hero:
+      type: boolean
+      label: 'Render the page hero'

@@ -1,0 +1,28 @@
+uuid: e0b5b8e8-44d3-4000-8cef-0ebe1338f1cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item
+    - paragraphs.paragraphs_type.hero_banner
+    - paragraphs.paragraphs_type.item
+  module:
+    - entity_reference_revisions
+id: paragraph.hero_banner.field_item
+field_name: field_item
+entity_type: paragraph
+bundle: hero_banner
+label: Item
+description: 'Add one Item per hero panel. Its image or uploaded video becomes the background; uploaded video autoplays muted. Remote video displays a still thumbnail. Keep essential information in the Item text.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

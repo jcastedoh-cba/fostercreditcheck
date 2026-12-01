@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the Foster Credit Check homepage.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function foster_homepage_theme(): array {
+  return [
+    'foster_homepage_carousel' => [
+      'variables' => [
+        'slides' => [],
+        'heading' => '',
+        'hero' => FALSE,
+      ],
+    ],
+  ];
+}

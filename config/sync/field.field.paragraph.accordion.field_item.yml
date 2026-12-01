@@ -1,0 +1,28 @@
+uuid: e981b14d-6005-4c34-ac6a-853cc956ba52
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item
+    - paragraphs.paragraphs_type.accordion
+    - paragraphs.paragraphs_type.item
+  module:
+    - entity_reference_revisions
+id: paragraph.accordion.field_item
+field_name: field_item
+entity_type: paragraph
+bundle: accordion
+label: Item
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

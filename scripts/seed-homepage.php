@@ -1,0 +1,146 @@
+<?php
+
+/**
+ * @file
+ * Adds the initial Foster Credit Check homepage and navigation.
+ */
+
+use Drupal\Core\File\FileExists;
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\media\Entity\Media;
+use Drupal\menu_link_content\Entity\MenuLinkContent;
+use Drupal\node\Entity\Node;
+use Drupal\paragraphs\Entity\Paragraph;
+
+$homepage_uuid = '0c0ff1ec-f6c3-4b5f-ada7-72d2e99eddf1';
+$asset_directory = __DIR__ . '/../web/modules/custom/foster_homepage/assets';
+$public_site = 'https://www.fostercreditcheck.org';
+$node_storage = \Drupal::entityTypeManager()->getStorage('node');
+$existing = $node_storage->loadByProperties(['uuid' => $homepage_uuid]);
+
+if (!$existing) {
+  $site_config = \Drupal::configFactory()->getEditable('system.site');
+  if (!in_array($site_config->get('page.front'), ['/node', '/home'], TRUE) || \Drupal::service('path_alias.manager')->getPathByAlias('/home') !== '/home') {
+    throw new RuntimeException('The homepage is already assigned. Preserve it before running the seed.');
+  }
+
+  $dir = 'public://foster-homepage';
+  if (!\Drupal::service('file_system')->prepareDirectory($dir, FileSystemInterface::CREATE_DIRECTORY)) {
+    throw new RuntimeException('Could not create the homepage media directory.');
+  }
+  $image_path = $asset_directory . '/foster-hero.png';
+  $image_uri = $dir . '/foster-hero.png';
+  $image_size = getimagesize($image_path);
+  if (!$image_size) {
+    throw new RuntimeException('The homepage hero asset is invalid.');
+  }
+  $files = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uri' => $image_uri]);
+  $file = reset($files);
+  if (!$file) {
+    $file = \Drupal::service('file.repository')->writeData(file_get_contents($image_path), $image_uri, FileExists::Error);
+  }
+  $media = Media::create([
+    'bundle' => 'image',
+    'name' => 'Foster Credit Check homepage hero',
+    'status' => TRUE,
+    'uid' => 1,
+    'field_media_image' => [
+      'target_id' => $file->id(),
+      'alt' => 'A group of young people sitting together.',
+      'width' => $image_size[0],
+      'height' => $image_size[1],
+    ],
+  ]);
+  $media->save();
+
+  $item = static function (string $title, string $body, ?array $link = NULL): Paragraph {
+    $values = [
+      'type' => 'item',
+      'field_heading' => $title,
+      'field_body' => ['value' => '<p>' . $body . '</p>', 'format' => 'basic_html'],
+    ];
+    if ($link) {
+      $values['field_cta'] = ['uri' => $link[0], 'title' => $link[1]];
+    }
+    return Paragraph::create($values);
+  };
+  $section = static function (string $type, array $items, array $values = []): Paragraph {
+    return Paragraph::create([
+      'type' => $type,
+      'field_item' => array_map(static fn (Paragraph $item): array => ['entity' => $item], $items),
+    ] + $values);
+  };
+
+  $hero = $item('Foster Credit Check', 'Helping you navigate the federal credit check mandate for youth in foster care.');
+  $hero->set('field_media', ['target_id' => $media->id()]);
+
+  $intro = $section('rich_text', [
+    $item('Start with a credit report review', 'Credit checks can help caseworkers spot errors and possible identity theft before young people leave foster care. How to request a report depends on the young person’s age and your agency’s arrangements.', [$public_site . '/credit-check-steps/', 'Review the credit check steps']),
+  ]);
+  $ages = $section('accordion', [
+    $item('Under 14 years old', 'Ask your agency how it handles requests for younger children and where to get help if you suspect identity theft.'),
+    $item('Ages 14 to 17', 'Start with your agency’s process. The credit reporting agencies have channels for authorized child welfare staff.', [$public_site . '/connect-with-cras/', 'Connect with the credit bureaus']),
+    $item('Age 18 and older', 'Young adults can request their own credit reports. A caseworker can help them review the results and identify next steps.', ['https://www.annualcreditreport.com/', 'Request a credit report']),
+  ]);
+  $steps = $section('slideshow', [
+    $item('Review', 'Discuss the sections of the credit report together and flag entries that do not look familiar.', [$public_site . '/credit-check-steps/', 'Credit report review']),
+    $item('Inventory', 'Keep a list of incorrect or disputed items so you can track each one.', [$public_site . '/wp-content/uploads/2022/12/Dispute-log.pdf', 'Download the dispute log (PDF)']),
+    $item('Identify', 'Determine whether the issue appears to be a reporting error or a sign of identity theft.', [$public_site . '/identity-theft/', 'Identity theft resources']),
+    $item('Work with the young person', 'Help them dispute inaccurate information and follow up on any suspected identity theft.', [$public_site . '/disputes/', 'Dispute an error']),
+  ], ['field_heading' => 'What if there’s a problem?']);
+  $resources = $section('hero_banner', [
+    $item('Resources for caseworkers and young people', 'Find credit education tools, guidance on protecting credit, and resources for young people preparing for adulthood.', [$public_site . '/resources/', 'Explore resources']),
+  ], ['field_banner_background' => 'blue']);
+
+  $homepage = Node::create([
+    'type' => 'page',
+    'uuid' => $homepage_uuid,
+    'title' => 'Foster Credit Check',
+    'status' => TRUE,
+    'uid' => 1,
+    'path' => ['alias' => '/home', 'pathauto' => 0],
+    'field_home_hero' => ['entity' => $hero],
+    'field_content_sections' => array_map(static fn (Paragraph $section): array => ['entity' => $section], [$intro, $ages, $steps, $resources]),
+  ]);
+  $homepage->save();
+  $site_config->set('page.front', '/home')->save();
+  $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');
+  if ($search?->status()) {
+    $search->getPlugin()->updateIndex();
+  }
+}
+
+$navigation = [
+  'main' => [
+    ['Credit Report Review', $public_site . '/credit-check-steps/'],
+    ['Identity Theft', $public_site . '/identity-theft/'],
+    ['Disputes', $public_site . '/disputes/'],
+    ['Credit Freezes', $public_site . '/credit-freezes/'],
+    ['Resources', $public_site . '/resources/'],
+    ['Connect with the Credit Bureaus', $public_site . '/connect-with-cras/'],
+  ],
+  'utility-menu' => [
+    ['Credit Builders Alliance', 'https://creditbuildersalliance.org/'],
+    ['Training Institute', 'https://cbatraininginstitute.org/'],
+    ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/'],
+    ['Rent Reporting Center', 'https://rentreportingcenter.org/'],
+    ['LinkedIn', 'https://www.linkedin.com/company/creditbuildersalliance'],
+  ],
+];
+
+$menu_links = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+$sequence = 1;
+foreach ($navigation as $menu => $links) {
+  foreach ($links as $weight => [$title, $uri]) {
+    $uuid = sprintf('fc52f21b-9356-4810-8d96-%012d', $sequence++);
+    if (!$menu_links->loadByProperties(['uuid' => $uuid, 'menu_name' => $menu])) {
+      MenuLinkContent::create([
+        'uuid' => $uuid,
+        'title' => $title,
+        'link' => ['uri' => $uri],
+        'menu_name' => $menu,
+        'weight' => $weight,
+      ])->save();
+    }
+  }
+}

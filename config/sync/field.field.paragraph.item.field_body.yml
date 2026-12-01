@@ -1,0 +1,24 @@
+uuid: 6eb79bd5-147a-49e1-89a2-2a0f93e7dbe8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_body
+    - filter.format.full_html
+    - paragraphs.paragraphs_type.item
+  module:
+    - text
+id: paragraph.item.field_body
+field_name: field_body
+entity_type: paragraph
+bundle: item
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text_long

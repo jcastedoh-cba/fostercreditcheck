@@ -1,0 +1,35 @@
+uuid: fd135574-a05d-4833-aaa0-3aa87cd7a5fe
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.rich_text.field_item
+    - paragraphs.paragraphs_type.rich_text
+  module:
+    - paragraphs
+id: paragraph.rich_text.default
+targetEntityType: paragraph
+bundle: rich_text
+mode: default
+content:
+  field_item:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Item
+      title_plural: Items
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: all
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: item
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

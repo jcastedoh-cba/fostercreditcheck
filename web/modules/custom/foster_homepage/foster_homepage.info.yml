@@ -1,0 +1,11 @@
+name: Foster Credit Check homepage
+type: module
+description: Renders editable homepage sections using the shared CBA carousel.
+package: Foster Credit Check
+core_version_requirement: ^11
+dependencies:
+  - drupal:block
+  - drupal:node
+  - drupal:media
+  - drupal:search_node
+  - paragraphs:paragraphs

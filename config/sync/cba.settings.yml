@@ -1,4 +1,7 @@
 _core:
   default_config_hash: QeNPEUSM8qaNJF3DWF_Jp5cgwYGX8eUgFAyluSXmQxI
+logo:
+  path: modules/custom/foster_homepage/assets/foster-logo.png
+  use_default: false
 cba_current_site: foster_credit
 cba_footer_variant: main

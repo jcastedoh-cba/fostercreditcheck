@@ -36,6 +36,7 @@ module:
   field_ui: 0
   file: 0
   filter: 0
+  foster_homepage: 0
   google_tag: 0
   help: 0
   image: 0
@@ -65,8 +66,10 @@ module:
   s3fs: 0
   scheduler: 0
   schema_metatag: 0
+  search: 0
   search_api: 0
   search_api_db: 0
+  search_node: 0
   serialization: 0
   shortcut: 0
   simple_sitemap: 0
