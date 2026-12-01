@@ -84,7 +84,7 @@ $footer_blocks = [
 <p class="cba-footer-brand"><img src="/themes/custom/cba/assets/images/cba-footer-logo.png" alt="Credit Builders Alliance"></p>
 HTML
   ],
-  'mission' => [12, 'footer_contact', 5, 'CBA mission', '0', <<<'HTML'
+  'mission' => [12, 'footer_bottom', -20, 'CBA mission', '0', <<<'HTML'
 <p>Credit Builders Alliance is a national nonprofit network that helps community organizations connect people with poor or limited credit to the financial mainstream by building credit.</p>
 HTML
   ],

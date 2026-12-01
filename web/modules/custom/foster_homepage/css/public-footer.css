@@ -39,19 +39,8 @@
   width: 219px;
 }
 
-/* Let the mission use the shared grid while the content stays in reading order. */
-.cba-footer--main .cba-footer__grid:has(#block-cba-footer-mission) {
+.cba-footer--main .cba-footer__grid {
   row-gap: 1.5rem;
-}
-
-.cba-footer--main .cba-footer__contact:has(#block-cba-footer-mission),
-.cba-footer--main .region-footer-contact:has(#block-cba-footer-mission) {
-  display: contents;
-}
-
-.cba-footer--main #block-cba-footer-mission {
-  grid-column: 1 / -1;
-  min-width: 0;
 }
 
 .cba-footer--main #block-cba-footer-mission,
@@ -67,11 +56,5 @@
 }
 
 .cba-footer--main #block-cba-footer-mission p:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 991px) {
-  .cba-footer--main .region-footer-contact:has(#block-cba-footer-mission) > :not(#block-cba-footer-mission) {
-    grid-column: 1 / -1;
-  }
+  margin-bottom: 1rem;
 }
