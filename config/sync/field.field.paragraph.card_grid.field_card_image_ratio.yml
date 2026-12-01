@@ -1,0 +1,23 @@
+uuid: 55019917-42c5-4406-b160-2b82e19b6091
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_image_ratio
+    - paragraphs.paragraphs_type.card_grid
+  module:
+    - options
+id: paragraph.card_grid.field_card_image_ratio
+field_name: field_card_image_ratio
+entity_type: paragraph
+bundle: card_grid
+label: 'Card image shape'
+description: 'Choose how to frame the card images.'
+required: false
+translatable: false
+default_value:
+  -
+    value: landscape
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -283,6 +283,8 @@ if ($link && $link->isEnabled() && $link->label() === 'LinkedIn' && $link->get('
   $link->set('enabled', FALSE)->save();
 }
 
+require __DIR__ . '/style-homepage.php';
+
 $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');
 if ($search?->status()) {
   $search->getPlugin()->updateIndex();
