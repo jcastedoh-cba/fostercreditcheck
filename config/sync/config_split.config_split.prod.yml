@@ -1,0 +1,16 @@
+uuid: 45d87230-bcae-4104-b014-b85bef540861
+langcode: en
+status: false
+dependencies: {  }
+id: prod
+label: Prod
+description: 'Production-specific configuration. This split is currently empty.'
+weight: 3
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/prod
+module: {  }
+theme: {  }
+complete_list: {  }
+partial_list: {  }

@@ -1,0 +1,25 @@
+uuid: 7c86b49b-6596-49ea-aa74-602f2c7e4750
+langcode: en
+status: false
+dependencies: {  }
+id: dev
+label: Dev
+description: 'Development tools for the development environment.'
+weight: 1
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/dev
+module:
+  devel: 0
+  devel_entity_updates: 0
+  kint: 0
+theme: {  }
+complete_list:
+  - devel.settings
+  - devel.toolbar.settings
+  - kint.helper.d
+  - kint.helper.s
+  - kint.settings
+  - system.menu.devel
+partial_list: {  }

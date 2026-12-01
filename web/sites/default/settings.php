@@ -18,9 +18,21 @@ $settings['config_sync_directory'] = dirname($app_root) . '/config/sync';
 $settings['file_private_path'] = dirname($app_root) . '/private/files';
 
 $environment = $is_ddev ? 'local' : getenv('DRUPAL_ENV');
-if (in_array($environment, ['local', 'dev', 'stage', 'prod'], TRUE)) {
+$split_environments = ['local', 'dev', 'stage', 'prod'];
+if (in_array($environment, $split_environments, TRUE)) {
   $environment_settings = __DIR__ . "/settings.$environment.php";
   if (is_readable($environment_settings)) {
     require $environment_settings;
   }
+}
+
+foreach ($split_environments as $split) {
+  $config["config_split.config_split.$split"]['status'] = $environment === $split;
+}
+
+if ($environment === 'stage') {
+  // An empty reroute address suppresses delivery until a test recipient is set.
+  $mail_recipient = trim((string) getenv('DRUPAL_REROUTE_EMAIL_ADDRESS'));
+  $config['reroute_email.settings']['address'] =
+    filter_var($mail_recipient, FILTER_VALIDATE_EMAIL) !== FALSE ? $mail_recipient : '';
 }
