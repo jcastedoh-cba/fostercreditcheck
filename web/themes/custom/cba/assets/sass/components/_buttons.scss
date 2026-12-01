@@ -1,0 +1,3 @@
+// Compatibility entry; edit global/_buttons.scss instead.
+@use "../global/buttons" as shared;
+@include shared.defaults;

@@ -1,0 +1,40 @@
+{% set mode = cba_answer_mode|default('single') %}
+{% set input_type = mode == 'multiple' ? 'checkbox' : 'radio' %}
+{% set question_id = 'question-' ~ paragraph.id() %}
+
+<section{{ attributes.addClass('cba-quiz-question')
+  .setAttribute('data-cba-quiz-question', '')
+  .setAttribute('data-cba-answer-mode', mode)
+  .setAttribute('data-cba-question-id', paragraph.id()) }}>
+  <h3 class="cba-quiz-question__prompt" id="{{ question_id }}-prompt">{{ paragraph.field_question_text.value }}</h3>
+
+  <div class="cba-quiz-question__answers">
+    {% if mode in ['single_text', 'long_text'] %}
+      <label for="{{ question_id }}">{{ 'Your response'|t }}</label>
+      {% if mode == 'long_text' %}
+        <textarea id="{{ question_id }}" name="{{ question_id }}" aria-labelledby="{{ question_id }}-prompt" rows="5" maxlength="10000" data-cba-written-answer required></textarea>
+      {% else %}
+        <input type="text" id="{{ question_id }}" name="{{ question_id }}" aria-labelledby="{{ question_id }}-prompt" maxlength="10000" data-cba-written-answer required>
+      {% endif %}
+    {% else %}
+    {% for item in paragraph.field_answer_options %}
+      {% set answer = item.entity %}
+      {% if answer %}
+        <label class="cba-quiz-answer">
+          <input
+            type="{{ input_type }}"
+            name="{{ question_id }}{{ input_type == 'checkbox' ? '[]' : '' }}"
+            value="{{ loop.index0 }}"
+            data-cba-correct="{{ answer.field_answer_correct.value ? '1' : '0' }}">
+          <span>{{ answer.field_answer_text.value }}</span>
+        </label>
+      {% endif %}
+    {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="cba-quiz-question__feedback" data-cba-quiz-question-feedback hidden aria-live="polite">
+    <strong data-cba-quiz-question-feedback-label></strong>
+    <p data-cba-quiz-question-feedback-text></p>
+  </div>
+</section>

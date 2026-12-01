@@ -1,0 +1,3 @@
+// Compatibility entry; edit global/_typography.scss instead.
+@use "../global/typography" as shared;
+@include shared.defaults;

@@ -1,0 +1,132 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--item,
+  .cba-item {
+    align-items: flex-start;
+    background: $cba-white;
+    border-radius: $cba-radius;
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 1rem;
+
+    .cba-item__media {
+      flex: 0 1 35%;
+      min-width: 0;
+    }
+
+    .cba-item__media img,
+    .cba-item__media picture {
+      border-radius: 4px;
+      display: block;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .cba-item__content {
+      flex: 1 1 65%;
+      min-width: 0;
+    }
+    .cba-item__heading {
+      color: $cba-blue-dark;
+      margin-top: 0;
+    }
+    .cba-item__body > :last-child {
+      margin-bottom: 0;
+    }
+
+    &.cba-item--media-right {
+      flex-direction: row-reverse;
+    }
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+
+      &.cba-item--media-right {
+        flex-direction: column;
+      }
+
+      .cba-item__media,
+      .cba-item__content {
+        flex-basis: auto;
+        width: 100%;
+      }
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-item {
+    align-items: stretch;
+    gap: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .cba-item__content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cba-item .cba-item__heading {
+    color: $cba-component-blue;
+    font-size: clamp(1.5rem, 2vw, 1.85rem);
+    line-height: 1.25;
+    margin: 0 0 1rem;
+    border: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .cba-item__media {
+    overflow: hidden;
+  }
+
+  // Heading-only sections do not need space for an absent body or action.
+  .cba-item__content:has(> .cba-item__body:empty):not(:has(> .cba-item__footer))
+    > .cba-item__heading {
+    margin-bottom: 0;
+  }
+
+  .cba-item__media .field__label {
+    display: none;
+  }
+
+  .cba-item__media img,
+  .cba-item__media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 0;
+  }
+
+  .cba-item__media iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+
+  .cba-item__footer {
+    margin-top: 1rem;
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles-2 {
+  .cba-item__image-link {
+    display: block;
+  }
+
+  .cba-item__image-link:focus-visible {
+    outline: 3px solid $cba-focus;
+    outline-offset: -3px;
+  }
+}

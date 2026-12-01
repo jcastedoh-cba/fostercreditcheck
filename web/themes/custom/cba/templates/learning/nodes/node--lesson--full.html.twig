@@ -1,0 +1,108 @@
+{{ attach_library('cba/lms') }}
+
+{% set vimeo_url = cba_vimeo_url|default('') %}
+{% set vimeo_embed_url = cba_vimeo_embed_url|default('') %}
+{% set progress = cba_lesson_progress|default({}) %}
+{% set navigation = cba_lesson_navigation|default({}) %}
+{% set completed = progress.completed|default(false) %}
+{% set button_disabled = not progress.is_authenticated|default(false) or not progress.can_complete|default(false) or completed %}
+
+<article{{ attributes.addClass('cba-lms-page', 'cba-lesson-page') }}
+  data-cba-lesson
+  data-cba-progress-url="{{ path('cba_training_content.lesson_progress', {'node': node.id()}) }}"
+  data-cba-complete-url="{{ path('cba_training_content.lesson_complete', {'node': node.id()}) }}"
+  data-cba-csrf-token="{{ cba_lesson_csrf_token|default('') }}"
+  data-cba-video-threshold="{{ node.field_video_completion_percent.value|default(95) }}"
+  data-cba-requirements="{{ progress.requirements|default({})|json_encode|e('html_attr') }}">
+  <div class="cba-lms-shell">
+    <header class="cba-lms-header">
+      <h1{{ title_attributes.addClass('cba-lms-title') }}>{{ label }}</h1>
+    </header>
+    {{ cba_page_navigation }}
+
+    {% if vimeo_embed_url %}
+      <div class="cba-lesson-video">
+        <div class="cba-lesson-video__frame">
+          <iframe
+            src="{{ vimeo_embed_url }}"
+            title="{{ label }}"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    {% elseif vimeo_url %}
+      <p class="cba-lesson-video__fallback">
+        <a href="{{ vimeo_url }}">{{ 'Watch the lesson video'|t }}</a>
+      </p>
+    {% endif %}
+
+    {% if content.field_presentation_transcript %}
+      <div class="cba-lesson-downloads">
+        {{ content.field_presentation_transcript|without('label') }}
+      </div>
+    {% endif %}
+
+    {% if cba_course_resources_url|default('') %}
+      <div class="cba-lesson-course-resources">
+        <a class="cba-lesson-course-resources__link" href="{{ cba_course_resources_url }}">
+          {{ 'View all Course resources'|t }}
+        </a>
+      </div>
+    {% endif %}
+
+    {% if content.field_lesson_components %}
+      <div class="cba-lesson-content">
+        {{ content.field_lesson_components|without('label') }}
+      </div>
+    {% endif %}
+
+    {% if progress.available is defined and not progress.available %}
+      <p class="cba-lms-progress-message">{{ 'This lesson is not available yet.'|t }}</p>
+    {% else %}
+    <div class="cba-lms-actions" data-cba-lesson-actions>
+      <button
+        class="cba-lms-complete{{ completed ? ' is-complete' : '' }}"
+        type="button"
+        data-cba-lesson-complete
+        {% if button_disabled %}disabled{% endif %}
+        aria-disabled="{{ button_disabled ? 'true' : 'false' }}">
+        {{ completed ? 'Completed'|t : 'Complete Lesson'|t }}
+      </button>
+      {% if not completed %}
+        <p class="cba-lms-progress-message" data-cba-progress-message>
+          {% if not progress.is_authenticated|default(false) %}
+            {{ 'Sign in to save your Lesson progress.'|t }}
+          {% elseif not progress.can_complete|default(false) %}
+            {{ 'Complete the required activities before completing this Lesson.'|t }}
+          {% endif %}
+        </p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if navigation.course_url or navigation.next %}
+      <nav class="cba-lms-footer-nav" aria-label="{{ 'Lesson navigation'|t }}">
+        {% if navigation.course_url %}
+          <div class="cba-lms-back">
+            {{ 'Back to:'|t }}
+            <a href="{{ navigation.course_url }}">{{ navigation.course_title }}</a>
+            {% if navigation.module_title %}
+              <span aria-hidden="true"> &gt; </span>{{ navigation.module_title }}
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if navigation.next %}
+          <a
+            class="cba-lms-next"
+            data-cba-next-lesson
+            href="{{ navigation.next.url }}"
+            {% if not completed %}hidden{% endif %}>
+            {{ navigation.next.title }} {{ '→'|t }}
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</article>

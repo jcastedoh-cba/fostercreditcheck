@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_contact-person.scss.
+@use "../../paragraphs/contact-person";
+@include contact-person.defaults;

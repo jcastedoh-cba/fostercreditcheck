@@ -1,0 +1,178 @@
+@use "../abstracts/variables" as *;
+
+.cba-menu,
+.menu--main .cba-menu {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cba-menu__item {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.cba-menu__home-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.cba-menu__link {
+  align-items: center;
+  background: transparent;
+  border-radius: 0;
+  color: $cba-blue-dark;
+  display: flex;
+  font-family: $cba-font-body;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  min-height: 40px;
+  padding: 0 16px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cba-menu__item:hover > .cba-menu__link,
+.cba-menu__item:focus-within > .cba-menu__link,
+.cba-menu__item--active-trail > .cba-menu__link,
+.cba-menu__link:hover,
+.cba-menu__link:focus,
+.cba-menu__link.is-active {
+  background: transparent;
+  color: $cba-gold;
+  text-decoration: none;
+}
+
+.cba-menu__item--expanded > .cba-menu__link::after,
+.cba-menu__item--collapsed > .cba-menu__link::after {
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  content: "";
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 8px;
+  margin-left: 8px;
+  margin-top: -4px;
+  transform: rotate(45deg);
+  width: 8px;
+}
+
+.cba-menu__item--collapsed > .cba-menu__link::after {
+  margin-left: auto;
+  margin-top: 0;
+  transform: rotate(-45deg);
+}
+
+.cba-menu__submenu .cba-menu__item--expanded > .cba-menu__link::after,
+.cba-menu__submenu .cba-menu__item--collapsed > .cba-menu__link::after {
+  margin-left: 0;
+  margin-top: 0;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.cba-menu__submenu {
+  background: $cba-white;
+  border: 1px solid $cba-border;
+  box-shadow: none;
+  display: none;
+  left: 0;
+  list-style: none;
+  margin: 0;
+  min-width: 222px;
+  padding: 0;
+  position: absolute;
+  top: 100%;
+  overflow: visible;
+  z-index: 80;
+
+  .cba-menu__item {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cba-menu__link {
+    color: #1b1f23;
+    display: flex;
+    font-size: 15px;
+    font-weight: 400;
+    gap: 18px;
+    justify-content: flex-start;
+    letter-spacing: 0;
+    line-height: 1.3;
+    min-height: 43px;
+    padding: 0 16px;
+    position: relative;
+    text-transform: none;
+    width: 100%;
+  }
+
+  .cba-menu__item:hover > .cba-menu__link,
+  .cba-menu__item:focus-within > .cba-menu__link,
+  .cba-menu__link:hover,
+  .cba-menu__link:focus {
+    background: #f3f3f3;
+    color: $cba-blue-dark;
+  }
+
+  .cba-menu__submenu {
+    left: 100%;
+    top: -1px;
+  }
+}
+
+.cba-menu__item:hover > .cba-menu__submenu,
+.cba-menu__item:focus-within > .cba-menu__submenu {
+  display: block;
+}
+
+.cba-menu__submenu .cba-menu__submenu {
+  min-width: 220px;
+}
+
+.menu--main,
+#block-cba-main-menu {
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .cba-menu__submenu {
+    width: max-content;
+  }
+}
+
+@media (max-width: 991px) {
+  .cba-menu,
+  .menu--main .cba-menu {
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cba-menu__link {
+    min-height: 34px;
+  }
+
+  .cba-menu__submenu {
+    position: static;
+    width: 100%;
+  }
+}

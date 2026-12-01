@@ -1,0 +1,15 @@
+{# Responsive grid of reusable cards. #}
+{# Unpublished grids stay editable but are hidden from every frontend role. #}
+{% if paragraph.isPublished() %}
+{% set count = paragraph.field_item|length %}
+{% set design = count in [4, 5] ? 'mixed' : (count == 1 ? 'vertical' : paragraph.field_card_design.value|default('vertical')) %}
+{% set image_shape = paragraph.field_card_image_ratio.value|default('landscape') %}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--card-grid', 'cba-card-grid--' ~ design, 'cba-card-grid--images-' ~ image_shape, 'cba-card-grid--count-' ~ (count > 6 ? 6 : count)) }}{% if paragraph.field_section_title.value %} aria-labelledby="card-grid-title-{{ paragraph.id.value }}"{% endif %}>
+  {% if paragraph.field_section_title.value %}<h2 class="cba-card-grid__title" id="card-grid-title-{{ paragraph.id.value }}">{{ paragraph.field_section_title.value }}</h2>{% endif %}
+  <div class="cba-card-grid__items">
+    {% for delta, item in content.field_item %}
+      {% if delta matches '/^[0-9]+$/' %}{{ item }}{% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,56 @@
+{{ attach_library('cba/lms') }}
+
+{% set pass_mark = paragraph.field_pass_mark.value|default(80) %}
+{% set pass_required = paragraph.field_pass_required.value|default(true) %}
+{% set allow_retakes = paragraph.field_allow_retakes.value|default(true) %}
+{% set show_feedback = paragraph.field_show_feedback.value|default(true) %}
+
+<div{{ attributes.addClass('cba-quiz')
+  .setAttribute('data-cba-quiz-pass-mark', pass_mark)
+  .setAttribute('data-cba-quiz-pass-required', pass_required ? '1' : '0')
+  .setAttribute('data-cba-quiz-allow-retakes', allow_retakes ? '1' : '0')
+  .setAttribute('data-cba-quiz-show-feedback', show_feedback ? '1' : '0')
+  .setAttribute('data-cba-quiz-submit-url', path('cba_training_content.quiz_submit', {'paragraph': paragraph.id()}))
+  .setAttribute('data-cba-quiz-csrf-token', cba_quiz_csrf_token|default(''))
+  .setAttribute('data-cba-quiz-last-attempts', cba_quiz_result.attempts|default(0))
+  .setAttribute('data-cba-quiz-last-correct', cba_quiz_result.correct|default(0))
+  .setAttribute('data-cba-quiz-last-total', cba_quiz_result.total|default(0))
+  .setAttribute('data-cba-quiz-last-percentage', cba_quiz_result.percentage|default(0))
+  .setAttribute('data-cba-quiz-last-minimum-correct', cba_quiz_result.minimum_correct|default(0))
+  .setAttribute('data-cba-quiz-last-passed', cba_quiz_result.passed|default(false) ? '1' : '0')
+  .setAttribute('data-cba-quiz-last-pending', cba_quiz_result.pending_review|default(false) ? '1' : '0')
+  .setAttribute('data-cba-quiz-last-answers', cba_quiz_result.answers|default({})|json_encode|e('html_attr'))
+  .setAttribute('data-cba-quiz-last-feedback', cba_quiz_result.question_feedback|default([])|json_encode|e('html_attr')) }}>
+  <h2 class="cba-quiz__title">{{ paragraph.field_quiz_title.value ?: 'Quiz'|t }}</h2>
+
+  {% if paragraph.field_quiz_instructions.value %}
+    <div class="cba-quiz__instructions">
+      {{ content.field_quiz_instructions }}
+    </div>
+  {% endif %}
+
+  <p class="cba-quiz__requirements">
+    {% if paragraph.field_manual_review.value %}
+      {{ 'Your responses will be saved for CBA staff review. Completion is confirmed after review.'|t }}
+    {% elseif pass_required %}
+      {{ 'You need at least @mark% to pass this quiz.'|t({'@mark': pass_mark}) }}
+    {% else %}
+      {{ 'Complete all questions, then submit when you are ready.'|t }}
+    {% endif %}
+  </p>
+
+  <div class="cba-quiz__questions" data-cba-quiz-questions>
+    {{ content.field_quiz_questions }}
+  </div>
+
+  <div class="cba-quiz__actions">
+    <button class="cba-quiz__submit" type="button" data-cba-quiz-submit>{{ 'Submit Quiz'|t }}</button>
+    <button class="cba-quiz__reset" type="button" data-cba-quiz-reset hidden>{{ 'Retake Quiz'|t }}</button>
+  </div>
+
+  <div class="cba-quiz__result" data-cba-quiz-result hidden aria-live="polite">
+    <h3 class="cba-quiz__result-status" data-cba-quiz-status></h3>
+    <p class="cba-quiz__result-score" data-cba-quiz-score></p>
+    <p class="cba-quiz__result-detail" data-cba-quiz-detail></p>
+  </div>
+</div>

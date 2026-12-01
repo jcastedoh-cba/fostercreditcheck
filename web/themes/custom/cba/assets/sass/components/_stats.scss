@@ -1,0 +1,30 @@
+@use "../abstracts/variables" as *;
+
+.cba-stats,
+.paragraph--type--stats-group {
+  text-align: center;
+
+  .field--name-field-stat-items,
+  .cba-stats__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cba-stat,
+.paragraph--type--stat-item {
+  background: $cba-white;
+  border-radius: $cba-radius;
+  box-shadow: 0 8px 18px rgba(18, 51, 95, 0.06);
+  padding: 1.5rem;
+}
+
+.cba-stat__number,
+.field--name-field-number {
+  color: $cba-blue;
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}

@@ -1,0 +1,75 @@
+{#
+/**
+ * @file
+ * Full Toolkits, Tipsheets, and Documents post.
+ */
+#}
+<article{{ attributes.addClass('cba-post', 'cba-post--toolkit-document') }}>
+  {{ title_prefix }}
+  <div class="cba-post__card">
+    <header class="cba-post__header">
+      <h1{{ title_attributes.addClass('cba-post__title') }}>{{ label }}</h1>
+
+      {% if cba_post_type_label %}
+        <p class="cba-post__type">{{ cba_post_type_label }}</p>
+      {% endif %}
+    </header>
+    {{ cba_page_navigation }}
+
+    {% if content.body %}
+      <div class="cba-post__body">
+        {{ content.body }}
+      </div>
+    {% endif %}
+
+    {% if cba_document %}
+      <div class="cba-post-divider" aria-hidden="true">
+        <span class="cba-post-divider__line"></span>
+        <span class="cba-post-divider__icon">
+          <i class="fa-solid fa-paperclip"></i>
+        </span>
+        <span class="cba-post-divider__line"></span>
+      </div>
+
+      {% if cba_document.extension == 'pdf' %}
+        <div class="cba-document-viewer">
+          <object
+            data="{{ cba_document.url }}#view=FitH"
+            type="application/pdf"
+            aria-label="{{ cba_document.label }}"
+          >
+            <p>
+              {{ 'Your browser cannot display this PDF inline.'|t }}
+              <a href="{{ cba_document.url }}">{{ 'Open the document'|t }}</a>.
+            </p>
+          </object>
+        </div>
+      {% else %}
+        <div class="cba-document-download">
+          <a class="cba-post-button" href="{{ cba_document.url }}">
+            {{ 'Open'|t }} {{ cba_document.label }}
+          </a>
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% if content.field_additional_resources %}
+      <div class="cba-post__resources">
+        {{ content.field_additional_resources }}
+      </div>
+    {% endif %}
+
+  {% if cba_categories %}
+    <footer class="cba-post__taxonomy" aria-label="{{ 'Categories'|t }}">
+      <span class="cba-post__taxonomy-label">{{ 'Categories'|t }}</span>
+      <ul class="cba-post__categories">
+        {% for category in cba_categories %}
+          <li><span>{{ category }}</span></li>
+        {% endfor %}
+      </ul>
+    </footer>
+  {% endif %}
+
+  </div>
+  {{ title_suffix }}
+</article>

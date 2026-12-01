@@ -1,0 +1,43 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--rich-text {
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    max-width: none;
+
+    > .field--name-field-item {
+      margin-inline: auto;
+      max-width: none;
+    }
+  }
+}
+
+// media-layout: emitted at its established library position.
+@mixin media-layout {
+  .cba-paragraph--rich-text .cba-item--with-media,
+  .cba-paragraph--media-embed .cba-item--with-media {
+    align-items: center;
+  }
+
+  .cba-paragraph--rich-text .cba-item__media,
+  .cba-paragraph--media-embed .cba-item__media {
+    flex: 0 1 45%;
+  }
+
+  .cba-paragraph--rich-text .cba-item__content,
+  .cba-paragraph--media-embed .cba-item__content {
+    flex: 1 1 55%;
+  }
+
+  .cba-paragraph--rich-text
+    .field--name-field-item
+    > .field__item
+    + .field__item,
+  .cba-paragraph--media-embed
+    .field--name-field-item
+    > .field__item
+    + .field__item {
+    margin-top: 2.5rem;
+  }
+}

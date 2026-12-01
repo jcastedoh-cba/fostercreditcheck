@@ -1,0 +1,41 @@
+@use "../abstracts/variables" as *;
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-paragraph {
+    min-width: 0;
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles-2 {
+  .cba-paragraph h2,
+  .cba-paragraph h3 {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .cba-paragraph p,
+  .cba-paragraph ul,
+  .cba-paragraph ol,
+  .cba-paragraph blockquote {
+    max-width: none;
+  }
+
+  .cba-paragraph--rich-text,
+  .cba-paragraph--card-grid,
+  .cba-paragraph--accordion,
+  .cba-paragraph--media-embed,
+  .cba-paragraph--two-column-layout,
+  .cba-paragraph--contact-card,
+  .cba-paragraph--webform {
+    max-width: none;
+    width: 100%;
+    margin-block: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .cba-paragraph .field__label {
+    font-size: 0.85rem;
+    color: $cba-muted-ink;
+  }
+}

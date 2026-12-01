@@ -1,0 +1,3 @@
+// Compatibility entry; edit global/_tabs.scss instead.
+@use "../global/tabs" as shared;
+@include shared.defaults;

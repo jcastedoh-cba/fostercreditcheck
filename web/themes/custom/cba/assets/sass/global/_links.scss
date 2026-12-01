@@ -1,0 +1,160 @@
+@use "../abstracts/selectors" as *;
+@use "../abstracts/variables" as *;
+
+// defaults: emitted at its established library position.
+@mixin defaults {
+  a {
+    color: $cba-blue;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  a:not(:where(#{$cba-button-links})):hover,
+  a:not(:where(#{$cba-button-links})):focus {
+    color: $cba-blue-dark;
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-site-wrapper a[href],
+  .cba-site-wrapper a[href] :is(span, strong, em, u) {
+    text-decoration: none !important;
+  }
+
+  .cba-site-wrapper
+    a[href]:not(
+      :where(
+        #{$cba-button-links},
+        .cba-branding__logo,
+        .cba-footer-social__link,
+        .cba-events__views a,
+        .cba-events__calendar-header a,
+        .pager a,
+        .pagination a,
+        .tabs a,
+        .contextual-links a,
+        [aria-disabled="true"],
+        :has(> img),
+        :has(> picture)
+      )
+    ) {
+    --cba-link-underline-size: 0%;
+    background-image: linear-gradient(currentColor, currentColor) !important;
+    background-size: var(--cba-link-underline-size) 0.08em !important;
+    background-position: left bottom !important;
+    background-repeat: no-repeat !important;
+    background-origin: content-box !important;
+    box-decoration-break: clone;
+    transition: background-size 0.24s ease;
+  }
+
+  .cba-site-wrapper
+    a[href]:not(
+      :where(
+        #{$cba-button-links},
+        .cba-branding__logo,
+        .cba-footer-social__link,
+        .cba-events__views a,
+        .cba-events__calendar-header a,
+        .pager a,
+        .pagination a,
+        .tabs a,
+        .contextual-links a,
+        [aria-disabled="true"],
+        :has(> img),
+        :has(> picture)
+      )
+    ):focus-visible {
+    --cba-link-underline-size: 100%;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .cba-site-wrapper
+      a[href]:not(
+        :where(
+          #{$cba-button-links},
+          .cba-branding__logo,
+          .cba-footer-social__link,
+          .cba-events__views a,
+          .cba-events__calendar-header a,
+          .pager a,
+          .pagination a,
+          .tabs a,
+          .contextual-links a,
+          [aria-disabled="true"],
+          :has(> img),
+          :has(> picture)
+        )
+      ):hover {
+      --cba-link-underline-size: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cba-site-wrapper
+      a[href]:not(
+        :where(
+          #{$cba-button-links},
+          .cba-branding__logo,
+          .cba-footer-social__link,
+          .cba-events__views a,
+          .cba-events__calendar-header a,
+          .pager a,
+          .pagination a,
+          .tabs a,
+          .contextual-links a,
+          [aria-disabled="true"],
+          :has(> img),
+          :has(> picture)
+        )
+      ) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .cba-site-wrapper
+      a[href]:not(
+        :where(
+          #{$cba-button-links},
+          .cba-branding__logo,
+          .cba-footer-social__link,
+          .cba-events__views a,
+          .cba-events__calendar-header a,
+          .pager a,
+          .pagination a,
+          .tabs a,
+          .contextual-links a,
+          [aria-disabled="true"],
+          :has(> img),
+          :has(> picture)
+        )
+      ):hover,
+    .cba-site-wrapper
+      a[href]:not(
+        :where(
+          #{$cba-button-links},
+          .cba-branding__logo,
+          .cba-footer-social__link,
+          .cba-events__views a,
+          .cba-events__calendar-header a,
+          .pager a,
+          .pagination a,
+          .tabs a,
+          .contextual-links a,
+          [aria-disabled="true"],
+          :has(> img),
+          :has(> picture)
+        )
+      ):focus-visible {
+      text-decoration: underline !important;
+    }
+  }
+
+  .cba-slider__cta {
+    border-bottom: 0;
+  }
+}

@@ -1,0 +1,8 @@
+{# Demo-only page shell extension. Standard pages use layout/page.html.twig. #}
+{% extends '@cba/layout/page.html.twig' %}
+
+{% block main_hero %}
+  {% if cba_demo_page_hero %}
+    {% include '@cba/pages/demo/hero.html.twig' with {hero: cba_demo_page_hero} only %}
+  {% endif %}
+{% endblock %}

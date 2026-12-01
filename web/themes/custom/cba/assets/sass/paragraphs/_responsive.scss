@@ -1,0 +1,96 @@
+@use "../abstracts/variables" as *;
+
+// styles: emitted at its established library position.
+@mixin styles {
+  @media (min-width: 640px) {
+    .cba-card-grid--count-2 .cba-card-grid__items > .cba-item,
+    .cba-card-grid--count-3 .cba-card-grid__items > .cba-item,
+    .cba-card-grid--count-6 .cba-card-grid__items > .cba-item {
+      grid-column: span 3;
+    }
+    .cba-card-grid--horizontal .cba-card-grid__items > .cba-item {
+      flex-direction: row;
+    }
+    .cba-card-grid--horizontal
+      .cba-card-grid__items
+      > .cba-item
+      .cba-item__media {
+      width: 38%;
+    }
+    .cba-card-grid--horizontal
+      .cba-card-grid__items
+      > .cba-item
+      .cba-item__content {
+      width: 62%;
+    }
+    .cba-card-grid--horizontal .cba-card-grid__items > .cba-item--media-right {
+      flex-direction: row-reverse;
+    }
+    .cba-card-grid--horizontal
+      .cba-card-grid__items
+      > .cba-item
+      .cba-item__media
+      img {
+      height: 100%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cba-card-grid--count-3 .cba-card-grid__items > .cba-item,
+    .cba-card-grid--count-4 .cba-card-grid__items > .cba-item,
+    .cba-card-grid--count-5 .cba-card-grid__items > .cba-item,
+    .cba-card-grid--count-6 .cba-card-grid__items > .cba-item {
+      grid-column: span 2;
+    }
+    .cba-card-grid--count-4 .cba-card-grid__items > .cba-item:nth-child(4) {
+      grid-column: span 6;
+      flex-direction: row;
+    }
+    .cba-card-grid--count-5 .cba-card-grid__items > .cba-item:nth-child(n + 4) {
+      grid-column: span 3;
+      flex-direction: row;
+    }
+    .cba-card-grid--mixed
+      .cba-card-grid__items
+      > .cba-item:nth-child(n + 4)
+      .cba-item__media {
+      width: 38%;
+    }
+    .cba-card-grid--mixed
+      .cba-card-grid__items
+      > .cba-item:nth-child(n + 4)
+      .cba-item__media
+      img {
+      height: 100%;
+    }
+  }
+
+  @media (max-width: 639.98px) {
+    .cba-item,
+    .cba-item.cba-item--media-right {
+      flex-direction: column;
+    }
+    .cba-item .cba-item__media,
+    .cba-item .cba-item__content {
+      width: 100%;
+      flex-basis: auto;
+    }
+    .cba-paragraph--hero-banner .cba-item {
+      gap: 1.5rem;
+    }
+    .cba-two-column__columns {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .cba-paragraph--callout {
+      padding: 1.25rem;
+      padding-top: 4rem;
+    }
+    .cba-callout__icon {
+      top: 1.25rem;
+    }
+    .cba-callout__footer {
+      justify-content: flex-start;
+    }
+  }
+}

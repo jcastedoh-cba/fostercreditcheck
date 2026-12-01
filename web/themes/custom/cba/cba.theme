@@ -1,0 +1,1204 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks and preprocess logic for the CBA Bootstrap subtheme.
+ */
+
+use Drupal\Core\Url;
+use Drupal\cba_site_features\SupportPageContent;
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
+
+require_once __DIR__ . '/includes/site-navigation.inc';
+require_once __DIR__ . '/includes/paragraphs-demo.inc';
+require_once __DIR__ . '/includes/page-navigation.inc';
+
+/**
+ * Applies the shared site identity to the top utility menu.
+ */
+function cba_preprocess_menu(array &$variables): void {
+  if (($variables['menu_name'] ?? '') !== 'utility-menu') {
+    return;
+  }
+  $variables['#cache']['tags'][] = 'config:cba.settings';
+  $variables['#cache']['tags'][] = 'config:system.site';
+  $variables['#cache']['tags'][] = 'config:core.extension';
+  $variables['#cache']['contexts'][] = 'url.site';
+  $items = cba_site_navigation_filter_items($variables['items'], cba_site_navigation_current_site());
+  $searchUrl = cba_site_navigation_search_url();
+  if (!$searchUrl) {
+    $variables['items'] = $items;
+    return;
+  }
+  $search = [
+    'cba_search' => TRUE,
+    'cba_search_url' => $searchUrl,
+    'cba_search_label' => cba_site_navigation_search_label(),
+  ];
+  $variables['items'] = [];
+  $inserted = FALSE;
+  foreach ($items as $key => $item) {
+    $variables['items'][$key] = $item;
+    if (strcasecmp(trim((string) $item['title']), 'Marketplace') === 0 && !$inserted) {
+      $variables['items']['cba_utility_search'] = $search;
+      $inserted = TRUE;
+    }
+  }
+  if (!$inserted) {
+    $variables['items']['cba_utility_search'] = $search;
+  }
+}
+
+
+/**
+ * Implements hook_preprocess_HOOK() for breadcrumbs.
+ */
+function cba_preprocess_breadcrumb(array &$variables): void {
+  $routeMatch = \Drupal::routeMatch();
+  $node = $routeMatch->getParameter('node');
+  $routeName = $routeMatch->getRouteName();
+
+  if ($routeMatch->getParameter('view_id') === 'cba_resource_search') {
+    $variables['breadcrumb'] = [
+      ['text' => t('Home'), 'url' => Url::fromRoute('<front>')],
+      ['text' => t('Search')],
+    ];
+    return;
+  }
+
+  if ($routeName === 'commerce_cart.page') {
+    $variables['breadcrumb'] = [
+      ['text' => t('Home'), 'url' => Url::fromRoute('<front>')],
+      ['text' => t('My Cart')],
+    ];
+    return;
+  }
+
+  if ($routeName === 'user.login') {
+    $variables['breadcrumb'] = [
+      ['text' => t('Home'), 'url' => Url::fromRoute('<front>')],
+      ['text' => t('Log in')],
+    ];
+    return;
+  }
+
+  if ($routeName === 'user.pass') {
+    $variables['breadcrumb'] = [
+      ['text' => t('Home'), 'url' => Url::fromRoute('<front>')],
+      ['text' => t('Reset your password')],
+    ];
+    return;
+  }
+
+  if ($routeName === 'commerce_checkout.checkout' || $routeName === 'commerce_checkout.form') {
+    $step = (string) $routeMatch->getParameter('step');
+    $billingBreadcrumb = ['text' => t('Billing Information')];
+    $order = $routeMatch->getParameter('commerce_order');
+    $orderId = NULL;
+    if ($order) {
+      $orderId = is_object($order) && method_exists($order, 'id')
+        ? $order->id()
+        : $order;
+    }
+    if (in_array($step, ['review', 'payment'], TRUE) && $orderId) {
+      $billingBreadcrumb['url'] = Url::fromRoute('commerce_checkout.form', [
+        'commerce_order' => $orderId,
+        'step' => 'order_information',
+      ]);
+    }
+    $breadcrumb = [
+      ['text' => t('Home'), 'url' => Url::fromRoute('<front>')],
+      ['text' => t('My Cart'), 'url' => Url::fromRoute('commerce_cart.page')],
+      $billingBreadcrumb,
+    ];
+    $stepLabels = [
+      'review' => t('Payment'),
+      'payment' => t('Payment'),
+      'complete' => t('Order Complete'),
+    ];
+    if (isset($stepLabels[$step])) {
+      $breadcrumb[] = ['text' => $stepLabels[$step]];
+    }
+    $variables['breadcrumb'] = $breadcrumb;
+    return;
+  }
+
+  $directories = [
+    'event' => [
+      'label' => t('Events'),
+      'route' => 'cba_training_events.list',
+    ],
+    'course' => [
+      'label' => t('Courses'),
+      'route' => 'cba_training_content.account_courses',
+    ],
+    'organization' => [
+      'label' => t('Organizations'),
+      'route' => 'view.cba_organizations.page_1',
+    ],
+    'webinar' => [
+      'label' => t('Webinars'),
+      'route' => 'view.cba_webinars.page_1',
+    ],
+    'additional_resource' => [
+      'label' => t('Additional Resources'),
+      'route' => 'view.cba_additional_resources.page_1',
+    ],
+    'toolkit_document' => [
+      'label' => t('Toolkits, Tipsheets, and Documents'),
+      'route' => 'view.cba_toolkits_documents.page_1',
+    ],
+  ];
+
+  // Lessons are placed in Courses through the authoritative Module →
+  // Activity relationship. Keep that hierarchy visible in the breadcrumb.
+  if ($node instanceof NodeInterface && $node->bundle() === 'lesson') {
+    $breadcrumb = [
+      [
+        'text' => t('Home'),
+        'url' => Url::fromRoute('<front>'),
+      ],
+      [
+        'text' => t('Courses'),
+        'url' => Url::fromRoute('cba_training_content.account_courses'),
+      ],
+    ];
+
+    $placements = function_exists('cba_training_content_lesson_placements')
+      ? cba_training_content_lesson_placements((int) $node->id())
+      : [];
+    $course = NULL;
+    if (!empty($placements[0]['course_nid'])) {
+      $course = \Drupal::entityTypeManager()
+        ->getStorage('node')
+        ->load((int) $placements[0]['course_nid']);
+    }
+
+    if ($course instanceof NodeInterface) {
+      $breadcrumb[] = [
+        'text' => $course->label(),
+        'url' => $course->toUrl(),
+      ];
+    }
+
+    $breadcrumb[] = $routeName === 'entity.node.canonical'
+      ? [
+        'text' => function_exists('cba_training_content_lesson_display_title')
+          ? cba_training_content_lesson_display_title($node)
+          : $node->label(),
+      ]
+      : [
+        'text' => function_exists('cba_training_content_lesson_display_title')
+          ? cba_training_content_lesson_display_title($node)
+          : $node->label(),
+        'url' => $node->toUrl(),
+      ];
+
+    $operationLabels = [
+      'entity.node.edit_form' => t('Edit'),
+      'entity.node.delete_form' => t('Delete'),
+      'entity.node.version_history' => t('Revisions'),
+      'entity.node.revision' => t('Revision'),
+    ];
+    if (isset($operationLabels[$routeName])) {
+      $breadcrumb[] = ['text' => $operationLabels[$routeName]];
+    }
+
+    $variables['breadcrumb'] = $breadcrumb;
+    return;
+  }
+
+  if ($routeName === 'cba_training_content.course_resources'
+    && $node instanceof NodeInterface
+    && $node->bundle() === 'course') {
+    $variables['breadcrumb'] = [
+      [
+        'text' => t('Home'),
+        'url' => Url::fromRoute('<front>'),
+      ],
+      [
+        'text' => t('Courses'),
+        'url' => Url::fromRoute('cba_training_content.account_courses'),
+      ],
+      [
+        'text' => $node->label(),
+        'url' => $node->toUrl(),
+      ],
+      ['text' => t('Course resources')],
+    ];
+    return;
+  }
+
+  if ($node instanceof NodeInterface && isset($directories[$node->bundle()])) {
+    $directory = $directories[$node->bundle()];
+    $breadcrumb = [
+      [
+        'text' => t('Home'),
+        'url' => Url::fromRoute('<front>'),
+      ],
+      [
+        'text' => $directory['label'],
+        'url' => Url::fromRoute($directory['route']),
+      ],
+    ];
+
+    if ($routeName === 'entity.node.canonical') {
+      $breadcrumb[] = ['text' => $node->label()];
+    }
+    else {
+      $breadcrumb[] = [
+        'text' => $node->label(),
+        'url' => $node->toUrl(),
+      ];
+
+      $operationLabels = [
+        'entity.node.edit_form' => t('Edit'),
+        'entity.node.delete_form' => t('Delete'),
+        'entity.node.version_history' => t('Revisions'),
+        'entity.node.revision' => t('Revision'),
+      ];
+
+      if (isset($operationLabels[$routeName])) {
+        $breadcrumb[] = ['text' => $operationLabels[$routeName]];
+      }
+    }
+
+    $variables['breadcrumb'] = $breadcrumb;
+    return;
+  }
+
+  $viewRoutes = [
+    'view.cba_resource_search.page_1' => t('Search'),
+    'view.cba_member_resources.page_1' => t('Member Resources'),
+    'view.cba_visitor_resources.page_1' => t('Visitor Resources'),
+    'view.cba_reporter_courses.page_1' => t('Reporter-Specific Courses'),
+    'view.cba_organizations.page_1' => t('Organizations'),
+    'view.cba_webinars.page_1' => t('Webinars'),
+    'view.cba_additional_resources.page_1' => t('Additional Resources'),
+    'view.cba_toolkits_documents.page_1' => t('Toolkits, Tipsheets, and Documents'),
+  ];
+
+  if (isset($viewRoutes[$routeName])) {
+    $variables['breadcrumb'] = [
+      [
+        'text' => t('Home'),
+        'url' => Url::fromRoute('<front>'),
+      ],
+      ['text' => $viewRoutes[$routeName]],
+    ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ */
+function cba_preprocess_page(array &$variables): void {
+  $variables['cba_header_mt_current_url'] = NULL;
+  $variables['cba_header_mt_program_url'] = NULL;
+  if (cba_site_navigation_current_site() === 'training_institute') {
+    foreach (['current' => '/credit-as-an-asset-master-trainer-page', 'program' => '/credit-as-an-asset-master-trainer-certification-program'] as $choice => $path) {
+      $variables['cba_header_mt_' . $choice . '_url'] = (\Drupal::service('path.validator')->getUrlIfValidWithoutAccessCheck($path) ?: Url::fromRoute('<front>'))->toString();
+    }
+  }
+  $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], ['node_list', 'path_alias_list', 'config:cba.settings', 'config:core.extension']);
+  $variables['cba_register_link'] = NULL;
+  cba_paragraphs_demo_preprocess_page($variables);
+  $variables['#attached']['library'][] = 'cba/global';
+
+  $variables['cba_page_heading'] = NULL;
+  $variables['cba_page_class'] = '';
+  $variables['cba_auth_link'] = NULL;
+  $variables['cba_checkout_step'] = NULL;
+  $variables['cba_print_logo'] = NULL;
+  $variables['cba_masquerade_switch_back_url'] = NULL;
+  $variables['cba_masquerade_user_label'] = NULL;
+  if (cba_site_navigation_search_url()) {
+    $variables['#attached']['library'][] = 'cba/search';
+  }
+  $routeName = \Drupal::routeMatch()->getRouteName();
+  if ($routeName === 'commerce_cart.page') {
+    $variables['cba_page_heading'] = t('My Cart');
+  }
+  elseif (in_array($routeName, ['cba_site_features.denied', 'cba_site_features.restricted', 'cba_site_features.not_found'], TRUE)) {
+    // The support-page hero renders its own single heading.
+    $variables['cba_page_heading'] = NULL;
+    $variables['cba_page_class'] = 'cba-page--error';
+  }
+  elseif (\Drupal::routeMatch()->getParameter('view_id') === 'cba_resource_search') {
+    $variables['cba_page_heading'] = t('Search Results');
+  }
+  elseif (in_array(\Drupal::routeMatch()->getParameter('view_id'), ['cba_member_resources', 'cba_visitor_resources', 'cba_reporter_courses'], TRUE)) {
+    $variables['cba_page_heading'] = \Drupal\views\Views::getView(\Drupal::routeMatch()->getParameter('view_id'))->getTitle();
+  }
+  elseif (in_array($routeName, ['commerce_checkout.checkout', 'commerce_checkout.form'], TRUE)) {
+    $checkoutStep = (string) \Drupal::routeMatch()->getParameter('step');
+    $variables['cba_checkout_step'] = $checkoutStep;
+    $checkoutHeadings = [
+      'order_information' => t('Billing Information'),
+      'review' => t('Payment'),
+      'payment' => t('Payment'),
+      'complete' => t('Order Complete'),
+    ];
+    $variables['cba_page_heading'] = $checkoutHeadings[$checkoutStep] ?? t('Checkout');
+    $variables['cba_page_class'] = 'cba-page--checkout';
+    if ($checkoutStep === 'complete') {
+      $variables['cba_print_logo'] = theme_get_setting('logo.url');
+      $variables['#cache']['tags'][] = 'config:cba.settings';
+    }
+  }
+  elseif (in_array($routeName, ['cba_training_commerce.account_orders', 'cba_training_commerce.account_order'], TRUE)) {
+    $variables['cba_page_class'] = $routeName === 'cba_training_commerce.account_order'
+      ? 'cba-page--account-invoice'
+      : 'cba-page--account-orders';
+    if ($routeName === 'cba_training_commerce.account_order') {
+      $variables['cba_print_logo'] = theme_get_setting('logo.url');
+      $variables['#cache']['tags'][] = 'config:cba.settings';
+    }
+  }
+  elseif ($routeName === 'user.login') {
+    $variables['cba_page_heading'] = t('Log in');
+    $variables['cba_page_class'] = 'cba-page--login';
+    $variables['cba_auth_link'] = [
+      'url' => Url::fromRoute('user.pass')->toString(),
+      'label' => t('Forgot your password? Reset it here.'),
+    ];
+    $registration = \Drupal::config('user.settings');
+    if ($registration->get('register') !== 'admin_only') {
+      $variables['cba_register_link'] = [
+        '#type' => 'link', '#title' => t('Register here.'), '#url' => Url::fromRoute('user.register'),
+      ];
+      (new \Drupal\Core\Cache\CacheableMetadata())->addCacheableDependency($registration)->applyTo($variables['cba_register_link']);
+    }
+  }
+  elseif ($routeName === 'user.pass') {
+    $variables['cba_page_heading'] = t('Reset your password');
+    $variables['cba_page_class'] = 'cba-page--login';
+    $variables['cba_auth_link'] = [
+      'url' => Url::fromRoute('user.login')->toString(),
+      'label' => t('Return to log in'),
+    ];
+  }
+  elseif ($routeName === 'user.register') {
+    $variables['cba_page_heading'] = t('Create an account');
+    $variables['cba_page_class'] = 'cba-page--login';
+    $variables['cba_auth_link'] = [
+      'url' => Url::fromRoute('user.login')->toString(),
+      'label' => t('Already have an account? Log in.'),
+    ];
+  }
+
+  $account = \Drupal::currentUser();
+  if (
+    \Drupal::hasService('masquerade')
+    && \Drupal::service('masquerade')->isMasquerading()
+  ) {
+    $variables['cba_masquerade_switch_back_url'] = Url::fromRoute('masquerade.unmasquerade')->toString();
+    $variables['cba_masquerade_user_label'] = $account->getDisplayName();
+  }
+  $variables['cba_account_authenticated'] = !$account->isAnonymous();
+  $variables['cba_account_items'] = [];
+  $variables['cba_cart_count'] = 0;
+  $variables['cba_cart_url'] = NULL;
+  $has_training_account = \Drupal::hasService('cba_training_content.account_profile_manager');
+  if ($account->isAnonymous()) {
+    $variables['cba_account_url'] = Url::fromRoute('user.login', [], [
+      'query' => ['destination' => $has_training_account ? '/account' : '/user'],
+    ])->toString();
+    $variables['cba_account_label'] = t('Log in');
+  }
+  else {
+    $account_route = $has_training_account ? 'cba_training_content.account_dashboard' : 'user.page';
+    $variables['cba_account_url'] = Url::fromRoute($account_route)->toString();
+    $variables['cba_account_label'] = t('My Account');
+    if ($has_training_account) {
+      $account_navigation = \Drupal::service('cba_training_content.account_profile_manager')->navigation('dashboard');
+      $variables['cba_account_items'] = $account_navigation['#items'] ?? [];
+    }
+  }
+  if (\Drupal::hasService('commerce_cart.cart_provider')) {
+    if ($account->isAnonymous()) {
+      $variables['cba_cart_url'] = Url::fromRoute('user.login', [], [
+        'query' => ['destination' => '/cart'],
+      ])->toString();
+    }
+    else {
+      $variables['cba_cart_url'] = Url::fromRoute('commerce_cart.page')->toString();
+      foreach (\Drupal::service('commerce_cart.cart_provider')->getCarts($account) as $cart) {
+        foreach ($cart->getItems() as $order_item) {
+          $variables['cba_cart_count'] += (int) $order_item->getQuantity();
+        }
+      }
+      $variables['#cache']['contexts'][] = 'cart';
+    }
+  }
+  $variables['#cache']['contexts'][] = 'user';
+  if (\Drupal::hasService('masquerade')) {
+    $variables['#cache']['contexts'][] = 'session.is_masquerading';
+  }
+
+  $footer_variant = theme_get_setting('cba_footer_variant') ?: 'main';
+  $allowed_variants = ['main', 'microsite'];
+
+  if (!in_array($footer_variant, $allowed_variants, TRUE)) {
+    $footer_variant = 'main';
+  }
+
+  $variables['cba_footer_variant'] = $footer_variant;
+  cba_page_navigation_preprocess_page($variables);
+}
+
+/**
+ * Removes the tab navigation from the standalone authentication pages.
+ */
+function cba_preprocess_block(array &$variables): void {
+  $routeName = \Drupal::routeMatch()->getRouteName();
+  $pluginId = $variables['elements']['#plugin_id'] ?? '';
+  if (in_array($routeName, ['user.login', 'user.pass'], TRUE)
+    && $pluginId === 'local_tasks_block') {
+    $variables['content'] = [];
+  }
+}
+
+/**
+ * Adds the current authenticated role's product price to the product page.
+ */
+function cba_preprocess_commerce_product(array &$variables): void {
+  if (!isset($variables['product_entity']) || !$variables['product_entity'] instanceof ProductInterface) {
+    return;
+  }
+
+  $account = \Drupal::currentUser();
+  $audience = 'authenticated';
+  if ($account->hasPermission('administer commerce_product')) {
+    $audience = 'administrator';
+  }
+  else {
+    foreach (['staff', 'member_mt', 'non_member_mt', 'member', 'non_member'] as $role) {
+      if ($account->hasRole($role)) {
+        $audience = $role;
+        break;
+      }
+    }
+  }
+
+  $variables['cba_product_price'] = '';
+  foreach ($variables['product_entity']->getVariations() as $variation) {
+    if ($variation->bundle() !== 'cba_role_price'
+      || !$variation->hasField('field_price_audience')
+      || (string) $variation->get('field_price_audience')->value !== $audience
+      || !$variation->hasField('price')
+      || $variation->get('price')->isEmpty()) {
+      continue;
+    }
+
+    $variables['cba_product_price'] = number_format(
+      (float) $variation->getPrice()->getNumber(),
+      2,
+      '.',
+      ',',
+    );
+    break;
+  }
+
+  $variables['cba_related_products'] = [];
+  $related_cache = new \Drupal\Core\Cache\CacheableMetadata();
+  $recommendations = \Drupal::service('cba_training_commerce.related_training_products')->select($variables['product_entity'], $related_cache);
+  $variables['cba_related_cache'] = ['#markup' => ''];
+  $related_cache->applyTo($variables['cba_related_cache']);
+  foreach ($recommendations as $recommendation) {
+    $related_product = $recommendation['product'];
+    $related_price = '';
+    foreach ($related_product->getVariations() as $variation) {
+      if (!$variation->isPublished() || $variation->bundle() !== 'cba_role_price'
+        || !$variation->hasField('field_price_audience')
+        || (string) $variation->get('field_price_audience')->value !== $audience
+        || !$variation->hasField('price')
+        || $variation->get('price')->isEmpty()) {
+        continue;
+      }
+      $related_price = number_format(
+        (float) $variation->getPrice()->getNumber(),
+        2,
+        '.',
+        ',',
+      );
+      break;
+    }
+    $variables['cba_related_products'][] = [
+      'title' => $related_product->label(),
+      'url' => $related_product->toUrl()->toString(),
+      'image' => $related_product->get('field_product_image')->view(['type' => 'image', 'label' => 'hidden', 'settings' => ['image_style' => '', 'image_link' => '', 'image_loading' => ['attribute' => 'lazy']]]),
+      'price' => $related_price,
+      'purchase' => [],
+    ];
+  }
+
+  $variables['#cache']['contexts'][] = 'user.permissions';
+  $variables['#cache']['contexts'][] = 'user.roles';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for full post nodes.
+ */
+function cba_preprocess_node(array &$variables): void {
+  if (
+    ($variables['view_mode'] ?? '') !== 'full'
+    || !isset($variables['node'])
+    || !$variables['node'] instanceof NodeInterface
+  ) {
+    return;
+  }
+
+  $node = $variables['node'];
+
+  if ($node->bundle() === 'page') {
+    if (class_exists(SupportPageContent::class) && $node->uuid() === SupportPageContent::FAQ_UUID) {
+      $variables['#attached']['library'][] = 'cba/site-features';
+    }
+    $variables['cba_is_front'] = \Drupal::service('path.matcher')->isFrontPage();
+    $variables['cba_has_sidebar'] = $node->hasField('field_sidebar_sections') && !$node->get('field_sidebar_sections')->isEmpty();
+    cba_paragraphs_demo_preprocess_node($variables, $node);
+  }
+
+  if ($node->bundle() === 'lesson') {
+    $variables['label'] = function_exists('cba_training_content_lesson_display_title')
+      ? cba_training_content_lesson_display_title($node)
+      : $node->label();
+    $variables['cba_vimeo_url'] = '';
+    $variables['cba_vimeo_embed_url'] = '';
+    if (
+      $node->hasField('field_vimeo_link')
+      && !$node->get('field_vimeo_link')->isEmpty()
+    ) {
+      $item = $node->get('field_vimeo_link')->first();
+      $url = $item?->getUrl()->toString() ?? '';
+      $variables['cba_vimeo_url'] = $url;
+      $variables['cba_vimeo_embed_url'] = cba_vimeo_embed_url($url);
+    }
+    $variables['cba_lesson_progress'] = cba_training_content_lesson_progress($node);
+    $variables['cba_lesson_navigation'] = cba_training_content_lesson_navigation($node);
+    $variables['cba_course_resources_url'] = '';
+    if (
+      $node->hasField('field_show_course_resources')
+      && $node->get('field_show_course_resources')->value
+      && function_exists('cba_training_content_lesson_placements')
+    ) {
+      $placements = cba_training_content_lesson_placements((int) $node->id());
+      if (!empty($placements[0]['course_nid'])) {
+        $variables['cba_course_resources_url'] = Url::fromRoute(
+          'cba_training_content.course_resources',
+          ['node' => (int) $placements[0]['course_nid']],
+        )->toString();
+      }
+    }
+    $variables['cba_lesson_csrf_token'] = \Drupal::service('csrf_token')->get('cba_lesson_progress_' . $node->id());
+    if (isset($variables['content']['field_lesson_components']['#label_display'])) {
+      $variables['content']['field_lesson_components']['#label_display'] = 'hidden';
+    }
+    if (isset($variables['content']['field_presentation_transcript']['#label_display'])) {
+      $variables['content']['field_presentation_transcript']['#label_display'] = 'hidden';
+    }
+    $variables['#cache']['contexts'][] = 'user';
+    return;
+  }
+
+  if ($node->bundle() === 'course') {
+    $enrollmentManager = \Drupal::service(
+      'cba_training_content.course_enrollment',
+    );
+    $variables['cba_course_enrollment'] = $enrollmentManager->summary($node);
+    $variables['cba_course_purchase'] = [];
+    if ($variables['cba_course_enrollment']['mode'] === 'entitlement') {
+      $purchaseCache = new \Drupal\Core\Cache\CacheableMetadata();
+      $purchaseProduct = \Drupal::service('cba_training_commerce.course_purchase_link')->findProduct($node, $purchaseCache);
+      $variables['cba_course_purchase'] = $purchaseProduct ? [
+        '#type' => 'link',
+        '#title' => $variables['cba_course_enrollment']['enrolled'] ? t('View course details and pricing') : t('Buy now'),
+        '#url' => $purchaseProduct->toUrl(),
+        '#attributes' => ['class' => [$variables['cba_course_enrollment']['enrolled'] ? 'cba-course-enrollment__details' : 'cba-course-enrollment__buy', 'button']],
+      ] : ['#markup' => ''];
+      $purchaseCache->applyTo($variables['cba_course_purchase']);
+    }
+    $variables['cba_course_enrollment_csrf_token'] = \Drupal::service(
+      'csrf_token',
+    )->get('cba_course_enrollment_' . $node->id());
+    $variables['#cache']['contexts'][] = 'user';
+    $variables['#cache']['tags'][] = $enrollmentManager->enrollmentCacheTag();
+    return;
+  }
+
+  if ($node->bundle() === 'organization') {
+    $variables['#attached']['library'][] = 'cba/organization';
+
+    foreach ([
+      'field_organization_logo',
+      'field_organization_address',
+      'field_organization_phone',
+      'field_organization_website',
+      'field_organization_ein',
+      'field_salesforce_id',
+    ] as $fieldName) {
+      if (isset($variables['content'][$fieldName])) {
+        $variables['content'][$fieldName]['#label_display'] = 'hidden';
+      }
+    }
+
+    $variables['cba_organization_logo'] =
+      cba_image_field_info(
+        $node,
+        'field_organization_logo',
+      );
+
+    $variables['cba_organization_phone'] = (
+      $node->hasField('field_organization_phone')
+      && !$node->get('field_organization_phone')->isEmpty()
+    )
+      ? (string) $node->get('field_organization_phone')->value
+      : '';
+
+    $variables['cba_organization_website'] = '';
+    if (
+      $node->hasField('field_organization_website')
+      && !$node->get('field_organization_website')->isEmpty()
+    ) {
+      $variables['cba_organization_website'] = $node
+        ->get('field_organization_website')
+        ->first()
+        ?->getUrl()
+        ->toString() ?? '';
+    }
+
+    $account = \Drupal::currentUser();
+    $variables['cba_show_private_organization_fields'] = (
+      $account->hasPermission('administer CBA organizations')
+      || in_array('administrator', $account->getRoles(), TRUE)
+      || in_array('staff', $account->getRoles(), TRUE)
+    );
+
+    $variables['cba_organization_ein'] = (
+      $node->hasField('field_organization_ein')
+      && !$node->get('field_organization_ein')->isEmpty()
+    )
+      ? (string) $node->get('field_organization_ein')->value
+      : '';
+
+    $variables['cba_organization_salesforce_id'] = (
+      $node->hasField('field_salesforce_id')
+      && !$node->get('field_salesforce_id')->isEmpty()
+    )
+      ? (string) $node->get('field_salesforce_id')->value
+      : '';
+
+    return;
+  }
+
+  $bundles = [
+    'additional_resource',
+    'toolkit_document',
+    'webinar',
+  ];
+
+  if (!in_array($node->bundle(), $bundles, TRUE)) {
+    return;
+  }
+
+  $variables['#attached']['library'][] = 'cba/posts';
+  $variables['cba_categories'] = cba_post_categories($node);
+
+  foreach ([
+    'body',
+    'field_additional_resources',
+    'field_presentation_transcript',
+  ] as $field_name) {
+    if (isset($variables['content'][$field_name])) {
+      $variables['content'][$field_name]['#label_display'] = 'hidden';
+    }
+  }
+
+  if ($node->bundle() === 'additional_resource') {
+    $variables['cba_caa_training_overview'] = $node->hasField('field_legacy_wp_url')
+      && $node->get('field_legacy_wp_url')->uri === 'https://cbatraininginstitute.org/cbas-credit-as-an-asset-trainings/';
+    $variables['cba_featured_image'] = cba_image_field_info(
+      $node,
+      'field_featured_image',
+    );
+  }
+
+  if ($node->bundle() === 'toolkit_document') {
+    $variables['cba_document'] = cba_file_field_info(
+      $node,
+      'field_document_file',
+    );
+    $variables['cba_post_type_label'] = cba_list_field_label(
+      $node,
+      'field_post_type',
+    );
+  }
+
+  if ($node->bundle() === 'webinar') {
+    $variables['cba_vimeo_url'] = '';
+    $variables['cba_vimeo_embed_url'] = '';
+
+    if (
+      $node->hasField('field_vimeo_link')
+      && !$node->get('field_vimeo_link')->isEmpty()
+    ) {
+      $item = $node->get('field_vimeo_link')->first();
+      $url = $item?->getUrl()->toString() ?? '';
+      $variables['cba_vimeo_url'] = $url;
+      $variables['cba_vimeo_embed_url'] = cba_vimeo_embed_url($url);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for reusable post Paragraphs.
+ */
+function cba_preprocess_paragraph(array &$variables): void {
+  if (
+    !isset($variables['paragraph'])
+    || !$variables['paragraph'] instanceof ParagraphInterface
+  ) {
+    return;
+  }
+
+  $paragraph = $variables['paragraph'];
+  $bundle = $paragraph->bundle();
+  if ($bundle === 'webform' && $paragraph->hasField('field_webform')) {
+    $webform = $paragraph->get('field_webform')->entity;
+    if ($webform && isset($variables['content']['field_webform'])) {
+      $webform = \Drupal::service('entity.repository')->getTranslationFromContext($webform);
+      $variables['cba_webform_title'] = $webform->label();
+      \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($variables['content']['field_webform'])
+        ->addCacheableDependency($webform)->applyTo($variables['content']['field_webform']);
+    }
+  }
+  if ($bundle === 'item') {
+    $parent = $paragraph->getParentEntity();
+    $variables['cba_item_context'] = $parent instanceof ParagraphInterface ? $parent->bundle() : '';
+    $catalogs = \Drupal::config('cba_training_search.catalogs');
+    $variables['#cache']['tags'][] = 'config:cba_training_search.catalogs';
+    $variables['cba_mt_choices'] = $paragraph->uuid() === $catalogs->get('mt_card_uuid')
+      && $variables['cba_item_context'] === 'card_grid';
+    if ($variables['cba_mt_choices']) {
+      $variables['cba_mt_dialog_id'] = 'cba-mt-dialog-' . $paragraph->id();
+    }
+  }
+
+  if ($bundle === 'lesson_activity') {
+    $activityAccess = function_exists('cba_training_content_activity_access')
+      ? cba_training_content_activity_access($paragraph)
+      : ['unlocked' => TRUE, 'locked' => FALSE, 'previous_title' => ''];
+    $lesson = $paragraph->get('field_activity_lesson')->entity ?? NULL;
+    if (
+      $lesson instanceof NodeInterface
+      && function_exists('cba_training_content_lesson_display_title')
+    ) {
+      $variables['cba_lesson_display_title'] =
+        cba_training_content_lesson_display_title($lesson);
+    }
+    $variables['cba_activity_complete'] = $lesson instanceof NodeInterface
+      && cba_training_content_lesson_progress($lesson)['completed'];
+    $variables['cba_activity_unlocked'] = $activityAccess['unlocked'];
+    $variables['cba_activity_locked'] = $activityAccess['locked'];
+    $variables['cba_activity_previous_title'] = $activityAccess['previous_title'];
+    $variables['cba_activity_lock_message'] = !empty($activityAccess['reason'])
+      ? t('An active course enrollment and the required account access are needed.')
+      : t('Complete @previous first.', ['@previous' => $activityAccess['previous_title'] ?: t('the previous activity')]);
+    $variables['#cache']['contexts'][] = 'user';
+    return;
+  }
+
+  if ($bundle === 'quiz_activity') {
+    $activityAccess = function_exists('cba_training_content_activity_access')
+      ? cba_training_content_activity_access($paragraph)
+      : ['unlocked' => TRUE, 'locked' => FALSE, 'previous_title' => ''];
+    if (isset($variables['content']['field_activity_quiz']['#label_display'])) {
+      $variables['content']['field_activity_quiz']['#label_display'] = 'hidden';
+    }
+    $quiz = $paragraph->get('field_activity_quiz')->entity ?? NULL;
+    $variables['cba_activity_complete'] = $quiz
+      && \Drupal::service('cba_training_content.quiz_progress')
+        ->summary($quiz)['passed'];
+    $variables['cba_activity_unlocked'] = $activityAccess['unlocked'];
+    $variables['cba_activity_locked'] = $activityAccess['locked'];
+    $variables['cba_activity_previous_title'] = $activityAccess['previous_title'];
+    $variables['cba_activity_lock_message'] = !empty($activityAccess['reason'])
+      ? t('An active course enrollment and the required account access are needed.')
+      : t('Complete @previous first.', ['@previous' => $activityAccess['previous_title'] ?: t('the previous activity')]);
+    $variables['#cache']['contexts'][] = 'user';
+    return;
+  }
+
+  if ($bundle === 'lms_quiz') {
+    if (isset($variables['content']['field_quiz_questions']['#label_display'])) {
+      $variables['content']['field_quiz_questions']['#label_display'] = 'hidden';
+    }
+    $variables['cba_quiz_csrf_token'] = \Drupal::service('csrf_token')
+      ->get('cba_quiz_' . $paragraph->id());
+    $variables['cba_quiz_result'] = \Drupal::service(
+      'cba_training_content.quiz_progress',
+    )->summary($paragraph);
+    $variables['#cache']['contexts'][] = 'user';
+    return;
+  }
+
+  if (in_array($bundle, ['quiz_question_choice', 'practice_question'], TRUE)) {
+    $correctAnswers = 0;
+    if ($paragraph->hasField('field_answer_options')) {
+      foreach ($paragraph->get('field_answer_options')->referencedEntities() as $answer) {
+        if (
+          $answer instanceof ParagraphInterface
+          && $answer->hasField('field_answer_correct')
+          && !empty($answer->get('field_answer_correct')->value)
+        ) {
+          $correctAnswers++;
+        }
+      }
+    }
+    $configuredMode = $paragraph->hasField('field_answer_mode') ? $paragraph->get('field_answer_mode')->value : '';
+    $variables['cba_answer_mode'] = in_array($configuredMode, ['single_text', 'long_text', 'any_correct'], TRUE) ? $configuredMode : ($correctAnswers > 1 ? 'multiple' : 'single');
+    return;
+  }
+
+  if (!in_array(
+    $bundle,
+    [
+      'additional_resources',
+      'resource_item',
+      'presentation_transcript',
+      'lesson_rich_text',
+      'flip_card',
+    ],
+    TRUE,
+  )) {
+    return;
+  }
+
+  $variables['#attached']['library'][] = 'cba/posts';
+
+  foreach ($variables['content'] as &$element) {
+    if (is_array($element) && isset($element['#label_display'])) {
+      $element['#label_display'] = 'hidden';
+    }
+  }
+  unset($element);
+
+  if ($bundle === 'additional_resources') {
+    $variables['cba_section_title'] = (
+      $paragraph->hasField('field_section_title')
+      && !$paragraph->get('field_section_title')->isEmpty()
+    )
+      ? (string) $paragraph->get('field_section_title')->value
+      : 'Additional Resources';
+
+    // Lessons historically stored Slides and Video Transcript as regular
+    // resource items. Render those items as the same download buttons used by
+    // Webinars, while leaving all other resources in the list.
+    $parent = $paragraph->getParentEntity();
+    if ($parent instanceof NodeInterface && $parent->bundle() === 'lesson') {
+      $remainingResources = [];
+      $variables['cba_slides'] = NULL;
+      $variables['cba_transcript'] = NULL;
+
+      foreach ($paragraph->get('field_resource_items')->referencedEntities() as $resource) {
+        $resourceInfo = cba_resource_item_info($resource);
+        $title = strtolower((string) ($resourceInfo['title'] ?? ''));
+
+        if (str_contains($title, 'transcript')) {
+          $variables['cba_transcript'] = $resourceInfo;
+          continue;
+        }
+
+        if (str_contains($title, 'slide')) {
+          $variables['cba_slides'] = $resourceInfo;
+          continue;
+        }
+
+        $remainingResources[] = \Drupal::entityTypeManager()
+          ->getViewBuilder('paragraph')
+          ->view($resource);
+      }
+
+      $variables['cba_resource_items'] = $remainingResources;
+      $variables['cba_has_resource_items'] = (bool) $remainingResources;
+      $variables['cba_download_count'] = (
+        ($variables['cba_slides'] ? 1 : 0)
+        + ($variables['cba_transcript'] ? 1 : 0)
+      );
+    }
+  }
+
+  if ($bundle === 'flip_card') {
+    $variables['cba_flashcard_choices'] = \Drupal\cba_training_content\Service\FlashcardChoices::parse(
+      (string) $paragraph->get('field_flip_card_front')->value,
+    );
+    $variables['cba_flashcard_answer'] = \Drupal\cba_training_content\Service\FlashcardChoices::answer(
+      (string) $paragraph->get('field_flip_card_correct_answer')->value,
+      (string) $paragraph->get('field_flip_card_explanation')->value,
+      $variables['cba_flashcard_choices'],
+    );
+  }
+
+  if ($bundle === 'resource_item') {
+    $variables['cba_resource'] = cba_resource_item_info($paragraph);
+  }
+
+  if ($bundle === 'presentation_transcript') {
+    $variables['cba_slides'] = cba_file_field_info(
+      $paragraph,
+      'field_presentation_slides',
+      'Presentation Slides',
+    );
+    $variables['cba_transcript'] = cba_file_field_info(
+      $paragraph,
+      'field_video_transcript',
+      'Video Transcript',
+    );
+    $variables['cba_download_count'] = (
+      ($variables['cba_slides'] ? 1 : 0)
+      + ($variables['cba_transcript'] ? 1 : 0)
+    );
+  }
+}
+
+/**
+ * Returns unlinked taxonomy term names for one post.
+ *
+ * @return string[]
+ */
+function cba_post_categories(NodeInterface $node): array {
+  if (
+    !$node->hasField('field_categories')
+    || $node->get('field_categories')->isEmpty()
+  ) {
+    return [];
+  }
+
+  return \Drupal\cba_training_search\Service\ResourceTopics::labels(
+    \Drupal\cba_training_search\Plugin\search_api\processor\ResourceFields::topics($node),
+  );
+}
+
+/**
+ * Returns a managed file URL and metadata.
+ */
+function cba_file_field_info(
+  object $entity,
+  string $field_name,
+  string $fallback_label = '',
+): ?array {
+  if (
+    !method_exists($entity, 'hasField')
+    || !$entity->hasField($field_name)
+    || $entity->get($field_name)->isEmpty()
+  ) {
+    return NULL;
+  }
+
+  $item = $entity->get($field_name)->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return NULL;
+  }
+
+  $filename = $file->getFilename();
+  $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+  return [
+    'url' => \Drupal::service('file_url_generator')
+      ->generateAbsoluteString($file->getFileUri()),
+    'filename' => $filename,
+    'extension' => $extension,
+    'label' => $fallback_label !== ''
+      ? $fallback_label
+      : cba_readable_filename($filename),
+    'mime_type' => $file->getMimeType(),
+  ];
+}
+
+/**
+ * Returns image URL and accessible alternative text.
+ */
+function cba_image_field_info(
+  NodeInterface $node,
+  string $field_name,
+): ?array {
+  if (
+    !$node->hasField($field_name)
+    || $node->get($field_name)->isEmpty()
+  ) {
+    return NULL;
+  }
+
+  $item = $node->get($field_name)->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return NULL;
+  }
+
+  return [
+    'url' => \Drupal::service('file_url_generator')
+      ->generateAbsoluteString($file->getFileUri()),
+    'alt' => trim((string) ($item->alt ?? '')) ?: $node->label(),
+    'title' => trim((string) ($item->title ?? '')),
+  ];
+}
+
+/**
+ * Returns the selected label for a list field.
+ */
+function cba_list_field_label(
+  NodeInterface $node,
+  string $field_name,
+): string {
+  if (
+    !$node->hasField($field_name)
+    || $node->get($field_name)->isEmpty()
+  ) {
+    return '';
+  }
+
+  $value = (string) $node->get($field_name)->value;
+  $allowed = $node
+    ->get($field_name)
+    ->getFieldDefinition()
+    ->getFieldStorageDefinition()
+    ->getSetting('allowed_values') ?? [];
+
+  return (string) ($allowed[$value] ?? $value);
+}
+
+/**
+ * Returns structured information for one resource item Paragraph.
+ */
+function cba_resource_item_info(
+  ParagraphInterface $paragraph,
+): array {
+  $display = (
+    $paragraph->hasField('field_resource_display')
+    && !$paragraph->get('field_resource_display')->isEmpty()
+  )
+    ? (string) $paragraph->get('field_resource_display')->value
+    : 'link';
+
+  $title = (
+    $paragraph->hasField('field_resource_title')
+    && !$paragraph->get('field_resource_title')->isEmpty()
+  )
+    ? (string) $paragraph->get('field_resource_title')->value
+    : 'Resource';
+
+  $file = cba_file_field_info(
+    $paragraph,
+    'field_resource_file',
+    $title,
+  );
+
+  if ($file) {
+    return $file + [
+      'title' => $title,
+      'is_file' => TRUE,
+      'is_external' => FALSE,
+      'icon_class' => cba_resource_icon_class(
+        $file['extension'],
+        $file['url'],
+      ),
+      'display' => $display,
+    ];
+  }
+
+  $url = '';
+  if (
+    $paragraph->hasField('field_resource_link')
+    && !$paragraph->get('field_resource_link')->isEmpty()
+  ) {
+    $url = $paragraph
+      ->get('field_resource_link')
+      ->first()
+      ?->getUrl()
+      ->toString() ?? '';
+  }
+
+  return [
+    'title' => $title,
+    'label' => $title,
+    'url' => $url,
+    'filename' => '',
+    'extension' => '',
+    'mime_type' => '',
+    'is_file' => FALSE,
+    'is_external' => (bool) preg_match('~^https?://~i', $url),
+    'icon_class' => cba_resource_icon_class('', $url),
+    'display' => $display,
+  ];
+}
+
+/**
+ * Returns the Font Awesome icon class for a resource.
+ */
+function cba_resource_icon_class(
+  string $extension,
+  string $url,
+): string {
+  $extension = strtolower($extension);
+  $url = strtolower($url);
+
+  if (str_starts_with($url, 'mailto:')) {
+    return 'fa-solid fa-envelope';
+  }
+
+  if (str_starts_with($url, 'tel:')) {
+    return 'fa-solid fa-phone';
+  }
+
+  return match ($extension) {
+    'pdf' => 'fa-solid fa-file-pdf',
+    'doc', 'docx' => 'fa-solid fa-file-word',
+    'ppt', 'pptx' => 'fa-solid fa-file-powerpoint',
+    'xls', 'xlsx' => 'fa-solid fa-file-excel',
+    'zip' => 'fa-solid fa-file-zipper',
+    'txt', 'srt', 'vtt' => 'fa-solid fa-file-lines',
+    default => 'fa-solid fa-link',
+  };
+}
+
+/**
+ * Converts a Vimeo page URL to a player URL.
+ */
+function cba_vimeo_embed_url(string $url): string {
+  if ($url === '') {
+    return '';
+  }
+
+  if (str_contains($url, 'player.vimeo.com/video/')) {
+    return $url;
+  }
+
+  if (!preg_match(
+    '~vimeo\.com/(?:video/)?(\d+)(?:/([a-zA-Z0-9]+))?~',
+    $url,
+    $matches,
+  )) {
+    return '';
+  }
+
+  $embed = 'https://player.vimeo.com/video/' . $matches[1];
+  if (!empty($matches[2])) {
+    $embed .= '?h=' . rawurlencode($matches[2]);
+  }
+
+  return $embed;
+}
+
+/**
+ * Converts a source filename into a readable label.
+ */
+function cba_readable_filename(string $filename): string {
+  $label = pathinfo($filename, PATHINFO_FILENAME);
+  $label = preg_replace('/[-_]+/', ' ', $label) ?? $label;
+  $label = preg_replace('/\s+/u', ' ', $label) ?? $label;
+  return ucwords(trim($label));
+}

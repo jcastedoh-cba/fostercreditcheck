@@ -1,0 +1,59 @@
+{#
+/**
+ * @file
+ * CBA HTML document template with the complete favicon set.
+ *
+ * The assets live in the custom theme so the paths work in DDEV, a
+ * subdirectory deployment, and the production site without hard-coded URLs.
+ */
+#}
+{% set cba_icon_path = (base_path|default('/')) ~ directory ~ '/assets/icons' %}
+{%
+  set body_classes = [
+    logged_in ? 'user-logged-in',
+    not root_path ? 'path-frontpage' : 'path-' ~ root_path|clean_class,
+    node_type ? 'node--type-' ~ node_type|clean_class,
+    db_offline ? 'db-offline',
+  ]
+%}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token|raw }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+
+    <link rel="icon" type="image/x-icon" href="{{ cba_icon_path }}/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ cba_icon_path }}/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ cba_icon_path }}/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{{ cba_icon_path }}/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ cba_icon_path }}/android-icon-192x192.png">
+
+    <link rel="apple-touch-icon" sizes="57x57" href="{{ cba_icon_path }}/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="{{ cba_icon_path }}/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="{{ cba_icon_path }}/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="{{ cba_icon_path }}/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="{{ cba_icon_path }}/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="{{ cba_icon_path }}/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="{{ cba_icon_path }}/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="{{ cba_icon_path }}/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ cba_icon_path }}/apple-icon-180x180.png">
+
+    <link rel="manifest" href="{{ cba_icon_path }}/manifest.json">
+    <meta name="msapplication-config" content="{{ cba_icon_path }}/browserconfig.xml">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{{ cba_icon_path }}/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <css-placeholder token="{{ placeholder_token|raw }}">
+    <js-placeholder token="{{ placeholder_token|raw }}">
+  </head>
+  <body{{ attributes.addClass(body_classes) }}>
+    <a href="#main-content" class="visually-hidden-focusable">
+      {{ 'Skip to main content'|t }}
+    </a>
+    {{ page_top }}
+    {{ page }}
+    {{ page_bottom }}
+    <js-bottom-placeholder token="{{ placeholder_token|raw }}">
+  </body>
+</html>

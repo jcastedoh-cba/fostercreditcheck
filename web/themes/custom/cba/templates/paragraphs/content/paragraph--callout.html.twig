@@ -1,0 +1,13 @@
+{# Informational or alert callout. #}
+{% set alert_type = paragraph.field_alert_type.value|default('informational') %}
+<aside{{ attributes.addClass('cba-paragraph', 'cba-paragraph--callout', 'cba-callout--' ~ alert_type) }} role="note">
+  <span class="cba-callout__icon" aria-hidden="true">{% if alert_type == 'success' %}✓{% elseif alert_type == 'warning' %}⚠{% elseif alert_type in ['error', 'emergency'] %}!{% else %}i{% endif %}</span>
+  {% if paragraph.field_heading.value %}
+    <h2 class="cba-callout__heading">{{ paragraph.field_heading.value }}</h2>
+  {% endif %}
+  <div class="cba-callout__body">
+    {{ content.field_body }}
+    {% set cta = paragraph.field_cta.0 %}
+    {% if cta and cta.uri %}<div class="cba-callout__footer"><a class="cba-component-button" href="{{ cta.url }}">{{ cta.title|default('Learn more'|t) }} <span aria-hidden="true">→</span></a></div>{% endif %}
+  </div>
+</aside>

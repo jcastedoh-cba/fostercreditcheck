@@ -1,0 +1,32 @@
+{# Reusable nested content card. #}
+{% set media_alignment = paragraph.field_media_alignment.value|default('left') %}
+{% set has_media = paragraph.field_media.target_id is not empty %}
+{% set cta = paragraph.field_cta.0 %}
+{% if cba_mt_choices %}{% set attributes = attributes.setAttribute('data-cba-mt-card', '') %}{% endif %}
+<article{{ attributes.addClass('cba-paragraph', 'cba-paragraph--item', 'cba-item', 'cba-item--media-' ~ media_alignment, 'cba-item--context-' ~ cba_item_context|default('standalone'), has_media ? 'cba-item--with-media' : 'cba-item--text-only') }}>
+  {% if has_media %}
+    <div class="cba-item__media">
+      {% if cba_item_context == 'card_grid' and paragraph.field_media.entity.bundle() == 'image' and cta and cta.uri %}
+        <a class="cba-item__image-link" href="{{ cta.url }}" aria-label="{{ paragraph.field_heading.value|default(cta.title) }}"{% if cba_mt_choices %} data-cba-mt-trigger aria-haspopup="dialog" aria-controls="{{ cba_mt_dialog_id }}"{% endif %}>{{ content.field_media }}</a>
+      {% else %}{{ content.field_media }}{% endif %}
+    </div>
+  {% endif %}
+  <div class="cba-item__content">
+    {% if paragraph.field_heading.value and cba_item_context != 'accordion' %}
+      {% if cba_item_context == 'card_grid' %}<h3 class="cba-item__heading">{{ paragraph.field_heading.value }}</h3>{% else %}<h2 class="cba-item__heading">{{ paragraph.field_heading.value }}</h2>{% endif %}
+    {% endif %}
+    <div class="cba-item__body">{{ content.field_body }}</div>
+    {% if cta and cta.uri %}<div class="cba-item__footer"><a class="cba-component-button" href="{{ cta.url }}"{% if cba_mt_choices %} data-cba-mt-trigger aria-haspopup="dialog" aria-controls="{{ cba_mt_dialog_id }}"{% endif %}>{{ cta.title|default('Learn more'|t) }} <span aria-hidden="true">→</span></a></div>{% endif %}
+  </div>
+  {% if cba_mt_choices %}
+    <dialog class="cba-mt-dialog" id="{{ cba_mt_dialog_id }}" aria-labelledby="{{ cba_mt_dialog_id }}-title" aria-describedby="{{ cba_mt_dialog_id }}-description">
+      <button type="button" class="cba-mt-dialog__close" data-cba-mt-close aria-label="{{ 'Close Master Trainer choices'|t }}">×</button>
+      <h2 id="{{ cba_mt_dialog_id }}-title">{{ "CBA’s Master Trainer Program"|t }}</h2>
+      <p id="{{ cba_mt_dialog_id }}-description">{{ "Are you a current Master Trainer or interested in learning more about CBA’s Master Trainer Certification Program?"|t }}</p>
+      <div class="cba-mt-dialog__actions">
+        <a class="cba-component-button" href="/credit-as-an-asset-master-trainer-page">{{ 'Current CBA Master Trainer'|t }}</a>
+        <a class="cba-component-button" href="/credit-as-an-asset-master-trainer-certification-program">{{ 'Interested in learning more'|t }}</a>
+      </div>
+    </dialog>
+  {% endif %}
+</article>

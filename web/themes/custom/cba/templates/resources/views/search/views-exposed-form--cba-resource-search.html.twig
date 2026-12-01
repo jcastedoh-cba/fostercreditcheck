@@ -1,0 +1,11 @@
+<div class="cba-search-form__keywords">
+  {{ form.keys }}
+  {{ form.actions }}
+</div>
+<div class="cba-search-form__filters">
+  {{ form.resource_type }}
+  {{ form.topic }}
+  {{ form.free_for_members }}
+  <p class="cba-search-form__clear"><a href="{{ path('view.cba_resource_search.page_1') }}">{{ 'Clear search and filters'|t }}</a></p>
+</div>
+{{ form|without('keys', 'actions', 'resource_type', 'topic', 'free_for_members') }}

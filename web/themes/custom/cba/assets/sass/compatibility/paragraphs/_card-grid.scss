@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_card-grid.scss.
+@use "../../paragraphs/card-grid";
+@include card-grid.defaults;

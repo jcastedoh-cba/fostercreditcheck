@@ -19,9 +19,7 @@ node_modules/
 !/web/sites/*/files/.htaccess
 /web/sites/*/private/
 /web/sites/*/tmp/
-/web/sites/*/settings.php
-/web/sites/*/settings.ddev.php
-/web/sites/*/settings.local.php
+/web/sites/*/settings.*.php
 
 /.ddev/.env
 /.ddev/config.um-local.yaml

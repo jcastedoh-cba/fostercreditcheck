@@ -1,0 +1,598 @@
+@use "../global/typography";
+@use "../layout/account-navigation";
+@use "../abstracts/variables" as *;
+@use "../global/buttons";
+
+// commerce layout and component-specific presentation.
+@include account-navigation.styles;
+
+@include typography.page-heading;
+
+.cart-form {
+  background: $cba-white;
+  border: 1px solid var(--cba-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 8px 24px rgba(18, 51, 95, 0.07);
+  padding: 1rem;
+}
+
+.cba-registration-notice {
+  background: $cba-surface-light;
+  border-left: 4px solid $cba-component-blue;
+  font-size: 0.95rem;
+  margin-block: 1rem;
+  padding: 1rem;
+}
+
+.cart-form table {
+  border-collapse: collapse;
+  margin: 0;
+  width: 100%;
+}
+
+.cart-form table th {
+  background: var(--cba-blue);
+  border-color: var(--cba-blue);
+  color: $cba-white;
+  font-size: 0.9rem;
+  padding: 0.85rem 0.75rem;
+}
+
+.cart-form table td {
+  background: $cba-white;
+  border-color: var(--cba-border);
+  padding: 0.9rem 0.75rem;
+  vertical-align: middle;
+}
+
+.cart-form table tbody tr:hover td {
+  background: #f7fafc;
+}
+
+.cart-form .views-field-purchased-entity a {
+  color: var(--cba-blue);
+  font-weight: 700;
+}
+
+@include buttons.cart-submit;
+
+@include buttons.cart-submit-interaction;
+
+.cart-form .order-total-line {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.cart-form .order-total-line__total {
+  border-top: 2px solid var(--cba-blue);
+  color: var(--cba-blue);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding-top: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .cart-form {
+    overflow-x: auto;
+  }
+  .cart-form table {
+    min-width: 650px;
+  }
+}
+
+.cba-commerce-product {
+  margin: 0 auto;
+  max-width: none;
+  padding: clamp(2rem, 5vw, 4.5rem) 0 clamp(3rem, 7vw, 6rem);
+}
+
+.cba-commerce-product__hero {
+  align-items: start;
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+}
+
+.cba-commerce-product__image {
+  border: 1px solid #d7dde3;
+  min-height: 280px;
+  padding: 0;
+}
+
+.cba-commerce-product__hero--without-image {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cba-commerce-product__image .field,
+.cba-commerce-product__image .field__item,
+.cba-commerce-product__image img {
+  display: block;
+  margin: 0;
+  width: 100%;
+}
+
+.cba-commerce-product__summary {
+  min-width: 0;
+}
+
+.cba-commerce-product__eyebrow {
+  color: var(--cba-blue-bright);
+  font-size: 0.95rem;
+  margin: 0 0 0.45rem;
+}
+
+.cba-commerce-product h1 {
+  color: #d65c28;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin-bottom: 0.65rem;
+  text-transform: none;
+}
+
+.cba-commerce-product__short-description {
+  color: var(--cba-text);
+  margin-bottom: 1.4rem;
+}
+
+.cba-commerce-product__price {
+  color: #111;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin: 0 0 0.85rem;
+}
+
+.cba-commerce-product__purchase .field__label,
+.cba-commerce-product__purchase .form-item-purchased-entity,
+.cba-commerce-product__purchase .form-item-quantity label {
+  display: none;
+}
+
+.cba-commerce-product__purchase .field--name-price {
+  color: #111;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.cba-commerce-product__purchase .commerce-order-item-add-to-cart-form {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cba-commerce-product__purchase .form-item-quantity {
+  margin: 0;
+}
+
+.cba-commerce-product__purchase input[name="quantity"] {
+  max-width: 5rem;
+  text-align: center;
+}
+
+@include buttons.product-purchase;
+
+@include buttons.product-purchase-interaction;
+
+.cba-commerce-product__description {
+  border-top: 1px solid var(--cba-border);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding: 1rem 0 0;
+}
+
+.cba-commerce-product__description h2 {
+  border-top: 3px solid var(--cba-blue-bright);
+  color: var(--cba-green);
+  display: inline-block;
+  font-size: 1rem;
+  padding-top: 0.45rem;
+  text-transform: none;
+}
+
+.cba-commerce-product__description > .field__item,
+.cba-commerce-product__description > .field {
+  margin: 2rem auto 0;
+  max-width: none;
+}
+
+.cba-commerce-product__related {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.cba-commerce-product__related > h2 {
+  color: #111;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 400;
+  text-transform: none;
+}
+
+.cba-commerce-product__related-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cba-commerce-product__related-card {
+  min-width: 0;
+}
+
+.cba-commerce-product__related-image {
+  border: 1px solid #d7dde3;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.cba-commerce-product__related-image .field,
+.cba-commerce-product__related-image .field__item,
+.cba-commerce-product__related-image img {
+  display: block;
+  margin: 0;
+  width: 100%;
+}
+
+.cba-commerce-product__related-image img {
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+  background: $cba-white;
+}
+
+.cba-commerce-product__related-card h3 {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.cba-commerce-product__related-card h3 a {
+  color: $cba-blue-dark;
+  text-decoration: none;
+}
+
+.cba-commerce-product__related-price {
+  color: #111;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.cba-commerce-product__related-purchase .field__label,
+.cba-commerce-product__related-purchase .form-item-purchased-entity,
+.cba-commerce-product__related-purchase .form-item-quantity label {
+  display: none;
+}
+
+.cba-commerce-product__related-purchase .form-item-quantity {
+  margin: 0 0 0.5rem;
+}
+
+@include buttons.related-purchase;
+
+.view-commerce-cart-form .views-field-purchased-entity {
+  min-width: 18rem;
+}
+
+.view-commerce-cart-form .views-field-purchased-entity a {
+  color: var(--cba-blue);
+  font-weight: 600;
+}
+
+.view-commerce-cart-form .views-field-unit-price__number,
+.view-commerce-cart-form .views-field-total-price__number {
+  white-space: nowrap;
+}
+
+.cba-checkout {
+  display: grid;
+  gap: 1.5rem 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 25rem);
+  margin: 0 auto;
+  max-width: none;
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 6rem);
+}
+
+.cba-page--checkout .cba-page-heading {
+  margin-bottom: 0.75rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.cba-page--checkout .cba-block--system-breadcrumb-block {
+  margin-bottom: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.cba-page--checkout .cba-checkout {
+  padding-top: 0.5rem;
+}
+
+.cba-checkout__main,
+.cba-checkout__summary {
+  background: $cba-white;
+  border: 1px solid var(--cba-border);
+  border-radius: 0.35rem;
+  box-shadow: 0 8px 24px rgba(18, 51, 95, 0.07);
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.cba-checkout__main fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.cba-checkout__main fieldset > legend {
+  border-bottom: 3px solid var(--cba-blue-bright);
+  color: var(--cba-blue);
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+  padding: 0 0 0.6rem;
+  width: 100%;
+}
+
+.cba-checkout__main .form-item {
+  margin-bottom: 1rem;
+}
+
+.cba-checkout__main .form-item:last-child {
+  margin-bottom: 0;
+}
+
+.cba-checkout__main .address-container-inline {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cba-checkout__main .address-container-inline > .form-item {
+  margin: 0 0 1rem;
+}
+
+.cba-checkout__main .address-container-inline > .form-item:last-child {
+  margin-bottom: 0;
+}
+
+.cba-checkout__main .js-form-item:has(> input.address-line1) {
+  margin-bottom: 0.75rem !important;
+}
+
+.cba-checkout__main .js-form-item:has(> input.address-line2) {
+  margin-top: 0;
+}
+
+.cba-checkout__main .js-form-type-checkbox.form-check {
+  align-items: center;
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.25rem;
+  padding-left: 0 !important;
+  width: fit-content;
+}
+
+.cba-checkout__main .js-form-type-checkbox.form-check input[type="checkbox"] {
+  flex: 0 0 auto;
+  float: none;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+  position: static;
+  width: 1rem;
+}
+
+.cba-checkout__main .js-form-type-checkbox.form-check label {
+  display: inline;
+  line-height: 1.35;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cba-checkout__main label {
+  color: var(--cba-blue);
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.cba-checkout__main input:not([type="checkbox"]):not([type="radio"]),
+.cba-checkout__main select,
+.cba-checkout__main textarea {
+  border: 1px solid #c7d3df;
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+.cba-checkout__main input:focus,
+.cba-checkout__main select:focus,
+.cba-checkout__main textarea:focus {
+  border-color: var(--cba-blue-bright);
+  box-shadow: 0 0 0 3px rgba(0, 91, 187, 0.12);
+  outline: 0;
+}
+
+.cba-checkout__summary h2 {
+  border-bottom: 3px solid var(--cba-green);
+  color: var(--cba-blue);
+  font-size: 1.35rem;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.6rem;
+}
+
+.cba-checkout__summary .checkout-order-summary table {
+  border-collapse: collapse;
+  min-width: 0;
+  table-layout: auto;
+  width: 100%;
+}
+
+.cba-checkout__summary .checkout-order-summary .view-content {
+  margin: 0;
+}
+
+.cba-checkout__summary .checkout-order-summary .table-responsive {
+  min-width: 0;
+  padding: 0;
+}
+
+.cba-checkout__summary .checkout-order-summary td {
+  border-bottom: 1px solid #e1e7ed;
+  border-left: 0;
+  border-right: 0;
+  padding: 0.85rem 0;
+  vertical-align: top;
+}
+
+.cba-checkout__summary .checkout-order-summary td:first-child {
+  color: #526579;
+  padding-right: 0.75rem;
+  white-space: nowrap;
+}
+
+.cba-checkout__summary .checkout-order-summary td:nth-child(2) {
+  color: var(--cba-blue);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  padding-right: 0.75rem;
+}
+
+.cba-checkout__summary .checkout-order-summary td:last-child {
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cba-checkout__summary .checkout-order-summary .order-total-line {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.cba-checkout__summary .checkout-order-summary .order-total-line__total {
+  border-top: 2px solid var(--cba-blue);
+  color: var(--cba-blue);
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding-top: 0.85rem;
+}
+
+.cba-checkout__actions {
+  grid-column: 1 / -1;
+}
+
+.cba-checkout__actions .form-actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0;
+  width: 100%;
+}
+
+@include buttons.checkout-actions;
+
+@include buttons.checkout-submit-layout;
+
+.cba-checkout__actions .cba-checkout__print {
+  display: block;
+  margin-left: auto;
+}
+
+.cba-print-header {
+  display: none;
+}
+
+.cba-checkout__actions .link--previous {
+  align-items: center;
+  background: $cba-white;
+  border: 1px solid var(--cba-blue);
+  border-radius: 0.25rem;
+  color: var(--cba-blue);
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 2.75rem;
+  order: 1;
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@include buttons.checkout-interaction;
+
+.cba-checkout__actions .link--previous:hover,
+.cba-checkout__actions .link--previous:focus {
+  background: var(--cba-blue);
+  color: $cba-white;
+}
+
+@media print {
+  .cba-utility,
+  .cba-header,
+  .cba-footer,
+  .cba-page--checkout .cba-block--system-breadcrumb-block,
+  .cba-page--account-invoice .cba-block--system-breadcrumb-block,
+  .cba-checkout__actions,
+  [data-drupal-messages] {
+    display: none !important;
+  }
+  .cba-print-header {
+    display: block;
+    margin: 0 0 1.25rem;
+    text-align: center;
+  }
+  .cba-print-header img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 220px;
+  }
+  .cba-main__inner,
+  .cba-checkout {
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .cba-checkout {
+    gap: 1rem;
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+  .cba-checkout__main,
+  .cba-checkout__summary {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 767px) {
+  .cba-commerce-product__related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 991px) {
+  .cba-header__actions {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .cba-commerce-product__hero {
+    grid-template-columns: 1fr;
+  }
+  .cba-commerce-product__image {
+    max-width: 390px;
+  }
+  .cba-checkout {
+    grid-template-columns: 1fr;
+  }
+  .cba-checkout__actions {
+    grid-column: auto;
+  }
+  .cba-checkout__main .address-container-inline {
+    grid-template-columns: 1fr;
+  }
+}

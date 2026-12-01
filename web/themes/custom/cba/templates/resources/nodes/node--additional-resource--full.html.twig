@@ -1,0 +1,53 @@
+{#
+/**
+ * @file
+ * Full Additional Resources post.
+ */
+#}
+<article{{ attributes.addClass('cba-post', 'cba-post--additional-resource', cba_caa_training_overview ? 'cba-post--caa-training-overview' : '') }}>
+  {{ title_prefix }}
+  <div class="cba-post__card">
+    <header class="cba-post__header">
+      <h1{{ title_attributes.addClass('cba-post__title') }}>{{ label }}</h1>
+    </header>
+    {{ cba_page_navigation }}
+
+    <div class="cba-post__primary{{ cba_featured_image ? ' cba-post__primary--with-image' : '' }}">
+      {% if cba_featured_image %}
+        <figure class="cba-post__image">
+          <img
+            src="{{ cba_featured_image.url }}"
+            alt="{{ cba_featured_image.alt }}"
+            {% if cba_featured_image.title %}title="{{ cba_featured_image.title }}"{% endif %}
+            loading="lazy"
+          />
+        </figure>
+      {% endif %}
+
+      {% if content.body %}
+        <div class="cba-post__body">
+          {{ content.body }}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if content.field_additional_resources %}
+      <div class="cba-post__resources">
+        {{ content.field_additional_resources }}
+      </div>
+    {% endif %}
+
+  {% if cba_categories %}
+    <footer class="cba-post__taxonomy" aria-label="{{ 'Categories'|t }}">
+      <span class="cba-post__taxonomy-label">{{ 'Categories'|t }}</span>
+      <ul class="cba-post__categories">
+        {% for category in cba_categories %}
+          <li><span>{{ category }}</span></li>
+        {% endfor %}
+      </ul>
+    </footer>
+  {% endif %}
+
+  </div>
+  {{ title_suffix }}
+</article>

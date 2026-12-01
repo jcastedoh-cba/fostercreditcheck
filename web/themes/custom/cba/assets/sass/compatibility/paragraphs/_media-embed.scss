@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_media-embed.scss.
+@use "../../paragraphs/media-embed";
+@include media-embed.defaults;

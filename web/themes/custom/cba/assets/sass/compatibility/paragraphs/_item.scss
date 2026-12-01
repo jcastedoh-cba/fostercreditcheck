@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_item.scss.
+@use "../../paragraphs/item";
+@include item.defaults;

@@ -1,0 +1,7 @@
+{# Render the field through Drupal so View access, cache metadata and AJAX remain intact. #}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--views-reference') }}>
+  {% if paragraph.field_section_title.value %}
+    <h2 class="cba-views-reference__title">{{ paragraph.field_section_title.value }}</h2>
+  {% endif %}
+  {{ content.field_view }}
+</section>

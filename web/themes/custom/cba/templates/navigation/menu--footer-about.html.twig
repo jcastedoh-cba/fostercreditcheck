@@ -1,0 +1,35 @@
+{#
+/**
+ * CBA footer websites menu with compact registered-trademark markup.
+ */
+#}
+{% import _self as menus %}
+{{ menus.menu_links(items, attributes.addClass('clearfix', 'nav'), 0) }}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    <ul{{ attributes }}>
+      {% for item in items %}
+        {% set item_classes = [
+          'menu-item',
+          item.is_expanded ? 'menu-item--expanded',
+          item.is_collapsed ? 'menu-item--collapsed',
+          item.in_active_trail ? 'menu-item--active-trail'
+        ] %}
+        <li{{ item.attributes.addClass(item_classes) }}>
+          <a href="{{ item.url }}">
+            {% if '®' in item.title %}
+              {{ item.title|replace({'®': ''}) }}<sup aria-label="Registered trademark">®</sup>
+            {% else %}
+              {{ item.title }}
+            {% endif %}
+          </a>
+          {% if item.below %}
+            {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

@@ -1,0 +1,81 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  // Drupal's local task tabs are rendered as a navigation list. Keep the
+  // semantic list, but present it as a compact horizontal admin tab strip.
+  .cba-main nav.tabs {
+    margin: 0 0 2rem;
+    padding: 0;
+
+    > ul.primary.nav-tabs,
+    > ul.tabs,
+    > ul.nav-tabs {
+      align-items: flex-end;
+      border-bottom: 1px solid $cba-border;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    > ul > li {
+      display: block;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    > ul > li > a {
+      align-items: center;
+      background: $cba-white;
+      border: 1px solid $cba-border;
+      border-bottom-color: $cba-border;
+      border-radius: $cba-radius $cba-radius 0 0;
+      color: $cba-blue;
+      display: inline-flex;
+      font-size: 0.95rem;
+      font-weight: 600;
+      justify-content: center;
+      line-height: 1.2;
+      min-height: 2.75rem;
+      padding: 0.7rem 1rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    > ul > li > a:hover,
+    > ul > li > a:focus {
+      background: #edf3f9;
+      border-color: $cba-blue-bright;
+      color: $cba-blue-dark;
+      text-decoration: none;
+    }
+
+    > ul > li.active > a,
+    > ul > li > a.is-active {
+      background: $cba-blue;
+      border-color: $cba-blue;
+      color: $cba-white;
+    }
+
+    > ul > li > a:focus-visible {
+      outline: 3px solid rgba(1, 112, 185, 0.35);
+      outline-offset: 2px;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .cba-main nav.tabs {
+      margin-bottom: 1.5rem;
+
+      > ul > li > a {
+        font-size: 0.88rem;
+        min-height: 2.5rem;
+        padding: 0.6rem 0.75rem;
+      }
+    }
+  }
+}

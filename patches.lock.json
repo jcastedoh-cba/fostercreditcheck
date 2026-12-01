@@ -1,0 +1,17 @@
+{
+    "_hash": "578292c71587ed63f3d002ec196b71b4e81429753931811f1087a3a199bf39fb",
+    "patches": {
+        "drupal/tb_megamenu": [
+            {
+                "package": "drupal/tb_megamenu",
+                "description": "PHP 8.4 explicit nullable saveError parameters",
+                "url": "patches/tb_megamenu-php84-nullable-types.patch",
+                "sha256": "a6f35408895347ddd379e09c6b7711878fee95e96d0b4b3a2457c3a4fe61499b",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

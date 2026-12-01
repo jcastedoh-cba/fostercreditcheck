@@ -1,0 +1,86 @@
+global:
+  version: 1.24.10
+  css:
+    theme:
+      assets/css/cba.css: {}
+      assets/css/cba-commerce.css: {}
+      assets/css/cba-navigation.css: {}
+      assets/css/cba-paragraphs.css: {}
+      assets/css/cba-catalog.css: {}
+      assets/css/cba-elements.css: { weight: 90 }
+      assets/css/cba-links.css: { weight: 100 }
+  js:
+    assets/js/cba.js: {}
+    assets/js/cba-navigation.js: {}
+    assets/js/cba-catalog.js: {}
+  dependencies:
+  - core/drupal
+  - core/once
+site-features:
+  version: 1.0.9
+  css:
+    theme:
+      assets/css/cba-site-features.css: {}
+  js:
+    assets/js/cba-slider.js: {}
+  dependencies:
+  - cba/global
+  - core/drupal
+  - core/once
+search:
+  version: 1.3.8
+  css:
+    theme:
+      assets/css/cba-search.css: {}
+  js:
+    assets/js/cba-search.js: {}
+  dependencies:
+  - cba/global
+  - core/drupal
+  - core/once
+posts:
+  version: 1.10.11
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css:
+        type: external
+        minified: true
+      assets/css/cba-posts.css: {}
+  dependencies:
+  - cba/global
+profile:
+  version: 1.10.15
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css:
+        type: external
+        minified: true
+      assets/css/cba-profile.css: {}
+  js:
+    assets/js/cba-profile.js: {}
+  dependencies:
+  - cba/global
+  - core/drupal
+  - core/once
+organization:
+  version: 1.10.3
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css:
+        type: external
+        minified: true
+      assets/css/cba-organization.css: {}
+  dependencies:
+  - cba/global
+lms:
+  version: 1.10.10
+  css:
+    theme:
+      assets/css/cba-lms.css: {}
+  js:
+    assets/js/cba-lms.js: {}
+  dependencies:
+  - cba/global
+  - core/drupal
+  - core/once
+

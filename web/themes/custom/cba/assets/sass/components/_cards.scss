@@ -1,0 +1,28 @@
+@use "../abstracts/variables" as *;
+
+.cba-card-grid,
+.paragraph--type--card-group .field--name-field-cards,
+.paragraph--type--service-cards .field--name-field-cards {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cba-card,
+.paragraph--type--card-item,
+.paragraph--type--service-card {
+  background: $cba-white;
+  border: 1px solid $cba-border;
+  border-radius: $cba-radius;
+  box-shadow: 0 8px 18px rgba(18, 51, 95, 0.06);
+  height: 100%;
+  padding: 1.5rem;
+
+  h3 {
+    color: $cba-blue;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+}

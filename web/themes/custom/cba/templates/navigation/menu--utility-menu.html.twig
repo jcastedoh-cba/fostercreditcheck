@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Utility menu template for the CBA top bar.
+ */
+#}
+{% import _self as menus %}
+{{ menus.menu_links(items, attributes.addClass('cba-utility-menu'), 0) }}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{ attributes }}>
+    {% else %}
+      <ul class="cba-utility-menu__submenu">
+    {% endif %}
+    {% for item in items %}
+      {% if item.cba_search|default(false) %}
+        {% include '@cba/navigation/cba-utility-search.html.twig' with {'search_url': item.cba_search_url, 'search_label': item.cba_search_label} only %}
+      {% else %}
+      {% set title_clean = item.title|render|striptags|lower|replace({' ': '-', '&amp;': 'and', '&': 'and', '/': '-', '.': '', ',': '', "'": ''}) %}
+      {% set item_classes = [
+        'cba-utility-menu__item',
+        item.is_expanded ? 'cba-utility-menu__item--expanded',
+        item.is_collapsed ? 'cba-utility-menu__item--collapsed',
+        item.in_active_trail ? 'cba-utility-menu__item--active-trail'
+      ] %}
+      {% set link_classes = [
+        'cba-utility-menu__link',
+        'cba-utility-menu__link--' ~ title_clean
+      ] %}
+      <li{{ item.attributes.addClass(item_classes) }}{% if item.cba_site %} data-cba-site="{{ item.cba_site }}"{% endif %}>
+        <a href="{{ item.url }}" class="{{ link_classes|join(' ') }}">{{ item.title }}</a>
+        {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+      </li>
+      {% endif %}
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

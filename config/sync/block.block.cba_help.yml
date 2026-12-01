@@ -1,0 +1,22 @@
+uuid: cd433a77-594d-48d0-9178-cb85843b2318
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - cba
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: cba_help
+theme: cba
+region: content
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

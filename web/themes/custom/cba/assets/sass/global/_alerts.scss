@@ -1,0 +1,238 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  [data-drupal-messages] {
+    width: 100%;
+  }
+
+  .cba-masquerade-bar {
+    background: $cba-blue-dark;
+    border-bottom: 3px solid $cba-gold;
+    color: $cba-white;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    width: 100%;
+  }
+
+  .cba-masquerade-bar__inner {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.55rem;
+    margin: 0 auto;
+    max-width: var(--cba-container);
+    padding: 0.65rem 15px;
+    width: 100%;
+  }
+
+  .cba-masquerade-bar a {
+    color: $cba-white;
+    font-weight: 700;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .cba-masquerade-bar a:hover,
+  .cba-masquerade-bar a:focus {
+    color: #f6c454;
+  }
+
+  [data-drupal-messages] > .alert {
+    margin-left: calc(50% - 50vw);
+    max-width: none;
+    width: 100vw;
+  }
+
+  [data-drupal-messages] .alert-heading {
+    color: $cba-blue-dark;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.25;
+    margin: 0 0 0.15rem;
+    text-transform: none;
+  }
+
+  [data-drupal-messages] .alert > svg {
+    flex: 0 0 1.25rem;
+    height: 1.25rem;
+    margin: 0.2rem 0.15rem 0 0;
+    width: 1.25rem;
+  }
+
+  [data-drupal-messages] .alert p {
+    margin: 0;
+  }
+
+  [data-drupal-messages] .messages__wrapper {
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    max-width: none;
+    padding: 0 1rem;
+    width: 100vw;
+  }
+
+  [data-drupal-messages] .messages {
+    margin: 0 0 0.75rem;
+  }
+
+  [data-drupal-messages] .messages__content,
+  [data-drupal-messages] .alert {
+    align-items: flex-start;
+    border: 1px solid transparent;
+    border-left-width: 5px;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.5;
+    margin: 0;
+    max-width: none;
+    padding: 0.85rem 3rem 0.85rem 1rem;
+    position: relative;
+    width: 100vw;
+  }
+
+  [data-drupal-messages] .messages__item {
+    display: block;
+    flex: 1 1 auto;
+  }
+
+  [data-drupal-messages] .messages--status .messages__content,
+  [data-drupal-messages] .alert-success {
+    background-color: #eef8f1;
+    border-color: #2f8f46;
+    color: #1f5f2f;
+  }
+
+  [data-drupal-messages] .messages--warning .messages__content,
+  [data-drupal-messages] .alert-warning {
+    background-color: #fff7e6;
+    border-color: $cba-gold;
+    color: #6f4a00;
+  }
+
+  [data-drupal-messages] .messages--error .messages__content,
+  [data-drupal-messages] .alert-danger {
+    background-color: #fdeeee;
+    border-color: #c43b3b;
+    color: #7a1f1f;
+  }
+
+  [data-drupal-messages] .btn-close {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: currentColor;
+    display: flex;
+    height: 2rem;
+    justify-content: center;
+    opacity: 0.7;
+    padding: 0;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.55rem;
+    width: 2rem;
+
+    &::before {
+      content: "\00d7";
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    &:hover,
+    &:focus {
+      opacity: 1;
+    }
+  }
+
+  [data-drupal-messages] .cba-message-is-dismissing {
+    opacity: 0;
+    transition: opacity 150ms ease-in-out;
+  }
+
+  @media (max-width: 575px) {
+    .cba-masquerade-bar__inner {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-site-wrapper .messages:not(:has(.messages__content)),
+  .cba-site-wrapper .alert:not(:where([data-drupal-messages] .alert)) {
+    border: 1px solid var(--cba-message-border, $cba-blue);
+    border-left-width: 5px;
+    border-radius: 4px;
+    padding: 1rem 1.25rem;
+    margin: 0 0 1rem;
+    background: var(--cba-message-bg, #edf4fb);
+    color: var(--cba-message-text, $cba-blue-dark);
+    box-shadow: none;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .cba-site-wrapper .messages:not(:has(.messages__content)) p:last-child,
+  .cba-site-wrapper
+    .alert:not(:where([data-drupal-messages] .alert))
+    p:last-child {
+    margin-bottom: 0;
+  }
+
+  .cba-site-wrapper .messages:not(:has(.messages__content)) a,
+  .cba-site-wrapper .alert:not(:where([data-drupal-messages] .alert)) a {
+    color: inherit;
+  }
+
+  .cba-site-wrapper [data-drupal-messages].alert-wrapper {
+    position: static;
+    inset: auto;
+    width: 100%;
+    max-height: none;
+    margin: 1rem 0;
+    z-index: auto;
+  }
+
+  .cba-site-wrapper
+    [data-drupal-messages]
+    :is(.messages__wrapper, .messages__content, .alert) {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    box-shadow: none;
+  }
+
+  .cba-site-wrapper [data-drupal-messages] .messages__wrapper {
+    padding-inline: 0;
+  }
+
+  .cba-site-wrapper [data-drupal-messages] a {
+    color: inherit;
+  }
+
+  .cba-site-wrapper :is(.messages--status, .alert-success) {
+    --cba-message-bg: #eef8f1;
+    --cba-message-border: #2f8f46;
+    --cba-message-text: #1f5f2f;
+  }
+
+  .cba-site-wrapper :is(.messages--warning, .alert-warning) {
+    --cba-message-bg: #fff7e6;
+    --cba-message-border: #{$cba-gold};
+    --cba-message-text: #6f4a00;
+  }
+
+  .cba-site-wrapper :is(.messages--error, .alert-danger) {
+    --cba-message-bg: #fdeeee;
+    --cba-message-border: #c43b3b;
+    --cba-message-text: #7a1f1f;
+  }
+}

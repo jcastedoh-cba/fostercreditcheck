@@ -1,0 +1,46 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--two-column-layout {
+    margin: clamp(2rem, 5vw, 4rem) auto;
+    max-width: var(--cba-container);
+
+    .cba-two-column__heading {
+      color: $cba-blue-dark;
+    }
+    .cba-two-column__intro {
+      margin-bottom: 1.5rem;
+    }
+    .cba-two-column__columns {
+      display: grid;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cba-two-column__column {
+      background: $cba-soft;
+      border-radius: $cba-radius;
+      padding: clamp(1rem, 3vw, 1.75rem);
+    }
+
+    @media (max-width: 700px) {
+      .cba-two-column__columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-two-column__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .cba-two-column__column {
+    min-width: 0;
+  }
+}
