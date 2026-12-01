@@ -174,9 +174,9 @@ $navigation = [
   ],
   'utility-menu' => [
     7 => ['Credit Builders Alliance', 'https://creditbuildersalliance.org/', 0],
-    9 => ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/', 1],
-    10 => ['Rent Reporting Center', 'https://rentreportingcenter.org/', 2],
-    8 => ['Training Institute', 'https://cbatraininginstitute.org/', 3],
+    8 => ['Training Institute', 'https://cbatraininginstitute.org/', 1],
+    9 => ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/', 2],
+    10 => ['Rent Reporting Center', 'https://rentreportingcenter.org/', 3],
     12 => ['Find a Member', 'https://www.creditbuildersalliance.org/find-a-member', 4],
     13 => ['Pay Your Invoice', 'https://creditbuildersalliance.org/pay-your-invoice/', 5],
     14 => ['Marketplace', 'https://creditbuildersalliance.org/cba-marketplace/', 6],
