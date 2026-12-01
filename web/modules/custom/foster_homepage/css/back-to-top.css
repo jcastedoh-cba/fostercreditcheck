@@ -1,16 +1,16 @@
 #backtotop {
   background: #dda01e;
   border: 0;
-  border-radius: 0.2rem;
-  bottom: auto;
+  border-radius: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
   box-shadow: 0 2px 8px rgb(18 51 95 / 25%);
   color: var(--cba-blue-dark, #12335f);
   font-size: 0;
   height: 2.75rem;
-  inset-block-end: max(1rem, env(safe-area-inset-bottom));
-  inset-inline-end: 1rem;
+  left: auto;
   padding: 0;
-  right: auto;
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
   width: 2.75rem;
   z-index: 300;
 }
