@@ -174,8 +174,9 @@ $navigation = [
   ],
   'utility-menu' => [
     7 => ['Credit Builders Alliance', 'https://creditbuildersalliance.org/', 0],
-    9 => ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/', 2],
-    10 => ['Rent Reporting Center', 'https://rentreportingcenter.org/', 3],
+    9 => ['CBA Fund', 'https://creditbuildersalliance.org/cba-services/cba-fund/', 1],
+    10 => ['Rent Reporting Center', 'https://rentreportingcenter.org/', 2],
+    8 => ['Training Institute', 'https://cbatraininginstitute.org/', 3],
     12 => ['Find a Member', 'https://www.creditbuildersalliance.org/find-a-member', 4],
     13 => ['Pay Your Invoice', 'https://creditbuildersalliance.org/pay-your-invoice/', 5],
     14 => ['Marketplace', 'https://creditbuildersalliance.org/cba-marketplace/', 6],
@@ -187,7 +188,9 @@ $menu_uuid = static fn (int $id): string => sprintf('fc52f21b-9356-4810-8d96-%01
 foreach ($navigation as $menu => $links) {
   foreach ($links as $id => [$title, $uri, $weight]) {
     $uuid = $menu_uuid($id);
-    if (!$menu_links->loadByProperties(['uuid' => $uuid, 'menu_name' => $menu])) {
+    $existing_links = $menu_links->loadByProperties(['uuid' => $uuid, 'menu_name' => $menu]);
+    $link = reset($existing_links);
+    if (!$link) {
       MenuLinkContent::create([
         'uuid' => $uuid,
         'title' => $title,
@@ -196,19 +199,19 @@ foreach ($navigation as $menu => $links) {
         'weight' => $weight,
       ])->save();
     }
+    elseif ($menu === 'utility-menu' && $link->label() === $title && $link->get('link')->uri === $uri) {
+      if ((int) $link->getWeight() !== $weight || !$link->isEnabled()) {
+        $link->set('weight', $weight)->set('enabled', TRUE)->save();
+      }
+    }
   }
 }
 
-// Retire only the original seeded links replaced by the shared utility bar.
-foreach ([
-  8 => ['Training Institute', 'https://cbatraininginstitute.org/'],
-  11 => ['LinkedIn', 'https://www.linkedin.com/company/creditbuildersalliance'],
-] as $id => [$title, $uri]) {
-  $links = $menu_links->loadByProperties(['uuid' => $menu_uuid($id), 'menu_name' => 'utility-menu']);
-  $link = reset($links);
-  if ($link && $link->isEnabled() && $link->label() === $title && $link->get('link')->uri === $uri) {
-    $link->set('enabled', FALSE)->save();
-  }
+// Keep the earlier Foster-specific LinkedIn seed out of the shared utility bar.
+$links = $menu_links->loadByProperties(['uuid' => $menu_uuid(11), 'menu_name' => 'utility-menu']);
+$link = reset($links);
+if ($link && $link->isEnabled() && $link->label() === 'LinkedIn' && $link->get('link')->uri === 'https://www.linkedin.com/company/creditbuildersalliance') {
+  $link->set('enabled', FALSE)->save();
 }
 
 $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');

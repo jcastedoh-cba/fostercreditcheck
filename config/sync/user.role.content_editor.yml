@@ -7,11 +7,11 @@ dependencies:
   module:
     - contextual
     - file
-    - navigation
     - node
     - path
     - system
     - taxonomy
+    - toolbar
 _core:
   default_config_hash: og55Zu0F-q-X8zG0Ohrls49zws6IrmmosZS-30Es8vw
 id: content_editor
@@ -23,7 +23,7 @@ permissions:
   - 'access content overview'
   - 'access contextual links'
   - 'access files overview'
-  - 'access navigation'
+  - 'access toolbar'
   - 'administer url aliases'
   - 'create terms in tags'
   - 'create url aliases'

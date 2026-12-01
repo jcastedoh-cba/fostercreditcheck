@@ -30,7 +30,14 @@ foreach ($split_environments as $split) {
   $config["config_split.config_split.$split"]['status'] = $environment === $split;
 }
 
-if ($environment === 'stage') {
+if ($environment === 'local') {
+  $config['environment_indicator.indicator'] = ($config['environment_indicator.indicator'] ?? []) + [
+    'name' => 'Local',
+    'bg_color' => '#006400',
+    'fg_color' => '#ffffff',
+  ];
+}
+elseif ($environment === 'stage') {
   // An empty reroute address suppresses delivery until a test recipient is set.
   $mail_recipient = trim((string) getenv('DRUPAL_REROUTE_EMAIL_ADDRESS'));
   $config['reroute_email.settings']['address'] =
