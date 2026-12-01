@@ -1,0 +1,11 @@
+# Build-time only: do not start/restart the established DDEV site to apply this.
+# Upgrade the selected PHP 8.5 branch from DDEV's configured signed APT sources.
+# 2026-11-19: packages.sury.org offers 8.5.13 for Debian trixie/amd64.
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends --only-upgrade \
+       php8.5-cli php8.5-common php8.5-fpm \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends php8.5-apcu php8.5-uploadprogress \
+    && php8.5 -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 && version_compare(PHP_VERSION, "8.5.13", ">=") ? 0 : 1);' \
+    && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' php8.5-fpm)" ge 8.5.13 \
+    && php8.5 -r 'exit(extension_loaded("apcu") && extension_loaded("uploadprogress") ? 0 : 1);' \
+    && rm -rf /var/lib/apt/lists/*

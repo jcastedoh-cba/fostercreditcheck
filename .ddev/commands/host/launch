@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+## Description: Open fostercreditcheck through the laptop's UM forwarding
+## Usage: launch [path] [-m|--mailpit] [--print-url]
+## Example: ddev launch
+## Example: ddev launch /user/login
+## Flags: [{"Name":"mailpit","Shorthand":"m","Usage":"open Mailpit using the standard DDEV URL"},{"Name":"print-url","Usage":"print the resolved URL without opening a browser"}]
+
+set -euo pipefail
+
+# Browser commands must never implicitly start/recreate this quarantined project.
+if [[ "$DDEV_APPROOT" != '/home/jcastedoh/Sites/projects/fostercreditcheck' || "$(hostname -s)" != 'UM' ]]; then
+  echo 'This browser shortcut is restricted to native UM fostercreditcheck.' >&2
+  exit 1
+fi
+for service in web db; do
+  state="$(docker inspect --format '{{.State.Status}}|{{if .State.Health}}{{.State.Health.Status}}{{end}}' "ddev-fostercreditcheck-$service")" || exit 1
+  if [[ "$state" != 'running|healthy' ]]; then
+    echo "Foster Credit Check $service is not healthy. Browser launch will not start or recreate containers; use the reviewed guarded startup." >&2
+    exit 1
+  fi
+done
+web_environment="$(docker inspect --format '{{range .Config.Env}}{{println .}}{{end}}' ddev-fostercreditcheck-web)" || exit 1
+if ! grep -Fxq 'DRUPAL_ENV=um-local' <<< "$web_environment"; then
+  echo 'Foster Credit Check is not using its guarded UM profile. Browser launch is blocked.' >&2
+  exit 1
+fi
+export no_recursion=true
+
+global_launch="${DDEV_GLOBAL_DIR:-$HOME/.ddev}/commands/host/launch"
+args=("$@")
+if [[ "${DDEV_APPROOT:-}" == '/home/jcastedoh/Sites/projects/fostercreditcheck' && "$(hostname -s)" == 'UM' ]]; then
+  use_laptop_default=true
+  target_index=-1
+  for ((i=0; i<${#args[@]}; i++)); do
+    case "${args[$i]}" in
+      -m|--mailpit|--mailhog|-h|--help) use_laptop_default=false ;;
+      --print-url) ;;
+      --) if (( i+1 < ${#args[@]} )); then target_index=$((i+1)); fi; break ;;
+      -*) use_laptop_default=false ;;
+      *) target_index=$i; break ;;
+    esac
+  done
+  if [[ "$use_laptop_default" == true ]]; then
+    base='https://fostercreditcheck.ddev.site'
+    if (( target_index < 0 )); then
+      args+=("${base}/")
+    else
+      target="${args[$target_index]}"
+      case "$target" in
+        http://*|https://*|:*) ;;
+        *) args[$target_index]="$base/${target#/}" ;;
+      esac
+    fi
+  fi
+fi
+exec bash "$global_launch" "${args[@]}"

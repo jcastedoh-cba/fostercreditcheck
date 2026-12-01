@@ -1,0 +1,9 @@
+# UM Foster Credit Check hostname alias; uses the existing trusted *.ddev.site certificate.
+http:
+  routers:
+    fostercreditcheck-ddev-site-https:
+      entryPoints:
+      - http-443
+      rule: Host(`fostercreditcheck.ddev.site`)
+      service: fostercreditcheck-web-80
+      tls: {}

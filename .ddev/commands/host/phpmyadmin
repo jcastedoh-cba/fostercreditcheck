@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+## Description: Open this UM project's phpMyAdmin through laptop port 18082
+## Usage: phpmyadmin [--print-url]
+## Example: ddev phpmyadmin
+## Flags: [{"Name":"print-url","Usage":"print the URL without opening a browser"}]
+
+set -euo pipefail
+if [[ "${DDEV_APPROOT:-}" != '/home/jcastedoh/Sites/projects/fostercreditcheck' || "$(hostname -s)" != 'UM' ]]; then
+  echo 'This browser shortcut is scoped to the native UM fostercreditcheck project.' >&2
+  exit 1
+fi
+exec ddev launch "$@" 'http://localhost:18082/'

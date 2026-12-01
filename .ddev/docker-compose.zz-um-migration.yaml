@@ -1,0 +1,10 @@
+services:
+  web:
+    environment:
+      DRUPAL_ENV: um-local
+  phpmyadmin:
+    environment:
+      HTTP_EXPOSE: ''
+      HTTPS_EXPOSE: ''
+    ports:
+    - 127.0.0.1:18082:80
