@@ -28,6 +28,18 @@ function foster_homepage_theme(): array {
 }
 
 /**
+ * Implements hook_preprocess_HOOK() for paragraph templates.
+ */
+function foster_homepage_preprocess_paragraph(array &$variables): void {
+  if ($variables['paragraph']->uuid() !== 'd9fe48b7-a459-4d7f-b161-c9d594515cc6') {
+    return;
+  }
+
+  $variables['attributes']['class'][] = 'foster-requirement';
+  $variables['#attached']['library'][] = 'foster_homepage/requirement';
+}
+
+/**
  * Implements hook_page_attachments().
  */
 function foster_homepage_page_attachments(array &$attachments): void {

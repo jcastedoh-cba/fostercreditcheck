@@ -10,6 +10,12 @@ public_footer:
       css/public-footer.css: {}
   dependencies:
     - cba/global
+requirement:
+  css:
+    theme:
+      css/requirement.css: {}
+  dependencies:
+    - cba/global
 back_to_top:
   css:
     theme:
