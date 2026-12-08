@@ -31,12 +31,27 @@ function foster_homepage_theme(): array {
  * Implements hook_preprocess_HOOK() for paragraph templates.
  */
 function foster_homepage_preprocess_paragraph(array &$variables): void {
-  if ($variables['paragraph']->uuid() !== 'd9fe48b7-a459-4d7f-b161-c9d594515cc6') {
+  $paragraph = $variables['paragraph'];
+  if ($paragraph->bundle() !== 'rich_text') {
     return;
   }
 
-  $variables['attributes']['class'][] = 'foster-requirement';
-  $variables['#attached']['library'][] = 'foster_homepage/requirement';
+  $title = $paragraph->hasField('field_section_title') ? $paragraph->get('field_section_title')->value : NULL;
+  if ($title !== NULL && $title !== '') {
+    $variables['content']['field_item'] = [
+      'heading' => [
+        '#type' => 'inline_template',
+        '#template' => '<h2 class="foster-section-heading">{{ title }}</h2>',
+        '#context' => ['title' => $title],
+      ],
+      'items' => $variables['content']['field_item'] ?? [],
+    ];
+  }
+
+  if ($paragraph->uuid() === 'd9fe48b7-a459-4d7f-b161-c9d594515cc6') {
+    $variables['attributes']['class'][] = 'foster-requirement';
+    $variables['#attached']['library'][] = 'foster_homepage/requirement';
+  }
 }
 
 /**

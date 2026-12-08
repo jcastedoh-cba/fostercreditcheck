@@ -19,12 +19,8 @@ if (!$homepage) {
   throw new RuntimeException('Create the Foster homepage before setting up its paragraphs.');
 }
 $requirement_uuid = 'd9fe48b7-a459-4d7f-b161-c9d594515cc6';
-if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
-  return;
-}
-if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load('card_grid')
-  || !FieldConfig::loadByName('paragraph', 'slideshow', 'field_body')) {
-  throw new RuntimeException('Import the homepage paragraph configuration before setting up its content.');
+if (!FieldConfig::loadByName('paragraph', 'rich_text', 'field_section_title')) {
+  throw new RuntimeException('Import the Section Content title field before setting up the requirement section.');
 }
 
 $source = file_get_contents(__DIR__ . '/homepage-content.json');
@@ -32,6 +28,68 @@ if ($source === FALSE) {
   throw new RuntimeException('Could not read the Foster homepage copy.');
 }
 $copy = json_decode($source, TRUE, 512, JSON_THROW_ON_ERROR);
+
+$formatted = static fn (string $markup): array => [
+  'value' => Xss::filter($markup, ['a', 'b', 'blockquote', 'br', 'div', 'em', 'h3', 'i', 'li', 'ol', 'p', 'span', 'strong', 'ul']),
+  'format' => 'full_html',
+];
+$item = static function (string $heading, string $body = '', array $fields = []) use ($formatted): Paragraph {
+  $values = ['type' => 'item', 'field_heading' => $heading] + $fields;
+  if ($body !== '') {
+    $values['field_body'] = $formatted($body);
+  }
+  return Paragraph::create($values);
+};
+$references = static fn (array $paragraphs): array => array_map(static fn (Paragraph $paragraph): array => ['entity' => $paragraph], $paragraphs);
+$requirement_parts = static function (string $markup): array {
+  $document = Html::load($markup);
+  $nodes = array_values(array_filter(
+    iterator_to_array($document->getElementsByTagName('body')->item(0)->childNodes),
+    static fn (\DOMNode $node): bool => $node->nodeType !== XML_TEXT_NODE || trim($node->textContent) !== '',
+  ));
+  if (array_map(static fn (\DOMNode $node): string => $node->nodeName, $nodes) !== ['p', 'p', 'h3', 'p']) {
+    throw new RuntimeException('Expected the requirement, agency explanation, and rationale in the existing homepage copy.');
+  }
+  return [
+    $document->saveHTML($nodes[0]),
+    $document->saveHTML($nodes[1]),
+    $document->saveHTML($nodes[2]) . "\n" . $document->saveHTML($nodes[3]),
+  ];
+};
+
+if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
+  foreach ($homepage->get('field_content_sections') as $reference) {
+    $requirement = $reference->entity;
+    if ($requirement?->uuid() !== $requirement_uuid || !$requirement->get('field_section_title')->isEmpty() || $requirement->get('field_item')->count() !== 1) {
+      continue;
+    }
+
+    $first_item = $requirement->get('field_item')->first()->entity;
+    if ($first_item?->bundle() !== 'item') {
+      throw new RuntimeException('The homepage requirement section is missing its original Item.');
+    }
+    [$notice, $agencies, $rationale] = $requirement_parts($first_item->get('field_body')->value ?? '');
+    $first_item->set('field_heading', NULL);
+    $first_item->set('field_body', $formatted($notice));
+    $first_item->setNewRevision(TRUE);
+    $first_item->save();
+    $requirement->set('field_section_title', $copy['requirement']['heading']);
+    $requirement->set('field_item', $references([$first_item, $item('', $agencies), $item('', $rationale)]));
+    $requirement->setNewRevision(TRUE);
+    $requirement->save();
+    $reference->target_revision_id = $requirement->getRevisionId();
+    $homepage->setNewRevision(TRUE);
+    $homepage->setRevisionLogMessage('Split the requirement section into three editable Items.');
+    $homepage->save();
+    break;
+  }
+  return;
+}
+
+if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load('card_grid')
+  || !FieldConfig::loadByName('paragraph', 'slideshow', 'field_body')) {
+  throw new RuntimeException('Import the homepage paragraph configuration before setting up its content.');
+}
 
 $hero_reference = $homepage->get('field_home_hero')->first();
 $hero = $hero_reference?->entity;
@@ -67,18 +125,6 @@ if (!$media) {
   $media->save();
 }
 
-$formatted = static fn (string $markup): array => [
-  'value' => Xss::filter($markup, ['a', 'b', 'blockquote', 'br', 'div', 'em', 'h3', 'i', 'li', 'ol', 'p', 'span', 'strong', 'ul']),
-  'format' => 'full_html',
-];
-$item = static function (string $heading, string $body = '', array $fields = []) use ($formatted): Paragraph {
-  $values = ['type' => 'item', 'field_heading' => $heading] + $fields;
-  if ($body !== '') {
-    $values['field_body'] = $formatted($body);
-  }
-  return Paragraph::create($values);
-};
-$references = static fn (array $paragraphs): array => array_map(static fn (Paragraph $paragraph): array => ['entity' => $paragraph], $paragraphs);
 $section = static fn (string $type, array $items, array $fields = []): Paragraph => Paragraph::create([
   'type' => $type,
   'status' => TRUE,
@@ -102,7 +148,10 @@ foreach ($copy['actions'] as $link) {
 $actions = '<p class="d-flex flex-wrap gap-3">' . implode(' ', $buttons) . '</p>' . $copy['follow_up'];
 
 $sections = [
-  $section('rich_text', [$item($copy['requirement']['heading'], $copy['requirement']['body'])], ['uuid' => $requirement_uuid]),
+  $section('rich_text', array_map(static fn (string $part): Paragraph => $item('', $part), $requirement_parts($copy['requirement']['body'])), [
+    'uuid' => $requirement_uuid,
+    'field_section_title' => $copy['requirement']['heading'],
+  ]),
   $section('rich_text', [$item($copy['access']['heading'], '<div id="ACCESS_REPORTS">' . $copy['access']['body'] . '</div>', [
     'field_media' => ['target_id' => $media->id()],
     'field_media_alignment' => 'right',
