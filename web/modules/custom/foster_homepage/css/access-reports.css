@@ -1,5 +1,5 @@
 .foster-access-reports {
-  --foster-access-background: #eff1f4;
+  --foster-access-background: #f2f4f7;
   --foster-column-widths: minmax(0, 3.15fr) minmax(0, 1fr);
   --foster-heading-gap: 1.5rem;
   isolation: isolate;
@@ -18,7 +18,13 @@
 }
 
 .foster-access-reports #ACCESS_REPORTS {
+  color: var(--foster-section-text-color);
   text-align: center;
+}
+
+.foster-access-reports :is(#ACCESS_REPORTS, .foster-tabs__panel) p {
+  font-size: var(--foster-section-body-size);
+  line-height: var(--foster-section-body-leading);
 }
 
 .foster-access-reports #ACCESS_REPORTS p:last-child {
@@ -37,7 +43,20 @@
   background: transparent;
 }
 
+.foster-access-reports .foster-tabs__tab {
+  background: #fafcfe;
+  color: #444;
+  font-size: clamp(0.875rem, 1.65vw, var(--foster-section-subheading-size));
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.foster-access-reports .foster-tabs__tab[aria-selected="true"] {
+  background: var(--cba-white);
+}
+
 .foster-access-reports .foster-tabs__panel {
+  color: #616263;
   padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1rem, 2vw, 1.75rem);
 }
 

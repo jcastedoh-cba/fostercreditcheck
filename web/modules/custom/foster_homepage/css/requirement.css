@@ -9,9 +9,9 @@
 }
 
 .cba-basic-page--home .foster-requirement .cba-item .cba-item__content > div.cba-item__body {
-  color: var(--cba-blue-dark);
-  font-size: clamp(1rem, 1.23vw, 1.0625rem);
-  line-height: 1.85;
+  color: var(--foster-section-text-color);
+  font-size: var(--foster-section-body-size);
+  line-height: var(--foster-section-body-leading);
   margin-inline: auto;
   max-width: none;
   text-align: start;
@@ -22,12 +22,6 @@
   margin-block-end: 0;
 }
 
-.foster-requirement > .field--name-field-item > .field__item:first-child a {
-  --cba-link-underline-size: 100%;
-  color: #8a5500;
-  font-weight: 700;
-}
-
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child,
 .foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child {
   padding-inline-start: var(--foster-symbol-column);
@@ -35,7 +29,7 @@
 }
 
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: 1.125rem;
 }
 
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child::before,
@@ -52,14 +46,15 @@
 }
 
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child::before {
-  color: var(--cba-blue-dark);
+  color: var(--foster-section-heading-color);
   content: "\f05a" / "";
 }
 
 .cba-basic-page--home .foster-requirement .cba-item .cba-item__content > h2.cba-item__heading {
-  color: var(--cba-blue-dark);
-  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-  font-weight: 600;
+  color: var(--foster-section-heading-color);
+  font-size: var(--foster-section-subheading-size);
+  font-weight: 400;
+  line-height: 1.3;
   margin: 0 0 1.1rem;
   text-align: center;
 }
@@ -67,6 +62,12 @@
 .foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child::before {
   color: var(--cba-gold);
   content: "\f059" / "";
+}
+
+@media (max-width: 767px) {
+  .foster-requirement {
+    --foster-section-subheading-size: 1.375rem;
+  }
 }
 
 @media (max-width: 575px) {
