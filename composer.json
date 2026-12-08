@@ -33,6 +33,8 @@
         "drupal/schema_metatag": "^3.0",
         "drupal/simple_sitemap": "^4.2",
         "drupal/simple_styleguide": "^2.0",
+        "drupal/token_browser": "^1.0",
+        "drupal/token_or": "^2.3",
         "drupal/twig_tweak": "^3.4",
         "drupal/ultimate_cron": "^2.0@beta",
         "drush/drush": "^13.7"

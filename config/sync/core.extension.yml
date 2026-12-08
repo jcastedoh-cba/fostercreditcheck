@@ -60,6 +60,8 @@ module:
   telephone: 0
   text: 0
   token: 0
+  token_browser: 0
+  token_or: 0
   toolbar: 0
   twig_tweak: 0
   ultimate_cron: 0
