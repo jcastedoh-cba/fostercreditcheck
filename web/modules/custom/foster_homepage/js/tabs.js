@@ -16,7 +16,9 @@
             const active = index === activeIndex;
             tab.setAttribute('aria-selected', String(active));
             tab.tabIndex = active ? 0 : -1;
-            panels[index].hidden = !active;
+            const panel = panels[index];
+            panel.hidden = !active;
+            panel.inert = !active;
           });
         }
 

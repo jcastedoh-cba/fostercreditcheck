@@ -1,3 +1,8 @@
+.foster-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .foster-tabs__list {
   display: grid;
   gap: 0.25rem;
@@ -5,8 +10,7 @@
   grid-auto-flow: column;
 }
 
-.foster-tabs__list[hidden],
-.foster-tabs__panel[hidden] {
+.foster-tabs__list[hidden] {
   display: none;
 }
 
@@ -37,6 +41,16 @@
 .foster-tabs__panel {
   background: var(--cba-white);
   padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Enhanced panels share a row sized by the tallest panel. */
+.foster-tabs__panel[role="tabpanel"] {
+  grid-area: 2 / 1;
+}
+
+.foster-tabs__panel[hidden] {
+  display: block;
+  visibility: hidden;
 }
 
 .foster-tabs__panel .cba-item {
