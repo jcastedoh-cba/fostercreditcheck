@@ -2,9 +2,6 @@
   color: var(--foster-section-text-color);
   font-size: var(--foster-section-body-size);
   line-height: var(--foster-section-body-leading);
-  margin-inline: auto;
-  max-inline-size: 68rem;
-  width: 100%;
 }
 
 .foster-privacy-policy .cba-item__body h2 {
