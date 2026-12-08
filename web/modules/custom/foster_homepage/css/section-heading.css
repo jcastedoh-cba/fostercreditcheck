@@ -49,7 +49,7 @@
   width: 2.25rem;
 }
 
-:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy) .text-formatted a[href] {
+:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy) .text-formatted a[href]:where(:not(.cba-component-button)) {
   --cba-link-underline-size: 100%;
   color: var(--foster-section-link-color);
 }

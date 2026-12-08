@@ -60,6 +60,6 @@
   padding: clamp(1rem, 2.5vw, 1.75rem);
 }
 
-.foster-guide > .field--name-field-content-sections > .field__item:last-child {
+:is(.foster-identity-theft, .foster-disputes) > .field--name-field-content-sections > .field__item:last-child {
   text-align: center;
 }

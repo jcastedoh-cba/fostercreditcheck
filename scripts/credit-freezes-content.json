@@ -1,0 +1,27 @@
+{
+  "introduction": [
+    "<p>A credit freeze is a consumer protection tool that allows you to restrict access to your credit report. By placing a freeze on your credit report, lenders and other entities are unable to view your credit history or score, making it much more difficult for someone to open a new account, loan, or line of credit in your name without your permission. A credit freeze typically lasts until you request that it be lifted, and can be initiated online or by phone.</p>",
+    "<p>As of September 2018, credit freezes are free to place and to lift. Child Welfare Agencies acting on the youth’s behalf may place a credit freeze for the youth and there is no minimum age. Once the youth turns age 16, they may place and lift their own freezes. Regardless, it’s important to make sure the youth you’re working with is aware of the freeze and how to lift it using the PIN that was given when the freeze was placed.</p>",
+    "<p>Learn more about <a href=\"https://www.consumerfinance.gov/ask-cfpb/what-does-it-mean-to-put-a-security-freeze-on-my-credit-report-en-1341/\" target=\"_blank\" rel=\"noopener noreferrer\">what it means to put a credit freeze on your credit report</a>.</p>"
+  ],
+  "bureaus": {
+    "heading": "Credit Freeze Information by Bureau",
+    "introduction": "<p>To freeze your credit, you'll need to contact each of the three major credit bureaus: Equifax, Experian, and TransUnion. Use the links below for more information.</p>",
+    "under_18": {
+      "heading": "Under 18",
+      "links": [
+        ["Experian", "https://www.experian.com/blogs/ask-experian/requesting-a-security-freeze-for-a-minor-childs-credit-report/"],
+        ["Equifax", "https://www.equifax.com/personal/credit-report-services/credit-freeze/"],
+        ["TransUnion", "https://www.transunion.com/fraud-victim-resources/child-identity-theft"]
+      ]
+    },
+    "over_18": {
+      "heading": "Over 18",
+      "links": [
+        ["Experian", "https://www.experian.com/fraud/center.html"],
+        ["Equifax", "https://www.equifax.com/personal/credit-report-services/credit-fraud-alerts/"],
+        ["TransUnion", "https://www.transunion.com/fraud-alerts"]
+      ]
+    }
+  }
+}

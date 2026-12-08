@@ -72,6 +72,12 @@ disputes:
       css/disputes.css: {}
   dependencies:
     - foster_homepage/guide
+credit_freezes:
+  css:
+    theme:
+      css/credit-freezes.css: {}
+  dependencies:
+    - foster_homepage/guide
 guide:
   css:
     theme:
