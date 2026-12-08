@@ -1,0 +1,49 @@
+{
+  "heading": "Reviewing a Minor’s Credit Report",
+  "obtaining": {
+    "heading": "Obtaining a Minor’s Credit Report",
+    "body": [
+      "<p>If you haven't yet obtained a report, follow the <a href=\"/#ACCESS_REPORTS\">steps for obtaining a credit report</a>.</p>",
+      "<p>Once you have obtained a credit report, it's important to review the report for errors, inaccuracies, unauthorized accounts or transactions. If any errors are found, you will need to take steps to <a href=\"/disputes\">dispute</a> them. Look out for any unfamiliar inquiries as they could be a sign of <a href=\"/identity-theft\">identity theft</a>. Generally, but with some exceptions, youth under 18 are not legally old enough to enter into a contract and therefore they should not have a credit file.</p>"
+    ]
+  },
+  "parts": {
+    "heading": "Parts of a Credit Report",
+    "introduction": "<p>There are typically <strong>4</strong> main sections of a credit report.</p>",
+    "items": [
+      {
+        "heading": "Personal Identifying Information",
+        "body": [
+          "<p><strong>May include</strong></p>",
+          "<ul><li>Name and Variations</li><li>Addresses, past and present</li><li>Employment information</li><li>Spouse, Co-applicants</li><li>SSN, DOB</li><li>Contact information</li></ul>"
+        ]
+      },
+      {
+        "heading": "Credit History",
+        "body": [
+          "<p><strong>Accounts in Good Standing</strong></p>",
+          "<ul><li>Open and Closed<ul><li>Open stay on the report indefinitely</li><li>Closed stay on the report for 10 years after date of closure</li></ul></li></ul>",
+          "<p><strong>Delinquent and Collection Accounts</strong></p>",
+          "<ul><li>Information stays on the report for 7 years from date of first delinquency</li></ul>"
+        ]
+      },
+      {
+        "heading": "Public Records",
+        "body": [
+          "<p>As of 2018, bankruptcies are the only public records that appear on the credit report*</p>",
+          "<ul><li>Chapter 13: Up to 7 years from the filing date</li><li>Chapter 7: Up to 10 years from the filing date</li></ul>",
+          "<p><small>*It is possible for some limited instances of foreclosure records to appear in the public records section of the credit report.</small></p>"
+        ]
+      },
+      {
+        "heading": "Inquiries",
+        "body": [
+          "<p><strong>Soft Inquiries</strong></p>",
+          "<ul><li>Initiated by consumer and some businesses for education and informational purposes</li><li>Do not impact credit score</li><li>Appear only on consumer disclosure reports for 24 months</li></ul>",
+          "<p><strong>Hard Inquiries</strong></p>",
+          "<ul><li>Initiated when consumers apply for credit</li><li>Hard inquiries in the last 12 months can impact the score</li><li>Appear on consumer and business division reports for 24 months</li></ul>"
+        ]
+      }
+    ]
+  }
+}

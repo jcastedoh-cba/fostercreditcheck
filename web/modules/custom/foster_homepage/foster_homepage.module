@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 use Drupal\node\NodeInterface;
 
+const FOSTER_CREDIT_REPORT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000001';
 const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
 const FOSTER_DISPUTES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000003';
 const FOSTER_CREDIT_FREEZES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000004';
@@ -82,6 +83,7 @@ function foster_homepage_form_search_form_alter(array &$form, FormStateInterface
  */
 function foster_homepage_is_sectioned_guide(NodeInterface $node): bool {
   return in_array($node->uuid(), [
+    FOSTER_CREDIT_REPORT_PAGE_UUID,
     FOSTER_IDENTITY_THEFT_PAGE_UUID,
     FOSTER_DISPUTES_PAGE_UUID,
     FOSTER_CREDIT_FREEZES_PAGE_UUID,
@@ -238,7 +240,11 @@ function foster_homepage_preprocess_node(array &$variables): void {
     return;
   }
   $uuid = $variables['node']->uuid();
-  if ($uuid === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+  if ($uuid === FOSTER_CREDIT_REPORT_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['#attached']['library'][] = 'foster_homepage/guide';
+  }
+  elseif ($uuid === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
     $variables['attributes']['class'][] = 'foster-guide';
     $variables['attributes']['class'][] = 'foster-identity-theft';
     $variables['#attached']['library'][] = 'foster_homepage/identity_theft';

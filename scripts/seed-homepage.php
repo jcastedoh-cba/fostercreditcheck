@@ -205,6 +205,7 @@ if ($link && $link->isEnabled() && $link->label() === 'LinkedIn' && $link->get('
 }
 
 require __DIR__ . '/style-homepage.php';
+require __DIR__ . '/style-credit-report-review.php';
 require __DIR__ . '/style-disputes.php';
 require __DIR__ . '/style-credit-freezes.php';
 require __DIR__ . '/style-resources.php';

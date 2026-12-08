@@ -2,6 +2,11 @@
   padding-block: clamp(1.75rem, 4vw, 3.5rem) 0;
 }
 
+.foster-guide .paragraph--type--timeline.cba-paragraph {
+  margin-block: 0;
+  padding-block: 0;
+}
+
 .foster-timeline {
   --foster-timeline-marker-size: clamp(2rem, 3vw, 2.5rem);
   --foster-timeline-gap: clamp(1rem, 2vw, 1.5rem);
@@ -26,6 +31,10 @@
   margin: 0 auto;
   max-inline-size: 68.75rem;
   padding: 0;
+}
+
+.foster-guide .foster-timeline__steps {
+  max-inline-size: none;
 }
 
 .foster-timeline__step {
@@ -71,6 +80,11 @@
   font-size: var(--foster-section-body-size);
   line-height: var(--foster-section-body-leading);
   padding: clamp(1rem, 2.5vw, 1.875rem);
+}
+
+.foster-guide .foster-timeline__step .cba-item {
+  background: var(--cba-white);
+  border: 1px solid var(--cba-border);
 }
 
 .foster-timeline__step .cba-item .cba-item__heading {

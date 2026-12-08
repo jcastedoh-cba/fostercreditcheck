@@ -1,4 +1,4 @@
-.foster-bureau-guide :is(.cba-paragraph--card-grid, .paragraph--type--timeline.cba-paragraph) {
+.foster-bureau-guide .cba-paragraph--card-grid {
   margin-block: 0;
   padding-block: 0;
 }
@@ -10,15 +10,6 @@
 .foster-bureau-guide .cba-paragraph--card-grid > .cba-card-grid__items > .cba-item {
   background: var(--cba-white);
   grid-column: auto;
-}
-
-.foster-bureau-guide .foster-timeline__steps {
-  max-inline-size: none;
-}
-
-.foster-bureau-guide .foster-timeline__step .cba-item {
-  background: var(--cba-white);
-  border: 1px solid var(--cba-border);
 }
 
 @media (min-width: 768px) {
