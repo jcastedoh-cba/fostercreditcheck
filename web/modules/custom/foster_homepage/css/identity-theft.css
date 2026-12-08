@@ -1,3 +1,7 @@
+.cba-basic-page.foster-identity-theft:has(> .field--name-field-content-sections) {
+  padding-block-start: 0;
+}
+
 .foster-identity-theft > h1 {
   color: var(--foster-section-heading-color);
   font-size: clamp(2rem, 3.4vw, 2.5rem);
