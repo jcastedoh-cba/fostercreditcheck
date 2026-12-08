@@ -6,6 +6,9 @@
  */
 
 use Drupal\Core\Render\Element;
+use Drupal\node\NodeInterface;
+
+const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
 
 /**
  * Implements hook_theme().
@@ -108,10 +111,13 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
 
   $title = $paragraph->hasField('field_section_title') ? $paragraph->get('field_section_title')->value : NULL;
   if ($title !== NULL && $title !== '') {
+    $identity_theft_section = $paragraph->getParentEntity()?->uuid() === FOSTER_IDENTITY_THEFT_PAGE_UUID;
     $variables['content']['field_item'] = [
       'heading' => [
         '#type' => 'inline_template',
-        '#template' => '<h1 class="foster-section-heading">{{ title }}</h1>',
+        '#template' => $identity_theft_section
+          ? '<h2 class="foster-section-heading">{{ title }}</h2>'
+          : '<h1 class="foster-section-heading">{{ title }}</h1>',
         '#context' => ['title' => $title],
       ],
       'items' => $variables['content']['field_item'] ?? [],
@@ -139,6 +145,26 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
     $variables['attributes']['class'][] = 'foster-homepage-quote';
     $variables['attributes']['id'] = 'homepage-quote';
     $variables['#attached']['library'][] = 'foster_homepage/quote';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ */
+function foster_homepage_preprocess_page(array &$variables): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && $node->uuid() === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+    unset($variables['page']['content']['cba_page_title']);
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ */
+function foster_homepage_preprocess_node(array &$variables): void {
+  if (($variables['view_mode'] ?? '') === 'full' && $variables['node']->uuid() === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-identity-theft';
+    $variables['#attached']['library'][] = 'foster_homepage/identity_theft';
   }
 }
 

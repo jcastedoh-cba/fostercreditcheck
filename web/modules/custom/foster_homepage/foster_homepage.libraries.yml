@@ -60,6 +60,12 @@ report_grid:
       css/report-grid.css: {}
   dependencies:
     - foster_homepage/section_heading
+identity_theft:
+  css:
+    theme:
+      css/identity-theft.css: {}
+  dependencies:
+    - foster_homepage/section_heading
 back_to_top:
   css:
     theme:

@@ -1,4 +1,4 @@
-.cba-basic-page--home > .field--name-field-content-sections {
+:is(.cba-basic-page--home, .foster-identity-theft) > .field--name-field-content-sections {
   --foster-band-gray: #f2f4f7;
   --foster-band-padding: clamp(1.5rem, 3vw, 2.5rem);
   --foster-heading-gap: 1.5rem;
@@ -33,12 +33,14 @@
   padding-block: 0;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote)) {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote)),
+.foster-identity-theft > .field--name-field-content-sections > .field__item:nth-child(odd) {
   isolation: isolate;
   position: relative;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote))::before {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote))::before,
+.foster-identity-theft > .field--name-field-content-sections > .field__item:nth-child(odd)::before {
   background: var(--foster-band-gray);
   box-shadow: 0 0 0 100vmax var(--foster-band-gray);
   clip-path: inset(0 -100vmax);
