@@ -21,6 +21,8 @@ if (!$homepage) {
 $requirement_uuid = 'd9fe48b7-a459-4d7f-b161-c9d594515cc6';
 $access_uuid = '08b97b38-ce01-4726-88db-d730067cf825';
 $access_accordion_uuid = 'c7157ef9-9c49-4690-a466-a10af97c05d6';
+$report_grid_uuid = '348fe583-7e2e-4239-a02a-8576bf1ba191';
+$report_cta_uuid = '3b40a5ca-79b3-4f18-8bd1-a47169bf7985';
 $problem_slideshow_uuid = '350e2255-aa31-476e-a544-9c8363924ecb';
 $problem_timeline_uuid = 'dfec6f59-0202-41e3-b2cd-c62302ab75c3';
 if (!FieldConfig::loadByName('paragraph', 'rich_text', 'field_section_title')) {
@@ -62,6 +64,48 @@ $access_columns = static fn (array $ages, array $media): Paragraph => Paragraph:
   'field_left_column' => $references([$section('tabs', $ages)]),
   'field_right_column' => $references([$item('', '', ['field_media' => $media])]),
 ]);
+$image_media = static function (string $uuid, string $filename, string $label, string $alt) use ($repository): Media {
+  $media = $repository->loadEntityByUuid('media', $uuid);
+  if ($media instanceof Media) {
+    return $media;
+  }
+  $image = __DIR__ . '/../web/modules/custom/foster_homepage/assets/' . $filename;
+  $size = getimagesize($image);
+  $directory = 'public://foster-homepage';
+  if (!$size || !\Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY)) {
+    throw new RuntimeException('Could not prepare homepage image ' . $filename . '.');
+  }
+  $uri = $directory . '/' . $filename;
+  $files = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uri' => $uri]);
+  $file = reset($files) ?: \Drupal::service('file.repository')->writeData(file_get_contents($image), $uri, FileExists::Error);
+  $media = Media::create([
+    'bundle' => 'image',
+    'uuid' => $uuid,
+    'name' => $label,
+    'status' => TRUE,
+    'uid' => 1,
+    'field_media_image' => [
+      'target_id' => $file->id(),
+      'alt' => $alt,
+      'width' => $size[0],
+      'height' => $size[1],
+    ],
+  ]);
+  $media->save();
+  return $media;
+};
+$report_icons = array_column($copy['report']['cards'], 'icon', 'heading');
+$set_report_icon = static function (Paragraph $card) use ($image_media, $report_icons): bool {
+  $heading = strtoupper(trim($card->field_heading->value ?? ''));
+  $icon = $report_icons[$heading] ?? NULL;
+  if (!$icon || !$card->field_media->isEmpty()) {
+    return FALSE;
+  }
+  $media = $image_media($icon['uuid'], $icon['file'], $icon['label'], $icon['alt']);
+  $card->set('field_media', ['target_id' => $media->id()]);
+  $card->setNeedsSave(TRUE);
+  return TRUE;
+};
 $requirement_parts = static function (string $markup): array {
   $document = Html::load($markup);
   $nodes = array_values(array_filter(
@@ -191,6 +235,25 @@ if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
     $homepage->save();
     break;
   }
+  foreach ($sections as $reference) {
+    $grid = $reference->entity;
+    if ($grid?->uuid() !== $report_grid_uuid) {
+      continue;
+    }
+    $updated = FALSE;
+    foreach ($grid->field_item->referencedEntities() as $card) {
+      if ($set_report_icon($card)) {
+        $updated = TRUE;
+      }
+    }
+    if ($updated) {
+      $grid->setNeedsSave(TRUE);
+      $homepage->setNewRevision(TRUE);
+      $homepage->setRevisionLogMessage('Add Media icons to the credit report cards.');
+      $homepage->save();
+    }
+    break;
+  }
   return;
 }
 
@@ -204,32 +267,13 @@ if ($hero?->bundle() !== 'item') {
   throw new RuntimeException('The Foster homepage is missing the hero item.');
 }
 
-$media_uuid = '02ab4f03-dbb4-4faf-b2b2-3c519bf0323a';
-$media = $repository->loadEntityByUuid('media', $media_uuid);
-if (!$media) {
-  $image = __DIR__ . '/../web/modules/custom/foster_homepage/assets/person-on-laptop.png';
-  $size = getimagesize($image);
-  $directory = 'public://foster-homepage';
-  if (!$size || !\Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY)) {
-    throw new RuntimeException('Could not prepare the homepage credit report image.');
-  }
-  $uri = $directory . '/person-on-laptop.png';
-  $files = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uri' => $uri]);
-  $file = reset($files) ?: \Drupal::service('file.repository')->writeData(file_get_contents($image), $uri, FileExists::Error);
-  $media = Media::create([
-    'bundle' => 'image',
-    'uuid' => $media_uuid,
-    'name' => 'Person using a laptop',
-    'status' => TRUE,
-    'uid' => 1,
-    'field_media_image' => [
-      'target_id' => $file->id(),
-      'alt' => 'Person using a laptop',
-      'width' => $size[0],
-      'height' => $size[1],
-    ],
-  ]);
-  $media->save();
+$media = $image_media('02ab4f03-dbb4-4faf-b2b2-3c519bf0323a', 'person-on-laptop.png', 'Person using a laptop', 'Person using a laptop');
+
+$report_cards = [];
+foreach ($copy['report']['cards'] as $definition) {
+  $card = $item($definition['heading']);
+  $set_report_icon($card);
+  $report_cards[] = $card;
 }
 
 $report_link = $copy['report']['link'];
@@ -262,11 +306,12 @@ $sections = [
     'uuid' => $access_uuid,
     'field_section_title' => $copy['access']['heading'],
   ]),
-  $section('card_grid', array_map($item, $copy['report']['cards']), [
+  $section('card_grid', $report_cards, [
+    'uuid' => $report_grid_uuid,
     'field_section_title' => $copy['report']['heading'],
     'field_card_design' => 'vertical',
   ]),
-  $section('rich_text', [$report_cta]),
+  $section('rich_text', [$report_cta], ['uuid' => $report_cta_uuid]),
   $section('timeline', array_map(static fn (array $step): Paragraph => $item($step['heading'], $step['body']), $copy['problem']['steps']), [
     'uuid' => $problem_timeline_uuid,
     'field_heading' => $copy['problem']['heading'],

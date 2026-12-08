@@ -96,6 +96,12 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
     return;
   }
 
+  if ($paragraph->bundle() === 'card_grid' && $paragraph->uuid() === '348fe583-7e2e-4239-a02a-8576bf1ba191') {
+    $variables['attributes']['class'][] = 'foster-report-grid';
+    $variables['attributes']['id'] = 'credit-report-overview';
+    $variables['#attached']['library'][] = 'foster_homepage/report_grid';
+  }
+
   if ($paragraph->bundle() !== 'rich_text') {
     return;
   }
@@ -119,6 +125,10 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
   elseif ($paragraph->uuid() === '08b97b38-ce01-4726-88db-d730067cf825') {
     $variables['attributes']['class'][] = 'foster-access-reports';
     $variables['#attached']['library'][] = 'foster_homepage/access_reports';
+  }
+  elseif ($paragraph->uuid() === '3b40a5ca-79b3-4f18-8bd1-a47169bf7985') {
+    $variables['attributes']['class'][] = 'foster-report-cta';
+    $variables['#attached']['library'][] = 'foster_homepage/report_grid';
   }
   elseif ($paragraph->uuid() === 'a566d5d3-4246-4194-b5fd-77bf568274c4') {
     $variables['attributes']['class'][] = 'foster-timeline-resources';

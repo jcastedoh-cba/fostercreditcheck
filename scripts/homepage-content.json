@@ -28,10 +28,42 @@
     "report": {
         "heading": "WHAT'S ON A CREDIT REPORT?",
         "cards": [
-            "PERSONAL IDENTIFYING INFORMATION (PII)",
-            "CREDIT HISTORY",
-            "PUBLIC RECORDS",
-            "INQUIRIES"
+            {
+                "heading": "PERSONAL IDENTIFYING INFORMATION (PII)",
+                "icon": {
+                    "file": "report-icon-identification.png",
+                    "uuid": "1ad530b2-c720-472a-8abd-37103bedf4df",
+                    "label": "Person silhouette",
+                    "alt": "Person silhouette"
+                }
+            },
+            {
+                "heading": "CREDIT HISTORY",
+                "icon": {
+                    "file": "report-icon-history.png",
+                    "uuid": "211db381-ccc5-4dc3-9dee-274b6f172d13",
+                    "label": "History arrow",
+                    "alt": "Counterclockwise arrow"
+                }
+            },
+            {
+                "heading": "PUBLIC RECORDS",
+                "icon": {
+                    "file": "report-icon-public-records.png",
+                    "uuid": "0dabc5bc-9cbc-4672-bab9-b0d2016831ca",
+                    "label": "People",
+                    "alt": "Group of people"
+                }
+            },
+            {
+                "heading": "INQUIRIES",
+                "icon": {
+                    "file": "report-icon-inquiries.png",
+                    "uuid": "b3aa5a31-3ca4-472c-8a03-c4dbf3c480d0",
+                    "label": "Question mark",
+                    "alt": "Question mark in a circle"
+                }
+            }
         ],
         "link": {
             "label": "LEARN MORE ABOUT THE REPORT",

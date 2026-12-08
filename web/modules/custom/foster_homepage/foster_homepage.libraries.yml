@@ -53,6 +53,12 @@ timeline:
       css/timeline.css: {}
   dependencies:
     - foster_homepage/section_heading
+report_grid:
+  css:
+    theme:
+      css/report-grid.css: {}
+  dependencies:
+    - foster_homepage/section_heading
 back_to_top:
   css:
     theme:
