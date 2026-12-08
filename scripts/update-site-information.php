@@ -38,10 +38,10 @@ if ($privacy->body->isEmpty() && $privacy->field_content_sections->isEmpty()) {
   $privacy->save();
 }
 
-$contact = 'https://creditbuildersalliance.org/about-cba/contact-us/';
+$feedback = 'https://creditbuildersalliance.org/feedback/';
 $retired = [
-  'feedback' => ['229fb4c5-2311-45d8-92b6-00707ccd1d1e', $contact],
-  'feedback-thank-you' => ['386df0e5-c8e5-4cbb-8519-4c02efc84fff', $contact],
+  'feedback' => ['229fb4c5-2311-45d8-92b6-00707ccd1d1e', $feedback],
+  'feedback-thank-you' => ['386df0e5-c8e5-4cbb-8519-4c02efc84fff', $feedback],
   'newsletter' => ['300e7ca1-bee3-4304-b67b-18db83e4e7fd', 'https://creditbuildersalliance.org/cba-newsletter/'],
 ];
 $redirects = \Drupal::entityTypeManager()->getStorage('redirect');

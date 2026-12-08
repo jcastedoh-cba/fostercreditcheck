@@ -86,6 +86,8 @@ foreach ($footer_menus as $menu_id => $menu) {
   ]);
 }
 
+$contact_links = '<p><a href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a><br>'
+  . '<a href="https://creditbuildersalliance.org/feedback/">Feedback</a></p>';
 $footer_blocks = [
   'brand' => [11, 'footer_brand', 0, 'Footer brand', '0', <<<'HTML'
 <p class="cba-footer-brand"><img src="/themes/custom/cba/assets/images/cba-footer-logo.png" alt="Credit Builders Alliance"></p>
@@ -98,8 +100,8 @@ HTML
   'contact' => [13, 'footer_contact', 0, 'Contact', '1', <<<'HTML'
 <p><strong>Credit Builders Alliance<sup>®</sup></strong><br>1701 K Street NW, Suite 1000<br>Washington, DC 20006</p>
 <p><a href="tel:+12027309390">202-730-9390</a><br><a href="mailto:info@creditbuildersalliance.org">info@creditbuildersalliance.org</a></p>
-<p><a href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a></p>
 HTML
+    . "\n" . $contact_links,
   ],
   'social' => [14, 'footer_social', 0, 'Footer social links', '0', <<<'HTML'
 <p class="cba-footer-social"><a class="cba-footer-social__link" href="https://www.linkedin.com/company/creditbuildersalliance" aria-label="Connect on LinkedIn"><span class="cba-footer-social__icon cba-footer-social__icon--linkedin" aria-hidden="true">in</span></a><a class="cba-footer-social__link" href="mailto:info@creditbuildersalliance.org" aria-label="Email Credit Builders Alliance"><span class="cba-footer-social__icon cba-footer-social__icon--email" aria-hidden="true">✉</span></a></p>
@@ -136,8 +138,12 @@ foreach ($footer_blocks as $block_id => [$id, , , $label, , $body]) {
   }
   elseif ($block_id === 'contact' && ($body_item = $block->get('body')->first())) {
     $updated = str_replace(
-      ['href="/feedback">Feedback</a>', 'href="https://www.fostercreditcheck.org/feedback/">Feedback</a>'],
-      'href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a>',
+      [
+        '<p><a href="/feedback">Feedback</a></p>',
+        '<p><a href="https://www.fostercreditcheck.org/feedback/">Feedback</a></p>',
+        '<p><a href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a></p>',
+      ],
+      $contact_links,
       $body_item->value,
     );
     if ($updated !== $body_item->value) {
