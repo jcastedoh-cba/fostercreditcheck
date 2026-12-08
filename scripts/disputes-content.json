@@ -1,0 +1,34 @@
+{
+  "introduction": "<p>If an error is found on a youth’s credit report, it will need to be disputed with each of the credit bureaus at a minimum, and possibly the creditor or company that reported the information. Please follow the steps below to dispute with the credit bureaus:</p>",
+  "under_18": {
+    "heading": "Under 18",
+    "body": [
+      "<ol id=\"disputes-under-18\"><li><a href=\"https://files.consumerfinance.gov/f/201405_cfpb_foster-youth-letter_minor-dispute.doc\">CFPB sample dispute template</a></li><li><a href=\"https://www.consumer.ftc.gov/sites/default/files/articles/pdf/pdf-0095-uniform-minor-status-declaration.pdf\">Uniform Minor's Status Declaration</a> - Voluntary Declaration for establishing that a child is a minor.</li><li>Copy of credit report with errors circled</li><li>Proof of age (birth certificate)</li><li>Copy of Social Security Card</li><li>Proof of CWA Authority</li></ol>",
+      "<p>For more information on disputes:</p>",
+      "<p class=\"foster-disputes__bureaus\"><a href=\"https://www.experian.com/disputes/main.html\">Experian</a><a href=\"https://www.transunion.com/customer-support/dispute-by-mail\">TransUnion</a></p>",
+      "<details class=\"foster-disputes__equifax\"><summary>Equifax Disputes</summary><p>Reach out to Equifax at <a href=\"mailto:agency_complaints@equifax.com\">agency_complaints@equifax.com</a> for details on how to proceed.</p></details>"
+    ]
+  },
+  "over_18": {
+    "heading": "Over 18*",
+    "body": [
+      "<ol><li><a href=\"https://files.consumerfinance.gov/f/201405_cfpb_foster-youth-letter_adult-minor-dispute.doc\">CFPB Sample Dispute Template for Youth 18 or Older in Foster Care - Activity occurred When Minor</a></li><li><a href=\"https://www.consumerfinance.gov/consumer-tools/credit-reports-and-scores/sample-letters-dispute-credit-report-information/\">CFPB Sample Dispute Template for Youth 18 or Older in Foster Care - Activity occurred When Adult</a></li><li>Copy of Credit Report with errors circled</li><li>Supporting evidence of error (receipts, etc)</li></ol>",
+      "<p>*If the youth you are working with is currently over 18, but the accounts in question were opened prior to their 18th birthday, use the instructions for <a href=\"#disputes-under-18\">Under 18</a>.</p>"
+    ],
+    "link": {
+      "label": "Dispute information (all bureaus)",
+      "url": "https://www.annualcreditreport.com/filingADispute.action"
+    }
+  },
+  "resources": {
+    "heading": "Additional Resources",
+    "body": "<p>The FTC offers resources on how to handle disputes: <a href=\"https://consumer.ftc.gov/articles/disputing-errors-your-credit-reports\">Disputing errors on your credit report.</a></p>\n<p>Additionally, the CFPB provides information for Child Welfare Agencies on how to help youth in foster care start and maintain good credit along with a resource on <a href=\"https://files.consumerfinance.gov/f/documents/cfpb_adult-fin-ed_help-youth-in-foster-care-start-and-maintain-good-credit.pdf\">how to help youth in foster care start and maintain good credit</a>.</p>"
+  },
+  "experian": {
+    "heading": "Experian offers online access to upload sensitive documents and dispute letters.",
+    "link": {
+      "label": "Learn more here",
+      "url": "https://www.experian.com/consumer/upload/"
+    }
+  }
+}

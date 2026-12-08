@@ -65,6 +65,18 @@ identity_theft:
     theme:
       css/identity-theft.css: {}
   dependencies:
+    - foster_homepage/guide
+disputes:
+  css:
+    theme:
+      css/disputes.css: {}
+  dependencies:
+    - foster_homepage/guide
+guide:
+  css:
+    theme:
+      css/guide.css: {}
+  dependencies:
     - foster_homepage/section_heading
 privacy_policy:
   css:

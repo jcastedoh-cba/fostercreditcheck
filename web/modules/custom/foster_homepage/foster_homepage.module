@@ -10,6 +10,7 @@ use Drupal\Core\Render\Element;
 use Drupal\node\NodeInterface;
 
 const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
+const FOSTER_DISPUTES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000003';
 const FOSTER_PRIVACY_POLICY_PAGE_UUID = '27166177-cbc4-4884-bc2c-e953b33d4a81';
 
 /**
@@ -77,7 +78,7 @@ function foster_homepage_form_search_form_alter(array &$form, FormStateInterface
  * Checks for a guide that uses its first Section Content title as the H1.
  */
 function foster_homepage_is_sectioned_guide(NodeInterface $node): bool {
-  return in_array($node->uuid(), [FOSTER_IDENTITY_THEFT_PAGE_UUID, FOSTER_PRIVACY_POLICY_PAGE_UUID], TRUE);
+  return in_array($node->uuid(), [FOSTER_IDENTITY_THEFT_PAGE_UUID, FOSTER_DISPUTES_PAGE_UUID, FOSTER_PRIVACY_POLICY_PAGE_UUID], TRUE);
 }
 
 /**
@@ -226,8 +227,14 @@ function foster_homepage_preprocess_node(array &$variables): void {
   }
   $uuid = $variables['node']->uuid();
   if ($uuid === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
     $variables['attributes']['class'][] = 'foster-identity-theft';
     $variables['#attached']['library'][] = 'foster_homepage/identity_theft';
+  }
+  elseif ($uuid === FOSTER_DISPUTES_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-disputes';
+    $variables['#attached']['library'][] = 'foster_homepage/disputes';
   }
   elseif ($uuid === FOSTER_PRIVACY_POLICY_PAGE_UUID) {
     $variables['attributes']['class'][] = 'foster-privacy-policy';
