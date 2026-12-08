@@ -12,11 +12,11 @@
   margin-block: 0;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-grid, #problem-timeline)) {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-grid, #problem-timeline, .foster-homepage-quote)) {
   padding-block-start: var(--foster-band-padding);
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-cta, .foster-homepage-quote)) {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-cta, .foster-timeline-resources, .foster-homepage-quote)) {
   padding-block-end: var(--foster-band-padding);
 }
 
@@ -29,15 +29,16 @@
 }
 
 .cba-basic-page--home > .field--name-field-content-sections > .field__item > .foster-homepage-quote {
-  padding-block-end: 0;
+  background: transparent;
+  padding-block: 0;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta)) {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote)) {
   isolation: isolate;
   position: relative;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta))::before {
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta, .foster-homepage-quote))::before {
   background: var(--foster-band-gray);
   box-shadow: 0 0 0 100vmax var(--foster-band-gray);
   clip-path: inset(0 -100vmax);
