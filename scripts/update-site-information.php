@@ -69,13 +69,19 @@ if ($policy_redirect->isNew() || $policy_redirect->getRedirect()['uri'] !== 'int
 }
 
 $feedback = 'https://creditbuildersalliance.org/feedback/';
-$retired = [
+$feedback_pages = [
   'feedback' => ['229fb4c5-2311-45d8-92b6-00707ccd1d1e', $feedback],
   'feedback-thank-you' => ['386df0e5-c8e5-4cbb-8519-4c02efc84fff', $feedback],
+];
+$retired = $feedback_pages + [
   'newsletter' => ['300e7ca1-bee3-4304-b67b-18db83e4e7fd', 'https://creditbuildersalliance.org/cba-newsletter/'],
 ];
 foreach ($retired as $path => [$uuid, $destination]) {
   $node = $repository->loadEntityByUuid('node', $uuid);
+  $remove_feedback_page = isset($feedback_pages[$path]);
+  if ($remove_feedback_page && $node instanceof NodeInterface && $node->bundle() !== 'page') {
+    throw new RuntimeException('The retired feedback content must be a Basic Page.');
+  }
   $sources = [$path];
   if ($node instanceof NodeInterface) {
     // Redirect checks the internal node path after resolving an existing alias.
@@ -101,7 +107,13 @@ foreach ($retired as $path => [$uuid, $destination]) {
     }
   }
 
-  if ($node instanceof NodeInterface && $node->isPublished()) {
+  if (!$node instanceof NodeInterface) {
+    continue;
+  }
+  if ($remove_feedback_page) {
+    $node->delete();
+  }
+  elseif ($node->isPublished()) {
     $node->setUnpublished();
     $node->setNewRevision(TRUE);
     $node->setRevisionLogMessage('Retire the local form page in favor of the CBA website.');
