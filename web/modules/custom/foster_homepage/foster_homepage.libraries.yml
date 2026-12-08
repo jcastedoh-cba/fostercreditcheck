@@ -41,6 +41,12 @@ access_reports:
       css/access-reports.css: {}
   dependencies:
     - foster_homepage/section_heading
+quote:
+  css:
+    theme:
+      css/quote.css: {}
+  dependencies:
+    - cba/global
 back_to_top:
   css:
     theme:

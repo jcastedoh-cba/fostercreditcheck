@@ -244,7 +244,9 @@ $sections = [
     'field_body' => $formatted($copy['problem']['body']),
   ]),
   $section('rich_text', [$item('', $actions)]),
-  $section('rich_text', [$item('', '<blockquote>' . $copy['testimonial']['quote'] . '</blockquote>' . $copy['testimonial']['credit'])]),
+  $section('rich_text', [$item('', '<blockquote>' . $copy['testimonial']['quote'] . '</blockquote>' . $copy['testimonial']['credit'])], [
+    'uuid' => '5c603bf2-9753-4642-8448-1278727fbc86',
+  ]),
 ];
 
 $hero->set('field_heading', $copy['hero']['heading']);
