@@ -1,0 +1,14 @@
+{% if tabs %}
+  <div class="foster-tabs" data-foster-tabs>
+    <div class="foster-tabs__list" data-foster-tablist role="tablist" aria-label="{{ 'Content tabs'|t }}" hidden>
+      {% for tab in tabs %}
+        <button class="foster-tabs__tab" data-foster-tab type="button" role="tab">
+          {{ tab.label is not empty ? tab.label : 'Tab @number'|t({'@number': loop.index}) }}
+        </button>
+      {% endfor %}
+    </div>
+    {% for tab in tabs %}
+      <div class="foster-tabs__panel" data-foster-tabpanel>{{ tab.body }}</div>
+    {% endfor %}
+  </div>
+{% endif %}

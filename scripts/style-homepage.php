@@ -19,8 +19,14 @@ if (!$homepage) {
   throw new RuntimeException('Create the Foster homepage before setting up its paragraphs.');
 }
 $requirement_uuid = 'd9fe48b7-a459-4d7f-b161-c9d594515cc6';
+$access_uuid = '08b97b38-ce01-4726-88db-d730067cf825';
+$access_accordion_uuid = 'c7157ef9-9c49-4690-a466-a10af97c05d6';
 if (!FieldConfig::loadByName('paragraph', 'rich_text', 'field_section_title')) {
   throw new RuntimeException('Import the Section Content title field before setting up the requirement section.');
+}
+if (!FieldConfig::loadByName('paragraph', 'two_column_items', 'field_left_column')
+  || !FieldConfig::loadByName('paragraph', 'tabs', 'field_item')) {
+  throw new RuntimeException('Import the Tabs and Two columns paragraph configuration before setting up the credit report section.');
 }
 
 $source = file_get_contents(__DIR__ . '/homepage-content.json');
@@ -41,6 +47,16 @@ $item = static function (string $heading, string $body = '', array $fields = [])
   return Paragraph::create($values);
 };
 $references = static fn (array $paragraphs): array => array_map(static fn (Paragraph $paragraph): array => ['entity' => $paragraph], $paragraphs);
+$section = static fn (string $type, array $items, array $fields = []): Paragraph => Paragraph::create([
+  'type' => $type,
+  'status' => TRUE,
+  'field_item' => $references($items),
+] + $fields);
+$access_columns = static fn (array $ages, array $media): Paragraph => Paragraph::create([
+  'type' => 'two_column_items',
+  'field_left_column' => $references([$section('tabs', $ages)]),
+  'field_right_column' => $references([$item('', '', ['field_media' => $media])]),
+]);
 $requirement_parts = static function (string $markup): array {
   $document = Html::load($markup);
   $nodes = array_values(array_filter(
@@ -106,6 +122,46 @@ if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
     $homepage->save();
     break;
   }
+
+  $sections = $homepage->get('field_content_sections');
+  foreach ($sections as $delta => $reference) {
+    $access = $reference->entity;
+    if ($access?->uuid() !== $access_uuid) {
+      continue;
+    }
+    $accordion = $sections->get($delta + 1)?->entity;
+    if ($accordion?->uuid() !== $access_accordion_uuid) {
+      break;
+    }
+
+    $original = $access->field_item->first()?->entity;
+    if ($access->field_item->count() !== 1 || $original?->bundle() !== 'item' || $original->field_media->isEmpty() || $accordion->field_item->isEmpty()) {
+      throw new RuntimeException('Expected the credit report intro, image, and age Items in the existing homepage sections.');
+    }
+
+    $transaction = \Drupal::database()->startTransaction();
+    try {
+      $intro = $original->createDuplicate();
+      $intro->set('field_heading', NULL);
+      $intro->set('field_media', NULL);
+      $intro->set('field_media_alignment', NULL);
+      $ages = array_map(static fn (Paragraph $age): Paragraph => $age->createDuplicate(), $accordion->field_item->referencedEntities());
+      $access->set('field_section_title', $access->field_section_title->value ?: $original->field_heading->value ?: $copy['access']['heading']);
+      $access->set('field_item', $references([$intro, $access_columns($ages, $original->field_media->getValue())]));
+      $access->setNewRevision(TRUE);
+      $access->save();
+      $reference->target_revision_id = $access->getRevisionId();
+      $sections->removeItem($delta + 1);
+      $homepage->setNewRevision(TRUE);
+      $homepage->setRevisionLogMessage('Group credit report access information into an intro and two columns with age tabs.');
+      $homepage->save();
+    }
+    catch (\Throwable $exception) {
+      $transaction->rollBack();
+      throw $exception;
+    }
+    break;
+  }
   return;
 }
 
@@ -148,12 +204,6 @@ if (!$media) {
   $media->save();
 }
 
-$section = static fn (string $type, array $items, array $fields = []): Paragraph => Paragraph::create([
-  'type' => $type,
-  'status' => TRUE,
-  'field_item' => $references($items),
-] + $fields);
-
 $report_link = $copy['report']['link'];
 $report_url = str_starts_with($report_link['url'], '/') ? 'internal:' . $report_link['url'] : $report_link['url'];
 $report_cta = $item('', '', [
@@ -171,16 +221,19 @@ foreach ($copy['actions'] as $link) {
 $actions = '<p class="d-flex flex-wrap gap-3">' . implode(' ', $buttons) . '</p>' . $copy['follow_up'];
 
 [$notice, $agencies, $rationale_heading, $rationale] = $requirement_parts($copy['requirement']['body']);
+$ages = array_map(static fn (array $age): Paragraph => $item($age['heading'], $age['body']), $copy['ages']);
 $sections = [
   $section('rich_text', [$item('', $notice), $item('', $agencies), $item($rationale_heading, $rationale)], [
     'uuid' => $requirement_uuid,
     'field_section_title' => $copy['requirement']['heading'],
   ]),
-  $section('rich_text', [$item($copy['access']['heading'], '<div id="ACCESS_REPORTS">' . $copy['access']['body'] . '</div>', [
-    'field_media' => ['target_id' => $media->id()],
-    'field_media_alignment' => 'right',
-  ])]),
-  $section('accordion', array_map(static fn (array $age): Paragraph => $item($age['heading'], $age['body']), $copy['ages'])),
+  $section('rich_text', [
+    $item('', '<div id="ACCESS_REPORTS">' . $copy['access']['body'] . '</div>'),
+    $access_columns($ages, [['target_id' => $media->id()]]),
+  ], [
+    'uuid' => $access_uuid,
+    'field_section_title' => $copy['access']['heading'],
+  ]),
   $section('card_grid', array_map($item, $copy['report']['cards']), [
     'field_section_title' => $copy['report']['heading'],
     'field_card_design' => 'vertical',

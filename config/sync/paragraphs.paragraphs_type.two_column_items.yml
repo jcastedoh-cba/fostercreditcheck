@@ -1,0 +1,10 @@
+uuid: 437ce2cc-cc25-405b-b97a-ada3f3867a4f
+langcode: en
+status: true
+dependencies: {  }
+id: two_column_items
+label: Two columns
+icon_uuid: null
+icon_default: null
+description: 'Places editable paragraphs in two columns.'
+behavior_plugins: {  }

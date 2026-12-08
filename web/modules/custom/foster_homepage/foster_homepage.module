@@ -24,6 +24,12 @@ function foster_homepage_theme(): array {
         'hero' => FALSE,
       ],
     ],
+    'foster_homepage_two_columns' => [
+      'variables' => ['left' => [], 'right' => []],
+    ],
+    'foster_homepage_tabs' => [
+      'variables' => ['tabs' => []],
+    ],
   ];
 }
 
@@ -32,6 +38,36 @@ function foster_homepage_theme(): array {
  */
 function foster_homepage_preprocess_paragraph(array &$variables): void {
   $paragraph = $variables['paragraph'];
+  if ($paragraph->bundle() === 'two_column_items') {
+    $content = &$variables['content'];
+    $content['columns'] = [
+      '#theme' => 'foster_homepage_two_columns',
+      '#left' => $content['field_left_column'] ?? [],
+      '#right' => $content['field_right_column'] ?? [],
+      '#attached' => ['library' => ['foster_homepage/columns']],
+    ];
+    unset($content['field_left_column'], $content['field_right_column']);
+    return;
+  }
+
+  if ($paragraph->bundle() === 'tabs') {
+    $tabs = [];
+    foreach ($paragraph->field_item as $delta => $reference) {
+      if (isset($variables['content']['field_item'][$delta]) && $reference->entity) {
+        $tabs[] = [
+          'label' => $reference->entity->field_heading->value,
+          'body' => $variables['content']['field_item'][$delta],
+        ];
+      }
+    }
+    $variables['content']['field_item'] = [
+      '#theme' => 'foster_homepage_tabs',
+      '#tabs' => $tabs,
+      '#attached' => ['library' => ['foster_homepage/tabs']],
+    ];
+    return;
+  }
+
   if ($paragraph->bundle() !== 'rich_text') {
     return;
   }
@@ -51,6 +87,10 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
   if ($paragraph->uuid() === 'd9fe48b7-a459-4d7f-b161-c9d594515cc6') {
     $variables['attributes']['class'][] = 'foster-requirement';
     $variables['#attached']['library'][] = 'foster_homepage/requirement';
+  }
+  elseif ($paragraph->uuid() === '08b97b38-ce01-4726-88db-d730067cf825') {
+    $variables['attributes']['class'][] = 'foster-access-reports';
+    $variables['#attached']['library'][] = 'foster_homepage/access_reports';
   }
 }
 

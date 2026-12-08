@@ -15,7 +15,32 @@ requirement:
     theme:
       css/requirement.css: {}
   dependencies:
+    - foster_homepage/section_heading
+section_heading:
+  css:
+    theme:
+      css/section-heading.css: {}
+  dependencies:
     - cba/global
+columns:
+  css:
+    component:
+      css/columns.css: {}
+tabs:
+  css:
+    component:
+      css/tabs.css: {}
+  js:
+    js/tabs.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+access_reports:
+  css:
+    theme:
+      css/access-reports.css: {}
+  dependencies:
+    - foster_homepage/section_heading
 back_to_top:
   css:
     theme:

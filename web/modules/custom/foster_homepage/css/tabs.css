@@ -1,0 +1,57 @@
+.foster-tabs__list {
+  display: grid;
+  gap: 0.25rem;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+.foster-tabs__list[hidden],
+.foster-tabs__panel[hidden] {
+  display: none;
+}
+
+.foster-tabs__tab {
+  background: #f8fafb;
+  border: 0;
+  border-block-start: 0.25rem solid transparent;
+  color: var(--cba-blue-dark);
+  font: inherit;
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  min-height: 3rem;
+  overflow-wrap: anywhere;
+  padding: 0.625rem 0.375rem;
+}
+
+.foster-tabs__tab[aria-selected="true"] {
+  background: var(--cba-white);
+  border-block-start-color: var(--cba-gold);
+  font-weight: 600;
+}
+
+.foster-tabs__tab:focus-visible,
+.foster-tabs__panel:focus-visible {
+  outline: 2px solid var(--cba-blue-dark);
+  outline-offset: -3px;
+}
+
+.foster-tabs__panel {
+  background: var(--cba-white);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.foster-tabs__panel .cba-item {
+  padding: 0;
+}
+
+.foster-tabs__panel .cba-item__body p:last-child {
+  margin-block-end: 0;
+}
+
+.foster-tabs__panel[role="tabpanel"] .cba-item__heading {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

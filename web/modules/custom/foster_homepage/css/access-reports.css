@@ -1,0 +1,36 @@
+.foster-access-reports {
+  --foster-access-background: #eff1f4;
+  --foster-column-widths: minmax(0, 3.15fr) minmax(0, 1fr);
+  --foster-heading-gap: 1.5rem;
+  isolation: isolate;
+  position: relative;
+}
+
+.foster-access-reports::before {
+  background: var(--foster-access-background);
+  box-shadow: 0 0 0 100vmax var(--foster-access-background);
+  clip-path: inset(0 -100vmax);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.foster-access-reports #ACCESS_REPORTS {
+  margin-block-end: 1.5rem;
+  text-align: center;
+}
+
+.foster-access-reports #ACCESS_REPORTS p:last-child {
+  margin-block-end: 0;
+}
+
+.foster-access-reports .foster-columns__right .cba-item--with-media {
+  display: block;
+}
+
+.foster-access-reports .foster-columns__right .cba-item__media img {
+  display: block;
+  height: auto;
+  width: 100%;
+}

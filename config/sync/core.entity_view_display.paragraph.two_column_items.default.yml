@@ -1,0 +1,35 @@
+uuid: c6a7006b-2870-4668-b016-78a9c8629584
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.two_column_items.field_left_column
+    - field.field.paragraph.two_column_items.field_right_column
+    - paragraphs.paragraphs_type.two_column_items
+  module:
+    - entity_reference_revisions
+id: paragraph.two_column_items.default
+targetEntityType: paragraph
+bundle: two_column_items
+mode: default
+content:
+  field_left_column:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_right_column:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  search_api_excerpt: true
