@@ -9,7 +9,7 @@
 }
 
 :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy, .foster-search-help) .foster-section-heading,
-.foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title {
+:is(.foster-report-grid.cba-paragraph--card-grid, .foster-bureau-guide .cba-paragraph--card-grid) > .cba-card-grid__title {
   color: var(--foster-section-heading-color);
   font-size: 1.59375rem;
   font-weight: 400;
@@ -23,7 +23,7 @@
 }
 
 :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy, .foster-search-help) .foster-section-heading::before,
-.foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title::before {
+:is(.foster-report-grid.cba-paragraph--card-grid, .foster-bureau-guide .cba-paragraph--card-grid) > .cba-card-grid__title::before {
   background: linear-gradient(to right, var(--foster-section-accent) 0 calc(50% - 2rem), transparent calc(50% - 2rem) calc(50% + 2rem), var(--foster-section-accent) calc(50% + 2rem));
   content: "";
   height: 1px;
@@ -33,7 +33,7 @@
 }
 
 :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy, .foster-search-help) .foster-section-heading::after,
-.foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title::after {
+:is(.foster-report-grid.cba-paragraph--card-grid, .foster-bureau-guide .cba-paragraph--card-grid) > .cba-card-grid__title::after {
   border: 1px solid currentColor;
   border-radius: 50%;
   color: var(--foster-section-accent);
@@ -66,7 +66,7 @@
 
 @media (max-width: 767px) {
   :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-guide, .foster-privacy-policy, .foster-search-help) .foster-section-heading,
-  .foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title {
+  :is(.foster-report-grid.cba-paragraph--card-grid, .foster-bureau-guide .cba-paragraph--card-grid) > .cba-card-grid__title {
     font-size: 1.75rem;
   }
 }

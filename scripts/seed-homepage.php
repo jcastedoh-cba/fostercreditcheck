@@ -208,6 +208,7 @@ require __DIR__ . '/style-homepage.php';
 require __DIR__ . '/style-disputes.php';
 require __DIR__ . '/style-credit-freezes.php';
 require __DIR__ . '/style-resources.php';
+require __DIR__ . '/style-bureau-guide.php';
 require __DIR__ . '/update-site-information.php';
 
 $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');

@@ -84,6 +84,13 @@ guide:
       css/guide.css: {}
   dependencies:
     - foster_homepage/section_heading
+bureau_guide:
+  css:
+    theme:
+      css/bureau-guide.css: {}
+  dependencies:
+    - foster_homepage/guide
+    - foster_homepage/timeline
 privacy_policy:
   css:
     theme:

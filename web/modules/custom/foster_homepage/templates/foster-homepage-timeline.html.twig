@@ -1,5 +1,7 @@
 <section class="foster-timeline">
-  {% if heading %}
+  {% if heading and subsection %}
+    <h2 class="foster-section-heading">{{ heading }}</h2>
+  {% elseif heading %}
     <h1 class="foster-section-heading">{{ heading }}</h1>
   {% endif %}
   {% if introduction %}

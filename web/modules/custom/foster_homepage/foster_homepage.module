@@ -13,6 +13,7 @@ const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
 const FOSTER_DISPUTES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000003';
 const FOSTER_CREDIT_FREEZES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000004';
 const FOSTER_RESOURCES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000005';
+const FOSTER_BUREAU_GUIDE_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000006';
 const FOSTER_PRIVACY_POLICY_PAGE_UUID = '27166177-cbc4-4884-bc2c-e953b33d4a81';
 
 /**
@@ -45,7 +46,7 @@ function foster_homepage_theme(): array {
       'variables' => ['tabs' => []],
     ],
     'foster_homepage_timeline' => [
-      'variables' => ['heading' => '', 'introduction' => [], 'steps' => []],
+      'variables' => ['heading' => '', 'subsection' => FALSE, 'introduction' => [], 'steps' => []],
     ],
     'foster_homepage_content_search' => [
       'variables' => [
@@ -85,6 +86,7 @@ function foster_homepage_is_sectioned_guide(NodeInterface $node): bool {
     FOSTER_DISPUTES_PAGE_UUID,
     FOSTER_CREDIT_FREEZES_PAGE_UUID,
     FOSTER_RESOURCES_PAGE_UUID,
+    FOSTER_BUREAU_GUIDE_PAGE_UUID,
     FOSTER_PRIVACY_POLICY_PAGE_UUID,
   ], TRUE);
 }
@@ -143,6 +145,7 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
   if ($paragraph->bundle() === 'timeline') {
     $variables['attributes']['class'][] = 'cba-paragraph';
     $content = &$variables['content'];
+    $parent = $paragraph->getParentEntity();
     $items = $content['field_item'] ?? [];
     $steps = [];
     foreach (Element::children($items) as $delta) {
@@ -151,6 +154,7 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
     $content['field_item'] = [
       '#theme' => 'foster_homepage_timeline',
       '#heading' => $paragraph->field_heading->value,
+      '#subsection' => $parent instanceof NodeInterface && foster_homepage_is_sectioned_guide($parent),
       '#introduction' => $content['field_body'] ?? [],
       '#steps' => $steps,
       '#cache' => $items['#cache'] ?? [],
@@ -253,6 +257,11 @@ function foster_homepage_preprocess_node(array &$variables): void {
     $variables['attributes']['class'][] = 'foster-guide';
     $variables['attributes']['class'][] = 'foster-resources';
     $variables['#attached']['library'][] = 'foster_homepage/guide';
+  }
+  elseif ($uuid === FOSTER_BUREAU_GUIDE_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-bureau-guide';
+    $variables['#attached']['library'][] = 'foster_homepage/bureau_guide';
   }
   elseif ($uuid === FOSTER_PRIVACY_POLICY_PAGE_UUID) {
     $variables['attributes']['class'][] = 'foster-privacy-policy';
