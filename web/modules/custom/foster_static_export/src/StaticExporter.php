@@ -52,21 +52,30 @@ final class StaticExporter {
       }
       $source = new Uri(getenv('IS_DDEV_PROJECT') === 'true' && getenv('DDEV_PRIMARY_URL')
         ? getenv('DDEV_PRIMARY_URL') : $this->requestContext->getCompleteBaseUrl());
-      $public = new Uri((string) $this->config->get('foster_static_export.settings')->get('public_url'));
+      $settings = $this->config->get('foster_static_export.settings');
+      $public = new Uri((string) $settings->get('public_url'));
       foreach ([$source, $public] as $site) {
-        if (!in_array($site->getScheme(), ['http', 'https'], TRUE) || $site->getHost() === '' || $site->getUserInfo() !== '' || !in_array($site->getPath(), ['', '/'], TRUE)) {
+        if (!in_array($site->getScheme(), ['http', 'https'], TRUE) || $site->getHost() === '' || $site->getUserInfo() !== '' || !in_array($site->getPath(), ['', '/'], TRUE) || $site->getQuery() !== '' || $site->getFragment() !== '') {
           throw new \RuntimeException('The source and public URLs must be site origins.');
         }
+      }
+      $measurementId = (string) $settings->get('analytics_measurement_id');
+      if ($measurementId !== '' && !preg_match('/^G-[A-Z0-9]+$/D', $measurementId)) {
+        throw new \RuntimeException('The Google Analytics measurement ID is invalid.');
       }
 
       [$pages, $routes] = $this->pageRoutes();
       $assets = new AssetMirror($this->httpClient, $source, $public, $stage);
-      $transform = new PageTransformer($assets, $source, $public, $routes, $this->pathPolicy);
+      $transform = new PageTransformer($assets, $source, $public, $routes, $this->pathPolicy, $measurementId);
       $index = [];
+      $sitemap = [];
       foreach ($pages as $path => [$directory, $title]) {
-        [$html, $record] = $transform->page($assets->page($path), $path, $directory, $title);
+        [$html, $record, $indexable] = $transform->page($assets->page($path), $path, $directory, $title);
         $assets->write($directory . 'index.html', $html);
         $index[] = $record;
+        if ($indexable) {
+          $sitemap[] = $directory;
+        }
       }
 
       foreach (['/search/node' => 'search/', '/search/node/help' => 'search/node/help/'] as $path => $directory) {
@@ -75,17 +84,27 @@ final class StaticExporter {
       }
       $assets->write('assets/search.js', file_get_contents(__DIR__ . '/../js/static-search.js'));
       $assets->write('assets/search-index.js', 'window.fosterSearchIndex = ' . json_encode($index, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . ";\n");
+      if ($measurementId !== '') {
+        $assets->write('assets/analytics.js', file_get_contents(__DIR__ . '/../js/analytics.js'));
+      }
+      HostingFiles::write($assets, $public, $sitemap, $this->appRoot . '/themes/custom/cba/assets/icons');
       $this->writeRedirects($assets, $transform, $pages, $routes);
 
       $files = [];
+      $objects = [];
       foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($stage, \FilesystemIterator::SKIP_DOTS)) as $file) {
-        $files[substr($file->getPathname(), strlen($stage) + 1)] = hash_file('sha256', $file->getPathname());
+        $path = substr($file->getPathname(), strlen($stage) + 1);
+        $files[$path] = hash_file('sha256', $file->getPathname());
+        $objects[$path] = HostingFiles::objectMetadata($path, $file->getSize());
       }
       ksort($files);
+      ksort($objects);
       $assets->write(self::MANIFEST, json_encode([
         'generator' => self::LOCK,
         'pages' => array_keys($pages),
         'sha256' => $files,
+        'objects' => $objects,
+        'error_responses' => HostingFiles::errorResponses(),
       ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
 
       $backupStage = $this->createBackupWorkspace($root, $run);
@@ -170,10 +189,10 @@ final class StaticExporter {
   }
 
   private function writeRedirects(AssetMirror $assets, PageTransformer $transform, array $pages, array $routes): void {
-    $redirects = ['/search/node' => '/search'];
+    $redirects = ['/search/node' => ['/search', 301]];
     foreach ($routes as $path => $directory) {
       if (!isset($pages[$path]) && $directory === '' && !str_starts_with($path, '/node/')) {
-        $redirects[$path] = '/';
+        $redirects[$path] = ['/', 301];
       }
     }
     foreach ($this->entities->getStorage('redirect')->loadMultiple() as $redirect) {
@@ -184,16 +203,26 @@ final class StaticExporter {
       $source = '/' . trim($redirectSource['path'], '/');
       $target = $redirect->getRedirect()['uri'];
       if (!isset($pages[$source]) && !isset($routes[$source]) && !$this->pathPolicy->isPrivate($source)) {
-        $redirects[$source] = str_starts_with($target, 'internal:') ? substr($target, 9) : $target;
+        $location = str_starts_with($target, 'internal:') ? substr($target, 9) : $target;
+        $status = (int) ($redirect->getStatusCode() ?: $this->config->get('redirect.settings')->get('default_status_code'));
+        $redirects[$source] = [$location, $status];
       }
     }
-    foreach ($redirects as $path => $target) {
+    $map = [];
+    foreach ($redirects as $path => [$target, $status]) {
       if ($transform->isPrivateLink($target, $path)) {
         continue;
       }
       $directory = self::directory($path);
-      $assets->write($directory . 'index.html', $transform->redirect($path, $target, $directory));
+      $location = $transform->redirectLocation($path, $target);
+      $assets->write($directory . 'index.html', $transform->redirect($location, $directory));
+      $map[$path] = ['location' => $location, 'status' => $status];
     }
+    foreach ($assets->downloadRedirects() as $path => $location) {
+      $map[$path] = ['location' => $location, 'status' => 301];
+    }
+    ksort($map);
+    $assets->write('redirects.json', json_encode($map, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
   }
 
   private static function directory(string $path): string {

@@ -5,3 +5,6 @@ foster_static_export.settings:
     public_url:
       type: uri
       label: 'Public website URL used for canonical links'
+    analytics_measurement_id:
+      type: string
+      label: 'Google Analytics measurement ID for the static site'

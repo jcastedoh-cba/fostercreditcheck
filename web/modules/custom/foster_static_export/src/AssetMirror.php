@@ -29,6 +29,7 @@ final class AssetMirror {
   ];
 
   private array $files = [];
+  private array $downloadRedirects = [];
 
   public function __construct(
     private readonly ClientInterface $httpClient,
@@ -49,6 +50,10 @@ final class AssetMirror {
     return $this->legacyDestination($url) !== NULL;
   }
 
+  public function downloadRedirects(): array {
+    return $this->downloadRedirects;
+  }
+
   public function isPublicAsset(UriInterface $url): bool {
     $path = rawurldecode($url->getPath());
     $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
@@ -65,6 +70,9 @@ final class AssetMirror {
     }
 
     $path = $url->getPath();
+    if ($download !== NULL && $this->matchesSite($url, $this->publicSite)) {
+      $this->downloadRedirects[$path] = '/' . $download;
+    }
     $name = basename(rawurldecode($path));
     $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
     $key = $download === NULL ? $path : $download;

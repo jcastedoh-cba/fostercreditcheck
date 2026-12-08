@@ -15,7 +15,8 @@ node_modules/
 /web/autoload_runtime.php
 
 /private/
-/backup/
+/backup/*
+!/backup/.gitignore
 /scripts/
 /.static-export-*/
 /.static-previous-*/

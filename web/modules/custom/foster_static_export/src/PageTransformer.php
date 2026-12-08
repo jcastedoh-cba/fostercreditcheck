@@ -23,6 +23,7 @@ final class PageTransformer {
     private readonly UriInterface $publicSite,
     private readonly array $routes,
     private readonly ExportPathPolicy $pathPolicy,
+    private readonly string $measurementId,
   ) {
     $this->parser = new HTML5(['disable_html_ns' => TRUE]);
   }
@@ -130,6 +131,22 @@ final class PageTransformer {
     if ($directory === 'search/') {
       $this->enableStaticSearch($dom, $xpath, $directory);
     }
+    $head = $dom->getElementsByTagName('head')->item(0);
+    if ($title === NULL) {
+      $robots = $dom->createElement('meta');
+      $robots->setAttribute('name', 'robots');
+      $robots->setAttribute('content', 'noindex');
+      $head->appendChild($robots);
+    }
+    if ($this->measurementId !== '') {
+      $analytics = $dom->createElement('script');
+      $analytics->setAttribute('src', AssetMirror::relative($directory, 'assets/analytics.js'));
+      $analytics->setAttribute('defer', '');
+      $analytics->setAttribute('data-analytics-origin', rtrim((string) $this->publicSite, '/'));
+      $analytics->setAttribute('data-measurement-id', $this->measurementId);
+      $head->appendChild($analytics);
+    }
+    $indexable = !preg_match('/\b(?:noindex|none)\b/i', $xpath->evaluate('string(//head/meta[translate(@name, "ROBOTS", "robots")="robots"]/@content)'));
     foreach ($xpath->query('//comment()') as $comment) {
       $comment->parentNode->removeChild($comment);
     }
@@ -137,7 +154,7 @@ final class PageTransformer {
       // Keep one separator so inline elements still have spaces between them.
       $space->nodeValue = ' ';
     }
-    return [trim($this->parser->saveHTML($dom)) . "\n", $record];
+    return [trim($this->parser->saveHTML($dom)) . "\n", $record, $indexable];
   }
 
   public function isPrivateLink(string $reference, string $pagePath): bool {
@@ -148,12 +165,19 @@ final class PageTransformer {
     return $this->assets->isLocal($url) && $this->pathPolicy->isPrivate($url->getPath());
   }
 
-  public function redirect(string $path, string $target, string $directory): string {
+  public function redirectLocation(string $path, string $target): string {
     $base = $this->source->withPath($path);
     if (!in_array(UriResolver::resolve($base, new Uri($target))->getScheme(), ['http', 'https'], TRUE)) {
       throw new \RuntimeException('Unsupported static redirect destination for ' . $path);
     }
-    $destination = $this->navigation($target, $base, $directory);
+    $destination = $this->navigation($target, $base, '');
+    return (string) UriResolver::resolve(new Uri('/'), new Uri($destination));
+  }
+
+  public function redirect(string $location, string $directory): string {
+    $destination = str_starts_with($location, '/') && !str_starts_with($location, '//')
+      ? AssetMirror::relative($directory, ltrim($location, '/'))
+      : $location;
     $escaped = Html::escape($destination);
     $literal = json_encode($destination, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
