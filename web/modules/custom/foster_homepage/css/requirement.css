@@ -4,18 +4,6 @@
   background: var(--cba-white);
 }
 
-@supports (width: 1cqi) {
-  .cba-main:has(.foster-requirement) {
-    container-type: inline-size;
-  }
-
-  .cba-main .foster-requirement {
-    inline-size: 100cqi;
-    margin-inline: calc(50% - 50cqi);
-    padding-inline: clamp(1rem, 2.5vw, 3rem);
-  }
-}
-
 .foster-requirement .foster-section-heading {
   color: var(--cba-blue-dark);
   font-size: clamp(1.4rem, 2.2vw, 1.7rem);
