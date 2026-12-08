@@ -1,0 +1,15 @@
+@use "../abstracts/variables" as *;
+
+.cba-text-image,
+.paragraph--type--two-column-text-image,
+.paragraph--type--text-image {
+  .cba-text-image__inner,
+  .field--name-field-content {
+    align-items: center;
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+    width: min(100% - 2rem, var(--cba-container));
+    margin-inline: auto;
+  }
+}

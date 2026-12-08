@@ -1,0 +1,7 @@
+_core:
+  default_config_hash: YAR1apm-8brxuzQWLlkfGGbJHsfmfW11-w-NbQEZbeo
+replace_token_tree_link: true
+force_recursion_limit: true
+dialog:
+  width: 800
+  height: 500

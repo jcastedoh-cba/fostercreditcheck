@@ -1,0 +1,18 @@
+uuid: ccee533d-0312-4415-838b-e2ecfad80eb1
+langcode: en
+status: false
+dependencies: {  }
+id: stage
+label: Stage
+description: 'Mail rerouting to the configured stage test recipient.'
+weight: 2
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/stage
+module:
+  reroute_email: 0
+theme: {  }
+complete_list:
+  - reroute_email.settings
+partial_list: {  }

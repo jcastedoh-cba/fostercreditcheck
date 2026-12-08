@@ -1,0 +1,23 @@
+uuid: 6cc44c02-447e-4ad4-8e2f-cc62728b37d6
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000011'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_brand
+theme: cba
+region: footer_brand
+weight: 0
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000011'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000011'
+  label: 'Footer brand'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

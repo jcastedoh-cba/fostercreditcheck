@@ -1,0 +1,118 @@
+{#
+/**
+ * @file
+ * Full Organization profile.
+ */
+#}
+<article{{ attributes.addClass('cba-organization') }}>
+  {{ title_prefix }}
+
+  <div class="cba-organization__card">
+    <header class="cba-organization__hero">
+      <div class="cba-organization__logo-wrap">
+        {% if cba_organization_logo %}
+          <img
+            class="cba-organization__logo"
+            src="{{ cba_organization_logo.url }}"
+            alt="{{ cba_organization_logo.alt }}"
+            loading="lazy"
+          />
+        {% else %}
+          <span class="cba-organization__logo-placeholder" aria-hidden="true">
+            <i class="fa-solid fa-building"></i>
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="cba-organization__identity">
+        <span class="cba-organization__eyebrow">{{ 'Organization'|t }}</span>
+        <h1{{ title_attributes.addClass('cba-organization__title') }}>
+          {{ label }}
+        </h1>
+
+        {% if not node.isPublished() %}
+          <span class="cba-organization__status">
+            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+            {{ 'Internal organization record'|t }}
+          </span>
+        {% endif %}
+      </div>
+    </header>
+    {{ cba_page_navigation }}
+
+    <div class="cba-organization__contact-grid">
+      {% if content.field_organization_address %}
+        <section class="cba-organization__contact-card">
+          <span class="cba-organization__contact-icon" aria-hidden="true">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+          <div>
+            <h2>{{ 'Address'|t }}</h2>
+            <div class="cba-organization__address">
+              {{ content.field_organization_address }}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if cba_organization_phone %}
+        <section class="cba-organization__contact-card">
+          <span class="cba-organization__contact-icon" aria-hidden="true">
+            <i class="fa-solid fa-phone"></i>
+          </span>
+          <div>
+            <h2>{{ 'Phone'|t }}</h2>
+            <a href="tel:{{ cba_organization_phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}">
+              {{ cba_organization_phone }}
+            </a>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if cba_organization_website %}
+        <section class="cba-organization__contact-card">
+          <span class="cba-organization__contact-icon" aria-hidden="true">
+            <i class="fa-solid fa-globe"></i>
+          </span>
+          <div>
+            <h2>{{ 'Website'|t }}</h2>
+            <a
+              href="{{ cba_organization_website }}"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ cba_organization_website|replace({'https://': '', 'http://': '', '/': ' / '})|trim }}
+            </a>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    {% if cba_show_private_organization_fields %}
+      <section class="cba-organization__private">
+        <div class="cba-organization__private-heading">
+          <span aria-hidden="true">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <div>
+            <h2>{{ 'Administrative identifiers'|t }}</h2>
+            <p>{{ 'Visible only to authorized staff.'|t }}</p>
+          </div>
+        </div>
+
+        <dl class="cba-organization__private-grid">
+          <div>
+            <dt>{{ 'Organization EIN'|t }}</dt>
+            <dd>{{ cba_organization_ein ?: 'Not available'|t }}</dd>
+          </div>
+          <div>
+            <dt>{{ 'Salesforce Unique ID'|t }}</dt>
+            <dd>{{ cba_organization_salesforce_id ?: 'Not assigned'|t }}</dd>
+          </div>
+        </dl>
+      </section>
+    {% endif %}
+  </div>
+
+  {{ title_suffix }}
+</article>

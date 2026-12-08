@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_rich-text.scss.
+@use "../../paragraphs/rich-text";
+@include rich-text.defaults;

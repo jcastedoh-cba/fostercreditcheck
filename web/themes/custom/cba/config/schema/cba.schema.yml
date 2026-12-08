@@ -1,0 +1,10 @@
+cba.settings:
+  type: theme_settings
+  label: 'CBA theme settings'
+  mapping:
+    cba_current_site:
+      type: string
+      label: 'Current CBA site'
+    cba_footer_variant:
+      type: string
+      label: 'Footer variation'

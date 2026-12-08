@@ -1,0 +1,425 @@
+@use "../abstracts/variables" as *;
+
+// defaults: emitted at its established library position.
+@mixin defaults {
+  form input,
+  form select,
+  form textarea {
+    border: 1px solid #d7dde3;
+    border-radius: 3px;
+    max-width: 100%;
+    padding: 0.65rem 0.75rem;
+  }
+
+  form input:focus,
+  form select:focus,
+  form textarea:focus {
+    border-color: $cba-blue;
+    box-shadow: 0 0 0 0.18rem rgba(1, 112, 185, 0.16);
+    outline: 0;
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    ) {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 42rem;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid $cba-input-border;
+    border-radius: 4px;
+    background: $cba-white;
+    color: $cba-ink;
+    font: inherit;
+    line-height: 1.5;
+    box-shadow: none;
+  }
+
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    ):focus {
+    border-color: $cba-blue;
+    box-shadow: none;
+  }
+
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    ):focus-visible {
+    outline: 3px solid $cba-blue;
+    outline-offset: 2px;
+  }
+
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    ):disabled {
+    background: #e9eef2;
+    color: $cba-muted-ink;
+    cursor: not-allowed;
+  }
+
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    )[readonly] {
+    background: $cba-surface-light;
+  }
+
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    ).error,
+  .cba-site-wrapper
+    :where(
+      input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+          [type="submit"]
+        ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+          [type="range"]
+        ):not([type="color"]),
+      select,
+      textarea
+    )[aria-invalid="true"] {
+    border-color: $cba-error;
+  }
+
+  .cba-site-wrapper textarea {
+    min-height: 10rem;
+    resize: vertical;
+  }
+
+  .cba-site-wrapper select[multiple] {
+    min-height: 9rem;
+    height: auto;
+  }
+
+  .cba-site-wrapper
+    input:is(
+      [type="date"],
+      [type="time"],
+      [type="datetime-local"],
+      [type="month"],
+      [type="week"]
+    ) {
+    max-width: 18rem;
+  }
+
+  .cba-site-wrapper input[type="file"] {
+    padding: 0.4rem;
+  }
+
+  .cba-site-wrapper input[type="file"]::file-selector-button {
+    border: 0;
+    border-radius: 3px;
+    padding: 0.5rem 0.75rem;
+    margin-right: 0.6rem;
+    background: $cba-blue;
+    color: $cba-white;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .cba-site-wrapper input:is([type="checkbox"], [type="radio"]) {
+    position: static;
+    float: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    padding: 0;
+    margin: 0.15rem 0 0;
+    accent-color: $cba-blue;
+  }
+
+  .cba-site-wrapper
+    input:is(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="color"]
+    ):focus-visible {
+    outline: 3px solid $cba-blue;
+    outline-offset: 3px;
+  }
+
+  .cba-site-wrapper input[type="range"] {
+    width: 100%;
+    max-width: 42rem;
+    accent-color: $cba-blue;
+  }
+
+  .cba-site-wrapper input[type="color"] {
+    width: 4rem;
+    min-height: 48px;
+    padding: 0.25rem;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .js-form-item,
+  .cba-main form:not(:where(.cba-search-form)) .form-group {
+    min-width: 0;
+    margin-bottom: 1.35rem;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .js-form-item > label,
+  .cba-main form:not(:where(.cba-search-form)) .form-group > label {
+    display: block;
+    margin: 0 0 0.5rem;
+    color: $cba-ink;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .description,
+  .cba-main form:not(:where(.cba-search-form)) .help-block {
+    display: block;
+    margin-top: 0.5rem;
+    color: $cba-muted-ink;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) fieldset {
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 0 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid #c9d7e2;
+    border-radius: 4px;
+    background: $cba-surface-light;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) legend {
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0 0.4rem;
+    color: $cba-ink;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-checkbox,
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-radio,
+  .cba-main form:not(:where(.cba-search-form)) .form-check {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 0 0.65rem;
+    padding-left: 0;
+    margin-bottom: 0.75rem;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-checkbox > input,
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-radio > input,
+  .cba-main form:not(:where(.cba-search-form)) .form-check > input {
+    grid-column: 1;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-checkbox > label,
+  .cba-main form:not(:where(.cba-search-form)) .js-form-type-radio > label,
+  .cba-main form:not(:where(.cba-search-form)) .form-check > label {
+    grid-column: 2;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .cba-main
+    form:not(:where(.cba-search-form))
+    .js-form-type-checkbox
+    > .description,
+  .cba-main
+    form:not(:where(.cba-search-form))
+    .js-form-type-radio
+    > .description,
+  .cba-main form:not(:where(.cba-search-form)) .form-check > .description {
+    grid-column: 2;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .form-actions > .button {
+    margin: 0;
+  }
+
+  .cba-main form:not(:where(.cba-search-form)) .password-parent,
+  .cba-main form:not(:where(.cba-search-form)) .confirm-parent,
+  .cba-main form:not(:where(.cba-search-form)) .password-strength,
+  .cba-main form:not(:where(.cba-search-form)) .password-confirm {
+    width: 100%;
+    max-width: 42rem;
+    float: none;
+  }
+}
+
+// webform: emitted at its established library position.
+@mixin webform {
+  .webform-submission-form {
+    max-width: 48rem;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .webform-submission-form .js-form-item {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+  }
+
+  .webform-submission-form label {
+    display: block;
+    font-weight: 600;
+    color: $cba-ink;
+    margin: 0 0 0.5rem;
+    line-height: 1.5;
+  }
+
+  .webform-submission-form
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(
+      [type="submit"]
+    ):not([type="button"]):not([type="reset"]):not([type="image"]):not(
+      [type="range"]
+    ):not([type="color"]),
+  .webform-submission-form select,
+  .webform-submission-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid $cba-input-border;
+    border-radius: 4px;
+    background: $cba-white;
+    color: $cba-ink;
+    font: inherit;
+    line-height: 1.5;
+    box-shadow: none;
+  }
+
+  .webform-submission-form textarea {
+    min-height: 160px;
+    resize: vertical;
+  }
+
+  .webform-submission-form input:focus-visible,
+  .webform-submission-form select:focus-visible,
+  .webform-submission-form textarea:focus-visible {
+    outline: 3px solid $cba-component-blue;
+    outline-offset: 2px;
+    border-color: $cba-component-blue;
+  }
+
+  .webform-submission-form input.error,
+  .webform-submission-form textarea.error,
+  .webform-submission-form select.error,
+  .webform-submission-form [aria-invalid="true"] {
+    border-color: $cba-error;
+  }
+
+  .webform-submission-form :disabled {
+    background-color: #e9eef2;
+    color: $cba-muted-ink;
+    cursor: not-allowed;
+  }
+
+  .webform-submission-form .description,
+  .webform-submission-form .help-block {
+    margin-top: 0.5rem;
+    color: $cba-muted-ink;
+    font-size: 0.9rem;
+  }
+
+  .webform-submission-form fieldset {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+  }
+
+  .webform-submission-form legend {
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $cba-ink;
+  }
+
+  .webform-submission-form .js-form-type-checkbox,
+  .webform-submission-form .js-form-type-radio {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    padding-left: 0;
+  }
+
+  .webform-submission-form .js-form-type-checkbox > label,
+  .webform-submission-form .js-form-type-radio > label {
+    display: inline-block;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .webform-submission-form input[type="checkbox"],
+  .webform-submission-form input[type="radio"] {
+    position: static;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0.15rem 0 0;
+    accent-color: $cba-component-blue;
+  }
+
+  .webform-submission-form .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+}

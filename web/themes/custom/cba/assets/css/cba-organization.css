@@ -1,0 +1,255 @@
+/* Generated from CBA assets/sass/cba-organization.scss. Edit Sass; run npm run build. */
+.page-node-type-organization .cba-main {
+  background: #f4f7fa;
+}
+
+.page-node-type-organization .cba-main__inner {
+  margin: 0 auto;
+  max-width: var(--cba-container);
+  padding: clamp(2rem, 5vw, 4rem) var(--cba-page-gutter);
+  width: 100%;
+}
+
+.cba-organization {
+  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+}
+
+.cba-organization__card {
+  background: #ffffff;
+  border: 1px solid #dfe6ee;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(18, 51, 95, 0.08);
+  overflow: hidden;
+}
+
+.cba-organization__hero {
+  align-items: center;
+  background: linear-gradient(135deg, rgba(18, 51, 95, 0.98), rgba(7, 80, 138, 0.94));
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  grid-template-columns: 150px minmax(0, 1fr);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.cba-organization__logo-wrap {
+  align-items: center;
+  background: #ffffff;
+  border-radius: 14px;
+  display: flex;
+  height: 150px;
+  justify-content: center;
+  padding: 1rem;
+  width: 150px;
+}
+
+.cba-organization__logo {
+  display: block;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  width: 100%;
+}
+
+.cba-organization__logo-placeholder {
+  align-items: center;
+  background: #eef4f8;
+  border-radius: 50%;
+  color: #07508a;
+  display: inline-flex;
+  font-size: 3.5rem;
+  height: 96px;
+  justify-content: center;
+  width: 96px;
+}
+
+.cba-organization__identity {
+  min-width: 0;
+}
+
+.cba-organization__eyebrow {
+  color: #b9d8ee;
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.45rem;
+  text-transform: uppercase;
+}
+
+.cba-organization__title {
+  color: #ffffff;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1.12;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+
+.cba-organization__status {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.cba-organization__contact-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.cba-organization__contact-card {
+  align-items: flex-start;
+  background: #f8fafc;
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 42px minmax(0, 1fr);
+  min-height: 130px;
+  padding: 1.25rem;
+}
+
+.cba-organization__contact-icon {
+  align-items: center;
+  background: #eaf3fa;
+  border-radius: 10px;
+  color: #07508a;
+  display: inline-flex;
+  font-size: 1.1rem;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.cba-organization__contact-card h2 {
+  color: #12335f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.cba-organization__contact-card a {
+  color: #07508a;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.cba-organization__contact-card a:focus,
+.cba-organization__contact-card a:hover {
+  text-decoration: underline;
+}
+
+.cba-organization__address .field__label {
+  display: none;
+}
+
+.cba-organization__address,
+.cba-organization__address p {
+  color: #27384a;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.cba-organization__private {
+  border-top: 1px solid #dfe6ee;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.cba-organization__private-heading {
+  align-items: center;
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.cba-organization__private-heading > span {
+  align-items: center;
+  background: #fff4db;
+  border-radius: 10px;
+  color: #8a5a00;
+  display: inline-flex;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.cba-organization__private-heading h2 {
+  color: #111;
+  font-size: 1.2rem;
+  margin: 0;
+  text-transform: none;
+}
+
+.cba-organization__private-heading p {
+  color: #647487;
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0;
+}
+
+.cba-organization__private-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.cba-organization__private-grid > div {
+  background: #fbfcfd;
+  border: 1px solid #e2e8ee;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.cba-organization__private-grid dt {
+  color: #647487;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+}
+
+.cba-organization__private-grid dd {
+  color: #111;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .cba-organization__contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .page-node-type-organization .cba-main__inner {
+    padding-top: 1rem;
+  }
+  .cba-organization__card {
+    border-left: 0;
+    border-radius: 0;
+    border-right: 0;
+  }
+  .cba-organization__hero {
+    grid-template-columns: 1fr;
+  }
+  .cba-organization__logo-wrap {
+    height: 120px;
+    width: 120px;
+  }
+  .cba-organization__private-grid {
+    grid-template-columns: 1fr;
+  }
+}

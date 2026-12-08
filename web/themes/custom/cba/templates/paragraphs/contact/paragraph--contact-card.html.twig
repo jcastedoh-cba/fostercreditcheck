@@ -1,0 +1,16 @@
+{# Contact details and associated contact people. #}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--contact-card') }}>
+  {% if content.field_heading %}
+    <h2 class="cba-contact-card__heading">{{ paragraph.field_heading.value }}</h2>
+  {% endif %}
+  {{ content.field_body }}
+  {{ content.field_contact_people }}
+  <div class="cba-contact-card__details">
+    {{ content.field_address }}
+    <div class="cba-contact-card__methods">
+      {{ content.field_email_address }}
+      {{ content.field_phone_number }}
+      {{ content.field_fax_number }}
+    </div>
+  </div>
+</section>

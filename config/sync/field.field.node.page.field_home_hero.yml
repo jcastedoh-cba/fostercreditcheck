@@ -1,0 +1,27 @@
+uuid: 71a2dd06-456f-4d89-b44e-4a29c5fa2aef
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_home_hero
+    - node.type.page
+    - paragraphs.paragraphs_type.item
+  module:
+    - entity_reference_revisions
+id: node.page.field_home_hero
+field_name: field_home_hero
+entity_type: node
+bundle: page
+label: 'Homepage hero'
+description: 'One Item with a heading, short message, and image. Displayed above the content on the front page.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+    negate: 0
+field_type: entity_reference_revisions

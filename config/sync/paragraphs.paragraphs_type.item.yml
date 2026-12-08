@@ -1,0 +1,10 @@
+uuid: 515f29e8-9b9d-4feb-949e-5704eaae3f71
+langcode: en
+status: true
+dependencies: {  }
+id: item
+label: Item
+icon_uuid: null
+icon_default: null
+description: 'Reusable content with a heading, body, optional media, and call to action.'
+behavior_plugins: {  }

@@ -1,0 +1,3 @@
+// Compatibility entry; edit global/_breadcrumbs.scss instead.
+@use "../global/breadcrumbs" as shared;
+@include shared.defaults;

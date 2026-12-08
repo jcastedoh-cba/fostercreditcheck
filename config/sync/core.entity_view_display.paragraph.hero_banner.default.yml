@@ -1,0 +1,27 @@
+uuid: b210d530-0453-4bcc-887c-a8cd5875cc4d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_banner.field_banner_background
+    - field.field.paragraph.hero_banner.field_item
+    - paragraphs.paragraphs_type.hero_banner
+  module:
+    - entity_reference_revisions
+id: paragraph.hero_banner.default
+targetEntityType: paragraph
+bundle: hero_banner
+mode: default
+content:
+  field_item:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 21
+    region: content
+hidden:
+  field_banner_background: true
+  search_api_excerpt: true

@@ -1,0 +1,10 @@
+<section class="cba-demo-page-hero" aria-labelledby="cba-demo-page-title">
+  {{ hero.image }}
+  <div class="cba-demo-page-hero__scrim" aria-hidden="true"></div>
+  <div class="cba-demo-page-hero__inner">
+    <div class="cba-demo-page-hero__copy">
+      <h1 id="cba-demo-page-title">{{ hero.title }}</h1>
+      {% if hero.summary %}<div class="cba-demo-page-hero__summary">{{ hero.summary }}</div>{% endif %}
+    </div>
+  </div>
+</section>

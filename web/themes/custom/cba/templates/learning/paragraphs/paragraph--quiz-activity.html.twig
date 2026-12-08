@@ -1,0 +1,31 @@
+{% set quiz = paragraph.field_activity_quiz.entity ?? null %}
+{% set activity_unlocked = cba_activity_unlocked is defined ? cba_activity_unlocked : true %}
+
+{% if quiz %}
+  {% set quiz_id = 'cba-quiz-' ~ quiz.id() %}
+
+  {% set row_classes = ['cba-activity-row', 'cba-activity-row--quiz'] %}
+  {% if cba_activity_complete %}{% set row_classes = row_classes|merge(['is-complete']) %}{% endif %}
+  {% if not activity_unlocked %}{% set row_classes = row_classes|merge(['cba-activity-row--locked']) %}{% endif %}
+  {% if activity_unlocked %}
+    <a{{ attributes.addClass(row_classes) }} data-cba-activity data-cba-quiz-open="#{{ quiz_id }}" href="#{{ quiz_id }}">
+  {% else %}
+    <div{{ attributes.addClass(row_classes) }} data-cba-activity aria-disabled="true" title="{{ cba_activity_lock_message|default('An active course enrollment is required.'|t) }}">
+  {% endif %}
+    <span class="cba-activity-row__status" aria-hidden="true"></span>
+    <span class="cba-activity-row__title">{{ quiz.field_quiz_title.value ?: 'Quiz'|t }}</span>
+    <span class="cba-activity-row__arrow" aria-hidden="true">{{ activity_unlocked ? '›' : '🔒' }}</span>
+  {% if activity_unlocked %}</a>{% else %}</div>{% endif %}
+
+  {% if activity_unlocked %}
+    <dialog class="cba-quiz-modal" id="{{ quiz_id }}">
+      <div class="cba-quiz-modal__inner">
+        <div class="cba-quiz-modal__top">
+          <span></span>
+          <button class="cba-quiz-modal__close" type="button" data-cba-quiz-close aria-label="{{ 'Close quiz'|t }}">×</button>
+        </div>
+        {{ content.field_activity_quiz|without('label') }}
+      </div>
+    </dialog>
+  {% endif %}
+{% endif %}

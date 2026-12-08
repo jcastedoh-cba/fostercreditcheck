@@ -1,0 +1,42 @@
+{#
+/**
+ * @file
+ * Additional Resources Paragraph.
+ */
+#}
+{% if cba_download_count %}
+  <section class="cba-downloads cba-downloads--multiple">
+    {% if cba_slides %}
+      <a class="cba-download-button cba-download-button--slides" href="{{ cba_slides.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="cba-download-button__icon" aria-hidden="true">
+          <i class="fa-solid fa-display"></i>
+        </span>
+        <span>{{ 'Presentation Slides'|t }}</span>
+      </a>
+    {% endif %}
+
+    {% if cba_transcript %}
+      <a class="cba-download-button cba-download-button--transcript" href="{{ cba_transcript.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="cba-download-button__icon" aria-hidden="true">
+          <i class="fa-solid fa-file-lines"></i>
+        </span>
+        <span>{{ 'Video Transcript'|t }}</span>
+      </a>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% if cba_has_resource_items is not defined or cba_has_resource_items %}
+<section{{ attributes.addClass('cba-additional-resources') }}>
+  {% if cba_section_title %}
+    <h2 class="cba-additional-resources__title">{{ cba_section_title }}</h2>
+  {% endif %}
+  <div class="cba-additional-resources__items">
+    {% if cba_resource_items is defined %}
+      {{ cba_resource_items }}
+    {% else %}
+      {{ content.field_resource_items }}
+    {% endif %}
+  </div>
+</section>
+{% endif %}

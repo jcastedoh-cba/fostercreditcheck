@@ -1,0 +1,25 @@
+uuid: 76404a52-a174-4580-ac69-01338a88fb32
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.tabs.field_item
+    - paragraphs.paragraphs_type.tabs
+  module:
+    - entity_reference_revisions
+id: paragraph.tabs.default
+targetEntityType: paragraph
+bundle: tabs
+mode: default
+content:
+  field_item:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 21
+    region: content
+hidden:
+  search_api_excerpt: true

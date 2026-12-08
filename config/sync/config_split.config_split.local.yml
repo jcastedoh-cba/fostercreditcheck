@@ -1,0 +1,27 @@
+uuid: 54c5204b-02f8-43b9-9b7c-cb863caaaa6f
+langcode: en
+status: false
+dependencies: {  }
+id: local
+label: Local
+description: 'Development tools and local Mailpit rerouting.'
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/local
+module:
+  devel: 0
+  devel_entity_updates: 0
+  kint: 0
+  reroute_email: 0
+theme: {  }
+complete_list:
+  - devel.settings
+  - devel.toolbar.settings
+  - kint.helper.d
+  - kint.helper.s
+  - kint.settings
+  - system.menu.devel
+  - reroute_email.settings
+partial_list: {  }

@@ -1,0 +1,21 @@
+{# Demo-only section labels and anchors; ordinary Paragraph instances have no type labels. #}
+<article{{ attributes.addClass('cba-basic-page', 'cba-basic-page--paragraphs-demo') }}>
+  {% if not cba_demo_has_hero %}<h1>{{ label }}</h1>{% endif %}
+  {{ cba_page_navigation }}
+  <div{% if cba_has_sidebar %} class="cba-basic-page__columns"{% endif %}>
+    <div class="cba-basic-page__main">
+      {{ content|without('links', 'field_hero', 'field_content_sections', 'field_sidebar_sections') }}
+      {% for delta, section in content.field_content_sections %}
+        {% if delta matches '/^[0-9]+$/' %}
+          <section class="cba-paragraph-demo" aria-labelledby="paragraph-demo-{{ node.id }}-{{ delta }}">
+            <h2 class="cba-paragraph-demo__title" id="paragraph-demo-{{ node.id }}-{{ delta }}">{{ cba_demo_sections[delta] }}</h2>
+            {{ section }}
+          </section>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if cba_has_sidebar %}
+      <aside class="cba-basic-page__sidebar" aria-label="{{ 'Related information'|t }}">{{ content.field_sidebar_sections }}</aside>
+    {% endif %}
+  </div>
+</article>

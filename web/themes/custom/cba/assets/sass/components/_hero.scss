@@ -1,0 +1,40 @@
+@use "../abstracts/variables" as *;
+
+.cba-hero,
+.paragraph--type--hero-banner {
+  align-items: center;
+  background-color: $cba-blue-dark;
+  background-position: center;
+  background-size: cover;
+  color: $cba-white;
+  display: flex;
+  min-height: clamp(360px, 54vw, 640px);
+  padding: clamp(4rem, 8vw, 7rem) 0;
+  position: relative;
+  text-align: center;
+
+  &::before {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 51, 95, 0.72),
+      rgba(18, 51, 95, 0.28)
+    );
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: $cba-white;
+    font-size: clamp(2.25rem, 6vw, 4.8rem);
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+  }
+}

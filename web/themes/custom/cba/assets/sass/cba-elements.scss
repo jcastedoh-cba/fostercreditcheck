@@ -1,0 +1,21 @@
+// Drupal library entry. Keep include order to preserve the cascade.
+@use "global/typography" as typography;
+@use "global/tables" as tables;
+@use "global/alerts" as alerts;
+@use "global/breadcrumbs" as breadcrumbs;
+@use "global/forms" as forms;
+@use "global/buttons" as buttons;
+@use "layout/search-control" as search-control;
+@use "global/pagination" as pagination;
+@use "features/styleguide" as styleguide;
+
+@include typography.blockquote;
+@include tables.styles;
+@include alerts.styles;
+@include breadcrumbs.styles;
+@include forms.styles;
+@include buttons.controls;
+@include search-control.styles;
+@include pagination.styles;
+@include styleguide.framing;
+@include buttons.reduced-motion;

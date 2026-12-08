@@ -1,0 +1,23 @@
+uuid: e25d9a5a-9799-4375-95bc-eaed65dc6fea
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000016'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_copyright
+theme: cba
+region: footer_bottom
+weight: 0
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000016'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000016'
+  label: 'Footer copyright'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

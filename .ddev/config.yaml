@@ -10,20 +10,20 @@ database:
     type: mariadb
     version: "11.8"
 use_dns_when_possible: true
+project_tld: ddev.site
 composer_version: "2"
 web_environment: []
 timezone: America/New_York
-web_extra_daemons:
-    - name: cba-scheduler
-      command: bash /var/www/html/.ddev/scripts/run-local-scheduler.sh
-      directory: /var/www/html
 nodejs_version: "24"
 corepack_enable: true
 default_container_timeout: "240"
-
+web_extra_daemons:
+    - name: drupal-cron
+      command: bash /var/www/html/.ddev/scripts/run-local-scheduler.sh
+      directory: /var/www/html
 hooks:
     post-start:
-        - exec: chmod 444 web/sites/default/settings.php web/sites/default/settings.local.php web/sites/default/settings.dev.php web/sites/default/settings.stage.php web/sites/default/settings.prod.php web/sites/default/services.yml
+        - exec: chmod a-w /var/www/html/web/sites/default/settings.php /var/www/html/web/sites/default/services.yml
 
 # Key features of DDEV's config.yaml:
 

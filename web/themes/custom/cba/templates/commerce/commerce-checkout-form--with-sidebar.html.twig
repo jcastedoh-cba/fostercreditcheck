@@ -1,0 +1,25 @@
+{#
+/**
+ * Branded two-column checkout layout.
+ */
+#}
+<div class="cba-checkout cba-checkout--{{ form['#step_id']|clean_class }} layout-checkout-form clearfix">
+  <div class="cba-checkout__main">
+    {{ form|without('sidebar', 'actions') }}
+  </div>
+  <aside class="cba-checkout__summary">
+    <h2>{{ 'Order summary'|t }}</h2>
+    <div class="checkout-order-summary">
+      {{ form.sidebar }}
+    </div>
+  </aside>
+  <div class="cba-checkout__actions">
+    {% if form['#step_id'] == 'complete' %}
+      <button type="button" class="cba-checkout__print" data-cba-print-invoice>
+        {{ 'Print invoice'|t }}
+      </button>
+    {% else %}
+      {{ form.actions }}
+    {% endif %}
+  </div>
+</div>

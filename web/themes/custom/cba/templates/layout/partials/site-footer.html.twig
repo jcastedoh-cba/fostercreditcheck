@@ -1,0 +1,34 @@
+{# Shared footer. Inputs: page footer regions and optional cba_footer_variant. #}
+<footer class="cba-footer cba-footer--{{ cba_footer_variant|default('main') }}" role="contentinfo">
+  {% if page.footer_brand %}
+    <div class="cba-footer__brand">{{ page.footer_brand }}</div>
+  {% endif %}
+
+  <div class="container cba-footer__grid">
+    {% if page.footer_about %}
+      <div class="cba-footer__column cba-footer__about">{{ page.footer_about }}</div>
+    {% endif %}
+    {% if page.footer_members %}
+      <div class="cba-footer__column cba-footer__members">{{ page.footer_members }}</div>
+    {% endif %}
+    {% if page.footer_contact %}
+      <div class="cba-footer__column cba-footer__contact">{{ page.footer_contact }}</div>
+    {% endif %}
+  </div>
+
+  {% if page.footer_social or page.footer_bottom %}
+    <div class="cba-footer__lower">
+      {% if page.footer_social %}
+        <div class="container cba-footer__social">{{ page.footer_social }}</div>
+      {% endif %}
+      {% if page.footer_bottom %}
+        <div class="cba-footer__bottom">
+          <div class="container">{{ page.footer_bottom }}</div>
+        </div>
+      {% endif %}
+      {% if page.footer_seal %}
+        <div class="container cba-footer__seal">{{ page.footer_seal }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+</footer>

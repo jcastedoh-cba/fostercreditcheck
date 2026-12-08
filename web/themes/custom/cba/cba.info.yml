@@ -1,0 +1,23 @@
+name: CBA
+type: theme
+description: Responsive Drupal Bootstrap subtheme for Credit Builders Alliance, migrated from the WordPress Astra/Beaver Builder homepage baseline.
+core_version_requirement: ^10.3 || ^11
+base theme: bootstrap
+libraries:
+- cba/global
+regions:
+  utility: Utility bar
+  header: Header
+  primary_menu: Primary menu
+  site_alert: Sitewide alert below menu
+  hero: Homepage hero
+  content: Content
+  footer_brand: 'Footer: Brand'
+  footer_about: 'Footer: More about CBA'
+  footer_members: 'Footer: Members menu'
+  footer_contact: 'Footer: Get in touch'
+  footer_social: 'Footer: Social links'
+  footer_bottom: Footer bottom
+  footer_seal: 'Footer: Transparency seal'
+  disabled: Disabled / hidden blocks
+version: 1.10.1

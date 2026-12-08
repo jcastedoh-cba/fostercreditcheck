@@ -1,0 +1,19 @@
+<li class="cba-utility-menu__item cba-utility-search">
+  <details class="cba-header__search" data-cba-header-search>
+    <summary class="cba-header__action cba-header__action--search cba-utility-search__toggle" aria-label="{{ 'Search'|t }}" aria-controls="cba-header-search-panel" title="{{ 'Search'|t }}">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    </summary>
+    <div class="cba-header__search-panel" id="cba-header-search-panel">
+      <div class="cba-header__search-content">
+        <form action="{{ search_url }}" method="get" role="search" class="cba-header__search-form">
+          <label class="visually-hidden" for="cba-header-search-keys">{{ search_label }}</label>
+          <div class="cba-header__search-input">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            <input type="search" id="cba-header-search-keys" name="keys" placeholder="{{ search_label }}" maxlength="200" />
+          </div>
+          <button type="submit">{{ 'Search'|t }}</button>
+        </form>
+      </div>
+    </div>
+  </details>
+</li>

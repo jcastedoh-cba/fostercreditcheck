@@ -1,0 +1,5 @@
+The report card icons are navy PNG adaptations of User Alt, Undo Alt, Users,
+and Question Circle from Font Awesome 5 Free.
+
+Source and attribution: https://fontawesome.com/license/free
+Icon license: https://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,114 @@
+@use "../abstracts/variables" as *;
+
+// Header/account/cart layout; emitted in the original global library position.
+@mixin styles {
+  .cba-header__inner {
+    column-gap: 0;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+  }
+
+  .cba-header__actions {
+    align-items: center;
+    display: flex;
+    gap: 0;
+    justify-content: flex-end;
+  }
+
+  .cba-header__account {
+    position: relative;
+  }
+
+  .cba-header__action {
+    align-items: center;
+    color: var(--cba-blue);
+    display: inline-flex;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 0.4rem;
+    min-height: 2.5rem;
+    padding: 0 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cba-header__action:hover,
+  .cba-header__action:focus {
+    background: transparent;
+    color: var(--cba-blue-dark);
+    text-decoration: none;
+  }
+
+  .cba-header__action svg {
+    fill: currentColor;
+    height: 1.2rem;
+    width: 1.2rem;
+  }
+
+  .cba-header__action--cart {
+    border-left: 1px solid var(--cba-border);
+  }
+
+  .cba-header__dropdown {
+    background: $cba-white;
+    border: 1px solid var(--cba-border);
+    box-shadow: 0 8px 20px rgba(18, 51, 95, 0.12);
+    display: none;
+    list-style: none;
+    margin: 0;
+    min-width: 12rem;
+    padding: 0.4rem 0;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 100;
+  }
+
+  .cba-header__account:hover .cba-header__dropdown,
+  .cba-header__account:focus-within .cba-header__dropdown {
+    display: block;
+  }
+
+  .cba-header__dropdown li {
+    margin: 0;
+  }
+
+  .cba-header__dropdown a {
+    color: var(--cba-blue);
+    font-size: 15px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cba-header__dropdown a:hover,
+  .cba-header__dropdown a:focus {
+    background: #edf3f9;
+    color: var(--cba-blue-dark);
+  }
+
+  .cba-header__cart-icon {
+    position: relative;
+  }
+
+  .cba-header__cart-count {
+    align-items: center;
+    background: var(--cba-green);
+    border: 2px solid $cba-white;
+    border-radius: 999px;
+    color: $cba-white;
+    display: inline-flex;
+    font-size: 0.65rem;
+    font-weight: 700;
+    height: 1.15rem;
+    justify-content: center;
+    line-height: 1;
+    min-width: 1.15rem;
+    padding: 0 0.2rem;
+    position: absolute;
+    right: -0.65rem;
+    top: -0.6rem;
+  }
+}

@@ -1,0 +1,30 @@
+uuid: f740ee8b-47f4-4042-834e-eca2080876b0
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_card_image_ratio
+field_name: field_card_image_ratio
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: landscape
+      label: 'Landscape (16:9)'
+    -
+      value: square
+      label: 'Square (1:1)'
+    -
+      value: original
+      label: 'Original proportions'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

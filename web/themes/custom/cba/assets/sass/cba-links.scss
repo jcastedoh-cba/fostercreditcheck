@@ -1,0 +1,4 @@
+// Drupal library entry. Keep include order to preserve the cascade.
+@use "global/links" as links;
+
+@include links.styles;

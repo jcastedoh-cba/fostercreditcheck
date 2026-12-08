@@ -1,0 +1,3 @@
+generate foster static export:
+  title: 'Generate the public static website'
+  restrict access: true

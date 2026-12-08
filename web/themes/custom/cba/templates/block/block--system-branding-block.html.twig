@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Branding block for CBA.
+ *
+ * Use the Drupal site name when a site has no logo configured.
+ */
+#}
+<div class="cba-branding">
+  {% if site_logo %}
+    <a class="cba-branding__logo" href="{{ path('<front>') }}" rel="home">
+      <img src="{{ site_logo }}" alt="{{ site_name ?: 'Home'|t }}" />
+    </a>
+  {% elseif site_name %}
+    <a class="h5 mb-0" href="{{ path('<front>') }}" rel="home">{{ site_name }}</a>
+  {% endif %}
+</div>

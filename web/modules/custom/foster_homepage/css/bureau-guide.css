@@ -1,0 +1,19 @@
+.foster-bureau-guide .cba-paragraph--card-grid {
+  margin-block: 0;
+  padding-block: 0;
+}
+
+.foster-bureau-guide .cba-card-grid__items {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.foster-bureau-guide .cba-paragraph--card-grid > .cba-card-grid__items > .cba-item {
+  background: var(--cba-white);
+  grid-column: auto;
+}
+
+@media (min-width: 768px) {
+  .foster-bureau-guide .cba-card-grid__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

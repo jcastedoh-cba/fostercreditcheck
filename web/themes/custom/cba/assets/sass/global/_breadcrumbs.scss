@@ -1,0 +1,120 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  // The breadcrumb block is placed in the content region by Drupal. Keep its
+  // markup accessible, but replace Bootstrap/browser list defaults with the CBA
+  // horizontal trail used throughout the site.
+  .cba-main .cba-block--system-breadcrumb-block {
+    background: transparent;
+    border: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem 0 0;
+
+    .cba-block__content {
+      margin: 0;
+      padding: 0;
+    }
+
+    nav[aria-label="breadcrumb"] {
+      margin: 0;
+    }
+
+    ol.breadcrumb,
+    ul.breadcrumb {
+      align-items: center;
+      background: transparent;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .breadcrumb-item {
+      align-items: center;
+      display: inline-flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      & + .breadcrumb-item::before {
+        color: $cba-muted;
+        content: "/";
+        padding: 0 0.45rem;
+      }
+
+      &.active {
+        color: $cba-muted;
+      }
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-main
+    :is(
+      nav.breadcrumb,
+      nav[aria-label="breadcrumb" i],
+      nav[aria-labelledby="system-breadcrumb"]
+    ) {
+    padding: 0;
+    background: none;
+    border: 0;
+    color: $cba-muted-ink;
+    font-size: 0.95rem;
+  }
+
+  .cba-main
+    :is(
+      nav.breadcrumb,
+      nav[aria-label="breadcrumb" i],
+      nav[aria-labelledby="system-breadcrumb"]
+    )
+    ol,
+  .cba-main
+    :is(
+      nav.breadcrumb,
+      nav[aria-label="breadcrumb" i],
+      nav[aria-labelledby="system-breadcrumb"]
+    )
+    ul {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cba-main
+    :is(
+      nav.breadcrumb,
+      nav[aria-label="breadcrumb" i],
+      nav[aria-labelledby="system-breadcrumb"]
+    )
+    li {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cba-main
+    :is(
+      nav.breadcrumb,
+      nav[aria-label="breadcrumb" i],
+      nav[aria-labelledby="system-breadcrumb"]
+    )
+    li
+    + li::before {
+    content: "/";
+    padding: 0 0.5rem;
+    color: #71818e;
+  }
+}

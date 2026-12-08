@@ -1,0 +1,30 @@
+uuid: 1e3e863a-b49a-4f5a-8232-28af7d3b9a93
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slideshow.field_body
+    - field.field.paragraph.slideshow.field_heading
+    - field.field.paragraph.slideshow.field_item
+    - paragraphs.paragraphs_type.slideshow
+  module:
+    - foster_homepage
+id: paragraph.slideshow.default
+targetEntityType: paragraph
+bundle: slideshow
+mode: default
+content:
+  field_item:
+    type: foster_carousel
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+      hero: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_body: true
+  field_heading: true
+  search_api_excerpt: true

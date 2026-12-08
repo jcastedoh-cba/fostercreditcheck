@@ -1,0 +1,19 @@
+@use "../abstracts/variables" as *;
+
+:root {
+  --cba-blue: #{$cba-blue};
+  --cba-blue-bright: #{$cba-blue-bright};
+  --cba-blue-dark: #{$cba-blue-dark};
+  --cba-gold: #{$cba-gold};
+  --cba-orange: #{$cba-orange};
+  --cba-green: #{$cba-green};
+  --cba-text: #{$cba-text};
+  --cba-muted: #{$cba-muted};
+  --cba-border: #{$cba-border};
+  --cba-soft: #{$cba-soft};
+  --cba-white: #{$cba-white};
+  --cba-container: #{$cba-container};
+  --cba-page-gutter: 15px;
+  --cba-radius: #{$cba-radius};
+  --cba-shadow: #{$cba-shadow};
+}

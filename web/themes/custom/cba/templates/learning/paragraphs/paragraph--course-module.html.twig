@@ -1,0 +1,23 @@
+{{ attach_library('cba/lms') }}
+
+{% set module_title = paragraph.field_module_title.value ?: 'Module'|t %}
+
+<section{{ attributes.addClass('cba-module') }} data-cba-module>
+  <header class="cba-module__header">
+    <h2 class="cba-module__title">{{ module_title }}</h2>
+  </header>
+
+  <div class="cba-module__body">
+    {% if paragraph.field_module_description.value %}
+      <div class="cba-module__description">
+        {{ content.field_module_description|without('label') }}
+      </div>
+    {% endif %}
+
+    <div class="cba-module__label">{{ 'Lessons'|t }}</div>
+
+    <div class="cba-module__activities">
+      {{ content.field_module_activities|without('label') }}
+    </div>
+  </div>
+</section>

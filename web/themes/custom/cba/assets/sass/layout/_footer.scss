@@ -1,0 +1,258 @@
+@use "../abstracts/variables" as *;
+
+.cba-footer {
+  background: #edf0f4;
+  color: $cba-blue-dark;
+  flex-shrink: 0;
+  padding: 0;
+
+  a {
+    color: $cba-blue;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a:focus {
+    color: $cba-gold;
+    text-decoration: underline;
+  }
+
+  h2,
+  h3,
+  h4 {
+    color: $cba-blue-dark;
+    font-family: $cba-font-heading;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 1.15rem;
+  }
+
+  p,
+  ul,
+  ol {
+    margin-bottom: 1rem;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+
+  sup {
+    font-size: 0.58em;
+    line-height: 0;
+    position: relative;
+    top: -0.35em;
+  }
+
+  .block,
+  .block-menu,
+  nav.navigation {
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contextual,
+  .contextual-links,
+  .contextual-links li {
+    color: initial;
+  }
+}
+
+.cba-footer__brand {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 910px;
+  min-height: 45px;
+  position: relative;
+
+  .cba-block {
+    align-items: center;
+    background: $cba-white;
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(18, 51, 95, 0.16);
+    display: flex;
+    height: 92px;
+    justify-content: center;
+    margin-top: -44px;
+    overflow: hidden;
+    padding: 0.35rem;
+    position: relative;
+    width: 92px;
+    z-index: 1;
+  }
+
+  .cba-block__content,
+  .cba-footer-brand {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    width: 100%;
+  }
+
+  img {
+    display: block;
+    height: 84px;
+    max-width: 84px;
+    object-fit: contain;
+    object-position: center;
+    width: 84px;
+  }
+}
+
+.cba-footer__grid,
+.cba-footer__social,
+.cba-footer__bottom,
+.cba-footer__seal,
+.cba-footer__social > .container,
+.cba-footer__bottom > .container {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: var(--cba-container);
+  padding-left: 15px;
+  padding-right: 15px;
+  width: 100%;
+}
+
+.cba-footer__grid {
+  display: grid;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-bottom: 2.4rem;
+  padding-top: 2.35rem;
+}
+
+.cba-footer__column {
+  min-width: 0;
+}
+
+.cba-footer--main {
+  .cba-footer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, 0.9fr);
+  }
+
+  .cba-footer__column h2,
+  .cba-footer__column h3,
+  .cba-footer__column h4 {
+    font-size: 1.45rem;
+    text-transform: none;
+  }
+
+  .cba-footer__contact {
+    line-height: 1.6;
+  }
+}
+
+.cba-footer__lower {
+  background: #073b91;
+  color: $cba-white;
+  text-align: center;
+
+  a {
+    color: $cba-white;
+  }
+
+  a:hover,
+  a:focus {
+    color: #f6c454;
+  }
+}
+
+.cba-footer__social {
+  text-align: center;
+  padding-top: 0.75rem;
+
+  .cba-footer-social {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 0;
+    width: 100%;
+  }
+
+  .cba-footer-social__link {
+    align-items: center;
+    display: inline-flex;
+    font-size: 1.55rem;
+    justify-content: center;
+    line-height: 1;
+    min-height: 2rem;
+    min-width: 2rem;
+  }
+
+  .cba-footer-social__label {
+    font-size: 0.9rem;
+    margin-left: 0.35rem;
+  }
+}
+
+.cba-footer__seal {
+  padding-bottom: 1.35rem;
+  text-align: center;
+
+  .cba-footer-seal {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    height: 108px;
+    margin: 0 auto;
+    width: 108px;
+  }
+}
+
+.cba-footer__bottom {
+  font-size: 0.9rem;
+  padding: 0.45rem 0 1.7rem;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cba-footer--microsite {
+  .cba-footer__grid {
+    align-items: start;
+    grid-template-columns: minmax(300px, 1.35fr) minmax(180px, 0.65fr) minmax(
+        260px,
+        1fr
+      );
+  }
+
+  .cba-footer__about {
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 991px) {
+  .cba-footer--main .cba-footer__grid,
+  .cba-footer--microsite .cba-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cba-footer__contact {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 575px) {
+  .cba-footer--main .cba-footer__grid,
+  .cba-footer--microsite .cba-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cba-footer__contact {
+    grid-column: auto;
+  }
+}

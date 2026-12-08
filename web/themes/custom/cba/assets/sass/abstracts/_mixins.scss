@@ -1,0 +1,28 @@
+@use "variables" as *;
+
+@mixin cba-container {
+  width: min(100% - 2rem, var(--cba-container));
+  margin-inline: auto;
+}
+
+@mixin cba-button($bg: $cba-blue, $border: $cba-blue, $color: $cba-white) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: $bg;
+  border: 2px solid $border;
+  border-radius: 3px;
+  color: $color !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  padding: 0.72rem 1.5rem;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}

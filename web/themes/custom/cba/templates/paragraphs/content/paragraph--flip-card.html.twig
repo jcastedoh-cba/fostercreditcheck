@@ -1,0 +1,55 @@
+{{ attach_library('cba/lms') }}
+
+<div{{ attributes.addClass('cba-flip-card') }}
+  data-cba-flip-card
+  data-cba-flip
+  role="button"
+  tabindex="0"
+  aria-pressed="false"
+  aria-label="{{ 'Show answer'|t }}">
+  <div class="cba-flip-card__panel">
+    <div class="cba-flip-card__face cba-flip-card__front">
+      <div class="cba-flip-card__content">
+        {% if cba_flashcard_choices %}
+          <p class="cba-flip-card__question">{{ cba_flashcard_choices.question }}</p>
+          <ol class="cba-flip-card__choices cba-flip-card__choices--{{ cba_flashcard_choices.list_type == '1' ? 'numeric' : (cba_flashcard_choices.list_type == 'a' ? 'lowercase' : 'uppercase') }}" type="{{ cba_flashcard_choices.list_type }}">
+            {% for choice in cba_flashcard_choices.choices %}
+              <li{% if cba_flashcard_choices.list_type == '1' %} value="{{ choice.label }}"{% endif %}>{{ choice.text }}</li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          {{ content.field_flip_card_front|without('label') }}
+        {% endif %}
+        {% if content.field_flip_card_front_image %}
+          {{ content.field_flip_card_front_image|without('label') }}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="cba-flip-card__face cba-flip-card__back">
+      <div class="cba-flip-card__content">
+        {% set correct_answer = cba_flashcard_answer.answer|trim %}
+        {% set explanation = cba_flashcard_answer.explanation|trim %}
+        {% if correct_answer or explanation %}
+          {% if correct_answer %}
+            <p class="cba-flip-card__answer">
+              <strong>{{ 'Correct answer:'|t }}</strong>
+              <span>{{ correct_answer }}</span>
+            </p>
+          {% endif %}
+          {% if explanation %}
+            <p class="cba-flip-card__explanation">
+              <strong>{{ 'Explanation:'|t }}</strong>
+              <span>{{ explanation }}</span>
+            </p>
+          {% endif %}
+        {% else %}
+          {{ content.field_flip_card_back|without('label') }}
+        {% endif %}
+        {% if content.field_flip_card_back_image %}
+          {{ content.field_flip_card_back_image|without('label') }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>

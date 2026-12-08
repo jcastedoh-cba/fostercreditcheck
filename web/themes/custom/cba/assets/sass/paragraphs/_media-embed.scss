@@ -1,0 +1,45 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--media-embed {
+    background: $cba-soft;
+    margin: 2rem auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+
+    > .cba-media-embed__inner {
+      margin-inline: auto;
+      max-width: 64rem;
+    }
+
+    .cba-item {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    .cba-item__media {
+      flex: 1 1 55%;
+    }
+    .cba-item__content {
+      flex: 1 1 45%;
+    }
+    iframe,
+    video {
+      aspect-ratio: 16 / 9;
+      height: auto;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .cba-item {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  }
+}

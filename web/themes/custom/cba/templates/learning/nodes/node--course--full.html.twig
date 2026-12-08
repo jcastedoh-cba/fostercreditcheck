@@ -1,0 +1,65 @@
+{{ attach_library('cba/lms') }}
+
+{% set enrollment = cba_course_enrollment|default({}) %}
+
+<article{{ attributes.addClass('cba-lms-page', 'cba-course-page') }} data-cba-course>
+  <div class="cba-lms-shell">
+    <header class="cba-lms-header">
+      <h1{{ title_attributes.addClass('cba-lms-title') }}>{{ label }}</h1>
+      {{ cba_page_navigation }}
+
+      {% if content.body %}
+        <div class="cba-lms-intro">
+          {{ content.body }}
+        </div>
+      {% endif %}
+
+      <div class="cba-course-enrollment">
+        {% if enrollment.enrolled|default(false) %}
+          <span class="cba-course-enrollment__status">{{ 'Enrolled'|t }}</span>
+          <span class="cba-course-enrollment__note">{{ 'Your course activity will be tracked here.'|t }}</span>
+          {{ cba_course_purchase }}
+        {% elseif enrollment.can_enroll|default(false) %}
+          <button
+            class="cba-course-enrollment__button"
+            type="button"
+            data-cba-course-enroll
+            data-cba-course-enroll-url="{{ path('cba_training_content.course_enroll', {'node': node.id()}) }}"
+            data-cba-course-csrf-token="{{ cba_course_enrollment_csrf_token|default('') }}">
+            {{ 'Take Course'|t }}
+          </button>
+          <span class="cba-course-enrollment__note" data-cba-course-enroll-message>{{ 'Enroll to begin tracking your progress.'|t }}</span>
+        {% elseif enrollment.mode|default('') == 'entitlement' %}
+          <span class="cba-course-enrollment__note">{{ 'You must be enrolled in this course to take it'|t }}</span>
+          <div class="cba-course-enrollment__purchase">{{ cba_course_purchase }}</div>
+        {% elseif enrollment.mode|default('') == 'assigned' %}
+          <span class="cba-course-enrollment__note">{{ 'This Course is available by assignment.'|t }}</span>
+        {% endif %}
+      </div>
+    </header>
+
+    <div class="cba-course-progress" aria-label="{{ 'Course progress'|t }}">
+      <span class="cba-course-progress__text" data-cba-progress-text>{{ 'Course progress'|t }}</span>
+      <div class="cba-course-progress__track" aria-hidden="true">
+        <div class="cba-course-progress__bar" data-cba-progress-bar></div>
+      </div>
+    </div>
+
+    {% if enrollment.enrolled|default(false) %}
+      <div class="cba-course-completion" data-cba-course-complete role="status" hidden>
+        <p><strong>{{ 'Course complete.'|t }}</strong>
+          {% if node.field_certificate_enabled.value %}
+            {{ 'Your certificate is available in'|t }}
+            <a href="{{ path('cba_training_content.account_certificates') }}">{{ 'My certificates'|t }}</a>.
+          {% endif %}
+        </p>
+      </div>
+    {% endif %}
+
+    {% if content.field_course_modules %}
+      <div class="cba-course-modules">
+        {{ content.field_course_modules }}
+      </div>
+    {% endif %}
+  </div>
+</article>

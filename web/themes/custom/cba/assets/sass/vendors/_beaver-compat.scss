@@ -1,0 +1,27 @@
+@use "../abstracts/variables" as *;
+
+.fl-row-content-wrap {
+  padding: clamp(2rem, 5vw, 4rem) 1rem;
+}
+
+.fl-row-content {
+  max-width: var(--cba-container);
+  margin-inline: auto;
+}
+
+.fl-col-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.fl-col {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.fl-photo-img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}

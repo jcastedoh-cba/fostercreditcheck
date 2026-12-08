@@ -1,0 +1,29 @@
+uuid: d730dcb1-7693-4e1e-b6a1-031fdf289024
+langcode: en
+status: true
+dependencies:
+  module:
+    - foster_static_export
+title: 'Default cron handler'
+id: foster_static_export_cron
+weight: 0
+module: foster_static_export
+callback: 'foster_static_export#cron'
+scheduler:
+  id: simple
+  configuration:
+    rules:
+      - '*/15+@ * * * *'
+launcher:
+  id: serial
+  configuration:
+    timeouts:
+      lock_timeout: 3600
+    launcher:
+      thread: 0
+logger:
+  id: database
+  configuration:
+    method: '3'
+    expire: 1209600
+    retain: 1000

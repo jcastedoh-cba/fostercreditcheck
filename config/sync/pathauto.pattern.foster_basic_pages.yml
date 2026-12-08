@@ -1,0 +1,24 @@
+uuid: 33923037-98be-4a5d-9a48-98ee73fc64a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: foster_basic_pages
+label: 'Foster Basic Pages'
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  7d4792c6-f2c1-402c-820f-0dce727cfbeb:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+    uuid: 7d4792c6-f2c1-402c-820f-0dce727cfbeb
+selection_logic: and
+weight: 0
+relationships: {  }

@@ -1,0 +1,24 @@
+uuid: d5d1b596-55b6-4461-a03c-28799a347faa
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_body
+    - filter.format.full_html
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - text
+id: paragraph.timeline.field_body
+field_name: field_body
+entity_type: paragraph
+bundle: timeline
+label: Introduction
+description: 'Optional text displayed above the steps.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text_long

@@ -1,0 +1,311 @@
+<?php
+
+/**
+ * @file
+ * Theme hooks for the Foster Credit Check homepage.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Element;
+use Drupal\node\NodeInterface;
+
+const FOSTER_CREDIT_REPORT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000001';
+const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
+const FOSTER_DISPUTES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000003';
+const FOSTER_CREDIT_FREEZES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000004';
+const FOSTER_RESOURCES_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000005';
+const FOSTER_BUREAU_GUIDE_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000006';
+const FOSTER_PRIVACY_POLICY_PAGE_UUID = '27166177-cbc4-4884-bc2c-e953b33d4a81';
+
+/**
+ * Implements hook_theme().
+ */
+function foster_homepage_theme(): array {
+  return [
+    'node__foster_guide' => [
+      'base hook' => 'node',
+      'template' => 'node--foster-guide',
+    ],
+    'foster_homepage_site_alert' => [
+      'variables' => [
+        'message' => '',
+        'link' => [],
+      ],
+    ],
+    'foster_homepage_carousel' => [
+      'variables' => [
+        'slides' => [],
+        'heading' => '',
+        'introduction' => [],
+        'hero' => FALSE,
+      ],
+    ],
+    'foster_homepage_two_columns' => [
+      'variables' => ['left' => [], 'right' => []],
+    ],
+    'foster_homepage_tabs' => [
+      'variables' => ['tabs' => []],
+    ],
+    'foster_homepage_timeline' => [
+      'variables' => ['heading' => '', 'subsection' => FALSE, 'introduction' => [], 'steps' => []],
+    ],
+    'foster_homepage_content_search' => [
+      'variables' => [
+        'heading' => '',
+        'form' => [],
+        'status' => '',
+        'results' => [],
+        'pager' => [],
+        'searched' => FALSE,
+      ],
+    ],
+    'foster_homepage_search_help' => [
+      'variables' => ['heading' => '', 'tips' => []],
+    ],
+    'foster_homepage_leaving_notice' => [
+      'variables' => [],
+    ],
+    'search_result__node_search' => [
+      'base hook' => 'search_result',
+      'template' => 'search-result--node-search',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the content search form.
+ */
+function foster_homepage_form_search_form_alter(array &$form, FormStateInterface $form_state): void {
+  if ($form_state->get('search_page_id') === 'node_search') {
+    unset($form['advanced']);
+  }
+}
+
+/**
+ * Checks for a guide that uses its first Section Content title as the H1.
+ */
+function foster_homepage_is_sectioned_guide(NodeInterface $node): bool {
+  return in_array($node->uuid(), [
+    FOSTER_CREDIT_REPORT_PAGE_UUID,
+    FOSTER_IDENTITY_THEFT_PAGE_UUID,
+    FOSTER_DISPUTES_PAGE_UUID,
+    FOSTER_CREDIT_FREEZES_PAGE_UUID,
+    FOSTER_RESOURCES_PAGE_UUID,
+    FOSTER_BUREAU_GUIDE_PAGE_UUID,
+    FOSTER_PRIVACY_POLICY_PAGE_UUID,
+  ], TRUE);
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for node templates.
+ */
+function foster_homepage_theme_suggestions_node_alter(array &$suggestions, array $variables): void {
+  $node = $variables['elements']['#node'] ?? NULL;
+  if (($variables['elements']['#view_mode'] ?? '') !== 'full' || !$node instanceof NodeInterface
+    || !foster_homepage_is_sectioned_guide($node)) {
+    return;
+  }
+
+  $intro = $node->get('field_content_sections')->first()?->entity;
+  if ($intro?->bundle() === 'rich_text' && $intro->isPublished() && !$intro->field_section_title->isEmpty()) {
+    $suggestions[] = 'node__foster_guide';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for paragraph templates.
+ */
+function foster_homepage_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables['paragraph'];
+  if ($paragraph->bundle() === 'two_column_items') {
+    $content = &$variables['content'];
+    $content['columns'] = [
+      '#theme' => 'foster_homepage_two_columns',
+      '#left' => $content['field_left_column'] ?? [],
+      '#right' => $content['field_right_column'] ?? [],
+      '#attached' => ['library' => ['foster_homepage/columns']],
+    ];
+    unset($content['field_left_column'], $content['field_right_column']);
+    return;
+  }
+
+  if ($paragraph->bundle() === 'tabs') {
+    $tabs = [];
+    foreach ($paragraph->field_item as $delta => $reference) {
+      if (isset($variables['content']['field_item'][$delta]) && $reference->entity) {
+        $tabs[] = [
+          'label' => $reference->entity->field_heading->value,
+          'body' => $variables['content']['field_item'][$delta],
+        ];
+      }
+    }
+    $variables['content']['field_item'] = [
+      '#theme' => 'foster_homepage_tabs',
+      '#tabs' => $tabs,
+      '#attached' => ['library' => ['foster_homepage/tabs']],
+    ];
+    return;
+  }
+
+  if ($paragraph->bundle() === 'timeline') {
+    $variables['attributes']['class'][] = 'cba-paragraph';
+    $content = &$variables['content'];
+    $parent = $paragraph->getParentEntity();
+    $items = $content['field_item'] ?? [];
+    $steps = [];
+    foreach (Element::children($items) as $delta) {
+      $steps[] = $items[$delta];
+    }
+    $content['field_item'] = [
+      '#theme' => 'foster_homepage_timeline',
+      '#heading' => $paragraph->field_heading->value,
+      '#subsection' => $parent instanceof NodeInterface && foster_homepage_is_sectioned_guide($parent),
+      '#introduction' => $content['field_body'] ?? [],
+      '#steps' => $steps,
+      '#cache' => $items['#cache'] ?? [],
+      '#attached' => ['library' => ['foster_homepage/timeline']],
+    ];
+    unset($content['field_body']);
+    if ($paragraph->uuid() === 'dfec6f59-0202-41e3-b2cd-c62302ab75c3') {
+      $variables['attributes']['id'] = 'problem-timeline';
+    }
+    return;
+  }
+
+  if ($paragraph->bundle() === 'card_grid' && $paragraph->uuid() === '348fe583-7e2e-4239-a02a-8576bf1ba191') {
+    $variables['attributes']['class'][] = 'foster-report-grid';
+    $variables['attributes']['id'] = 'credit-report-overview';
+    $variables['#attached']['library'][] = 'foster_homepage/report_grid';
+  }
+
+  if ($paragraph->bundle() !== 'rich_text') {
+    return;
+  }
+
+  $title = $paragraph->hasField('field_section_title') ? $paragraph->get('field_section_title')->value : NULL;
+  if ($title !== NULL && $title !== '') {
+    $parent = $paragraph->getParentEntity();
+    $guide_subsection = $parent instanceof NodeInterface && foster_homepage_is_sectioned_guide($parent)
+      && (string) $parent->field_content_sections->target_id !== (string) $paragraph->id();
+    $variables['content']['field_item'] = [
+      'heading' => [
+        '#type' => 'inline_template',
+        '#template' => $guide_subsection
+          ? '<h2 class="foster-section-heading">{{ title }}</h2>'
+          : '<h1 class="foster-section-heading">{{ title }}</h1>',
+        '#context' => ['title' => $title],
+      ],
+      'items' => $variables['content']['field_item'] ?? [],
+    ];
+  }
+
+  if ($paragraph->uuid() === 'd9fe48b7-a459-4d7f-b161-c9d594515cc6') {
+    $variables['attributes']['class'][] = 'foster-requirement';
+    $variables['#attached']['library'][] = 'foster_homepage/requirement';
+  }
+  elseif ($paragraph->uuid() === '08b97b38-ce01-4726-88db-d730067cf825') {
+    $variables['attributes']['class'][] = 'foster-access-reports';
+    $variables['#attached']['library'][] = 'foster_homepage/access_reports';
+  }
+  elseif ($paragraph->uuid() === '3b40a5ca-79b3-4f18-8bd1-a47169bf7985') {
+    $variables['attributes']['class'][] = 'foster-report-cta';
+    $variables['#attached']['library'][] = 'foster_homepage/report_grid';
+  }
+  elseif ($paragraph->uuid() === 'a566d5d3-4246-4194-b5fd-77bf568274c4') {
+    $variables['attributes']['class'][] = 'foster-timeline-resources';
+    $variables['attributes']['id'] = 'timeline-resources';
+    $variables['#attached']['library'][] = 'foster_homepage/timeline';
+  }
+  elseif ($paragraph->uuid() === '5c603bf2-9753-4642-8448-1278727fbc86') {
+    $variables['attributes']['class'][] = 'foster-homepage-quote';
+    $variables['attributes']['id'] = 'homepage-quote';
+    $variables['#attached']['library'][] = 'foster_homepage/quote';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page templates.
+ */
+function foster_homepage_preprocess_page(array &$variables): void {
+  $route_match = \Drupal::routeMatch();
+  $node = $route_match->getParameter('node');
+  if ($route_match->getRouteObject()?->getOption('_foster_content_search') ||
+    ($node instanceof NodeInterface && foster_homepage_is_sectioned_guide($node))) {
+    unset($variables['page']['content']['cba_page_title']);
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for node templates.
+ */
+function foster_homepage_preprocess_node(array &$variables): void {
+  if (($variables['view_mode'] ?? '') !== 'full') {
+    return;
+  }
+  $uuid = $variables['node']->uuid();
+  if ($uuid === FOSTER_CREDIT_REPORT_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['#attached']['library'][] = 'foster_homepage/guide';
+  }
+  elseif ($uuid === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-identity-theft';
+    $variables['#attached']['library'][] = 'foster_homepage/identity_theft';
+  }
+  elseif ($uuid === FOSTER_DISPUTES_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-disputes';
+    $variables['#attached']['library'][] = 'foster_homepage/disputes';
+  }
+  elseif ($uuid === FOSTER_CREDIT_FREEZES_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-credit-freezes';
+    $variables['#attached']['library'][] = 'foster_homepage/credit_freezes';
+  }
+  elseif ($uuid === FOSTER_RESOURCES_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-resources';
+    $variables['#attached']['library'][] = 'foster_homepage/guide';
+  }
+  elseif ($uuid === FOSTER_BUREAU_GUIDE_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-bureau-guide';
+    $variables['#attached']['library'][] = 'foster_homepage/bureau_guide';
+  }
+  elseif ($uuid === FOSTER_PRIVACY_POLICY_PAGE_UUID) {
+    $variables['attributes']['class'][] = 'foster-privacy-policy';
+    $variables['#attached']['library'][] = 'foster_homepage/privacy_policy';
+  }
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function foster_homepage_page_attachments(array &$attachments): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'cba') {
+    $attachments['#attached']['library'][] = 'foster_homepage/public_header';
+    $attachments['#attached']['library'][] = 'foster_homepage/public_footer';
+  }
+}
+
+/**
+ * Implements hook_page_bottom().
+ */
+function foster_homepage_page_bottom(array &$page_bottom): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'cba') {
+    $page_bottom['foster_leaving_notice'] = [
+      '#theme' => 'foster_homepage_leaving_notice',
+      '#attached' => ['library' => ['foster_homepage/leaving_notice']],
+    ];
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function foster_homepage_page_attachments_alter(array &$attachments): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'cba'
+    && in_array('back_to_top/back_to_top_js', $attachments['#attached']['library'] ?? [], TRUE)) {
+    $attachments['#attached']['library'][] = 'foster_homepage/back_to_top';
+  }
+}

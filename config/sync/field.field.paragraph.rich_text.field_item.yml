@@ -1,0 +1,30 @@
+uuid: d33c1d84-47c7-4348-a840-bd8926d7c8b7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item
+    - paragraphs.paragraphs_type.item
+    - paragraphs.paragraphs_type.rich_text
+    - paragraphs.paragraphs_type.two_column_items
+  module:
+    - entity_reference_revisions
+id: paragraph.rich_text.field_item
+field_name: field_item
+entity_type: paragraph
+bundle: rich_text
+label: Item
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+      two_column_items: two_column_items
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

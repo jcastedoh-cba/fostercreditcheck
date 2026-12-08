@@ -1,0 +1,30 @@
+uuid: 6486f4ed-8922-4476-b24f-fa150a909ad3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_right_column
+    - paragraphs.paragraphs_type.two_column_items
+    - paragraphs.paragraphs_type.item
+    - paragraphs.paragraphs_type.tabs
+  module:
+    - entity_reference_revisions
+id: paragraph.two_column_items.field_right_column
+field_name: field_right_column
+entity_type: paragraph
+bundle: two_column_items
+label: Right column
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+      tabs: tabs
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

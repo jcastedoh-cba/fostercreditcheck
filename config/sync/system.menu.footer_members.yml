@@ -1,0 +1,8 @@
+uuid: 061a7b1e-3db7-4bc4-ba01-70e8f673b900
+langcode: en
+status: true
+dependencies: {  }
+id: footer_members
+label: 'Policies and Notifications'
+description: null
+locked: false

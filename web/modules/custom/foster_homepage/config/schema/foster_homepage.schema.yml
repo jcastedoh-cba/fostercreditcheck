@@ -1,0 +1,21 @@
+field.formatter.settings.foster_carousel:
+  type: field.formatter.settings.entity_reference_revisions_entity_view
+  label: 'CBA carousel formatter settings'
+  mapping:
+    hero:
+      type: boolean
+      label: 'Render the page hero'
+
+block.settings.foster_site_alert:
+  type: block_settings
+  label: 'Foster site alert settings'
+  mapping:
+    message:
+      type: text
+      label: 'Announcement message'
+    link_label:
+      type: label
+      label: 'Link label'
+    link_destination:
+      type: string
+      label: 'Link destination'

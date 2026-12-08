@@ -1,0 +1,21 @@
+{
+  "name": "cba-drupal-theme",
+  "version": "1.7.4",
+  "private": true,
+  "description": "CBA Drupal Bootstrap child theme asset compiler.",
+  "scripts": {
+    "build": "gulp styles",
+    "build:dev": "gulp styles --sourcemaps",
+    "build:minified": "gulp styles --minify",
+    "check:styles": "node scripts/verify-style-build.cjs",
+    "watch": "gulp watch"
+  },
+  "browserslist": ["> 0.5%", "last 2 versions", "not dead"],
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "clean-css": "4.2.3",
+    "gulp": "^5.0.1",
+    "postcss": "8.5.14",
+    "sass": "^1.89.0"
+  }
+}

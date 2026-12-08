@@ -1,0 +1,6 @@
+<div class="cba-search-form__keywords">{{ form.keys }}{{ form.actions }}</div>
+<div class="cba-search-form__filters">
+  {{ form.resource_type }}{{ form.topic }}
+  <p class="cba-search-form__clear"><a href="{{ cba_catalog_clear_url }}">{{ 'Clear search and filters'|t }}</a></p>
+</div>
+{{ form|without('keys', 'actions', 'sort_by', 'sort_order', 'resource_type', 'topic') }}

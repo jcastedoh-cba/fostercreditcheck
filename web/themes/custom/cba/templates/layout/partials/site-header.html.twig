@@ -1,0 +1,86 @@
+{# Shared utility bar, branding, menus, account/cart controls and mobile dialog. Inputs: page regions, cba_account_* and cba_cart_* values. #}
+{% if page.utility %}
+  <div class="cba-utility" role="region" aria-label="Utility links">
+    <div class="cba-utility__inner">
+      {{ page.utility }}
+    </div>
+  </div>
+{% endif %}
+
+<header class="cba-header" role="banner" data-cba-mt-card>
+  <div class="cba-header__inner">
+    <div class="cba-header__branding">
+      {{ page.header }}
+    </div>
+
+    <button class="cba-mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="cba-mobile-menu" data-cba-mobile-menu-toggle>
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>{{ 'Menu'|t }}</span>
+    </button>
+
+    {% if page.primary_menu %}
+      <nav class="cba-header__nav" role="navigation" aria-label="Main navigation">
+        {{ page.primary_menu }}
+      </nav>
+    {% endif %}
+
+    <nav class="cba-header__actions" aria-label="{{ cba_cart_url ? 'Account and cart'|t : 'Account'|t }}">
+      {% if cba_account_authenticated and cba_account_items %}
+        <div class="cba-header__account">
+          <a class="cba-header__action" href="{{ cba_account_url }}" aria-haspopup="true">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" role="img"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+            <span>{{ cba_account_label }}</span>
+          </a>
+          <ul class="cba-header__dropdown">
+            {% for item in cba_account_items %}
+              <li>
+                <a href="{{ item.url }}">
+                  {% if item.id == 'dashboard' %}{{ 'User Dashboard'|t }}{% else %}{{ item.label }}{% endif %}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <a class="cba-header__action" href="{{ cba_account_url }}">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" role="img"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+          <span>{{ cba_account_label }}</span>
+        </a>
+      {% endif %}
+
+      {% if cba_cart_url %}
+      <a class="cba-header__action cba-header__action--cart" href="{{ cba_cart_url }}">
+        <span class="cba-header__cart-icon" aria-hidden="true"><svg focusable="false" viewBox="0 0 24 24" role="img"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 1.9-1.4L20.5 8H7.4M10 20a1.5 1.5 0 1 0 0 .01M17 20a1.5 1.5 0 1 0 0 .01"/></svg>{% if cba_cart_count > 0 %}<span class="cba-header__cart-count">{{ cba_cart_count }}</span>{% endif %}</span>
+        <span>{{ 'Cart'|t }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    <dialog class="cba-mobile-menu" id="cba-mobile-menu" aria-label="{{ 'Mobile navigation'|t }}" data-cba-mobile-menu>
+      <div class="cba-mobile-menu__header">
+        <div class="cba-mobile-menu__branding" data-cba-mobile-branding></div>
+        <button class="cba-mobile-menu__close" type="button" aria-label="{{ 'Close menu'|t }}" data-cba-mobile-menu-close>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+        </button>
+      </div>
+      <div class="cba-mobile-menu__body">
+        <div data-cba-mobile-primary></div>
+        <div data-cba-mobile-actions></div>
+        <section class="cba-mobile-menu__sites" aria-labelledby="cba-mobile-sites-heading">
+          <h2 id="cba-mobile-sites-heading">{{ 'Other Sites'|t }}</h2>
+          <div data-cba-mobile-utility></div>
+        </section>
+      </div>
+    </dialog>
+    {% if cba_header_mt_current_url and cba_header_mt_program_url %}
+    <dialog class="cba-mt-dialog" id="cba-header-mt-dialog" aria-labelledby="cba-header-mt-dialog-title">
+      <button type="button" class="cba-mt-dialog__close" data-cba-mt-close aria-label="{{ 'Close Master Trainer choices'|t }}">×</button>
+      <h2 id="cba-header-mt-dialog-title">{{ 'Master Trainer Program'|t }}</h2>
+      <p>{{ 'Are you a current Master Trainer or interested in learning more about the program?'|t }}</p>
+      <div class="cba-mt-dialog__actions">
+        <a class="cba-component-button" href="{{ cba_header_mt_current_url }}">{{ 'Current Master Trainer'|t }}</a>
+        <a class="cba-component-button" href="{{ cba_header_mt_program_url }}">{{ "I'm Interested in the Program"|t }}</a>
+      </div>
+    </dialog>
+    {% endif %}
+  </div>
+</header>

@@ -1,0 +1,49 @@
+@use "../global/links";
+@use "../abstracts/variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: $cba-white;
+  color: $cba-text;
+  font-family: $cba-font-body;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@include links.defaults;
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: var(--cba-container);
+}
+
+.cba-main iframe,
+.cba-main object,
+.cba-main embed {
+  max-width: 100%;
+}
+
+.cba-site-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cba-main {
+  flex: 1 0 auto;
+}

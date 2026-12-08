@@ -1,0 +1,22 @@
+uuid: 0a6f1005-8396-47e0-8dac-c752ef1bf63e
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - cba
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: cba_powered
+theme: cba
+region: footer_bottom
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

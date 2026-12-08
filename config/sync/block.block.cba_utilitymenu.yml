@@ -1,0 +1,25 @@
+uuid: 2c444d2c-9fc3-4843-8bd9-b7a02542f6e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.utility-menu
+  module:
+    - system
+  theme:
+    - cba
+id: cba_utilitymenu
+theme: cba
+region: utility
+weight: 0
+provider: null
+plugin: 'system_menu_block:utility-menu'
+settings:
+  id: 'system_menu_block:utility-menu'
+  label: 'Utility navigation'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

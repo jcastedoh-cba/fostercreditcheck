@@ -1,0 +1,23 @@
+uuid: 81353034-61c6-4251-85b6-ccc8c96486d7
+langcode: en
+status: false
+dependencies:
+  module:
+    - foster_homepage
+  theme:
+    - cba
+id: cba_foster_site_alert
+theme: cba
+region: site_alert
+weight: 0
+provider: null
+plugin: foster_site_alert
+settings:
+  id: foster_site_alert
+  label: 'Sitewide announcement'
+  label_display: '0'
+  provider: foster_homepage
+  message: ''
+  link_label: ''
+  link_destination: ''
+visibility: {  }

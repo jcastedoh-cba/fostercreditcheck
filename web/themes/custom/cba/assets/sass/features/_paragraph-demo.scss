@@ -1,0 +1,112 @@
+@use "../abstracts/variables" as *;
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-demo-page-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: 420px;
+    background: $cba-banner-blue;
+    color: $cba-white;
+  }
+
+  .cba-demo-page-hero__image,
+  .cba-demo-page-hero__scrim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cba-demo-page-hero__image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .cba-demo-page-hero__scrim {
+    background: linear-gradient(
+      90deg,
+      rgb(3 28 53 / 90%),
+      rgb(3 28 53 / 78%) 42%,
+      rgb(3 28 53 / 18%) 100%
+    );
+  }
+
+  .cba-demo-page-hero__inner {
+    position: relative;
+    width: 100%;
+    max-width: var(--cba-container, 1360px);
+    margin-inline: auto;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--cba-page-gutter, 15px);
+    display: flex;
+    align-items: center;
+  }
+
+  .cba-demo-page-hero__copy {
+    max-width: 42rem;
+    min-width: 0;
+  }
+
+  .cba-demo-page-hero h1 {
+    color: $cba-white;
+    text-transform: none;
+    font-size: clamp(2rem, 3.6vw, 3.3rem);
+    line-height: 1.12;
+    margin: 0 0 1.25rem;
+  }
+
+  .cba-demo-page-hero__summary {
+    font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+    line-height: 1.6;
+  }
+
+  .cba-demo-page-hero__summary p {
+    margin: 0;
+    max-width: none;
+  }
+
+  .cba-demo-page-hero__summary a {
+    color: inherit;
+  }
+
+  .cba-basic-page--paragraphs-demo
+    .cba-basic-page__columns
+    .cba-paragraph--hero-banner {
+    box-shadow: none;
+    clip-path: none;
+    padding: clamp(1.25rem, 2vw, 2rem);
+  }
+}
+
+// responsive: emitted at its established library position.
+@mixin responsive {
+  @media (max-width: 767.98px) {
+    .cba-demo-page-hero {
+      min-height: 360px;
+    }
+    .cba-demo-page-hero__scrim {
+      background: rgb(3 28 53 / 82%);
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles-2 {
+  .cba-paragraph-demo {
+    margin-block: 3rem;
+  }
+
+  .cba-basic-page .cba-paragraph-demo__title {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid $cba-component-border;
+    color: $cba-component-blue;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    text-transform: none;
+  }
+
+  .cba-paragraph-demo > .cba-paragraph {
+    margin-block: 0;
+  }
+}

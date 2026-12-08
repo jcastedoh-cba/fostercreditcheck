@@ -1,0 +1,13 @@
+<div{{ attributes.addClass('cba-resource-search', 'cba-resource-catalog', dom_id ? 'js-view-dom-id-' ~ dom_id) }}>
+  {{ title_prefix }}{{ title }}{{ title_suffix }}
+  {% if header.intro %}<div class="cba-resource-catalog__intro">{{ header.intro }}</div>{% endif %}
+  <div class="cba-resource-search__layout">
+    <aside class="cba-resource-search__sidebar" aria-label="{{ 'Search and filters'|t }}">{{ exposed }}</aside>
+    <section class="cba-resource-search__results" aria-label="{{ 'Resource cards'|t }}">
+      {% if header %}<div class="view-header" role="status" aria-live="polite">{{ header|without('intro') }}</div>{% endif %}
+      {{ attachment_before }}
+      {% if rows %}<div class="view-content cba-resource-catalog__grid">{{ rows }}</div>{% elseif empty %}<div class="view-empty">{{ empty }}</div>{% endif %}
+      {{ pager }}{{ attachment_after }}{{ footer }}{{ feed_icons }}
+    </section>
+  </div>
+</div>

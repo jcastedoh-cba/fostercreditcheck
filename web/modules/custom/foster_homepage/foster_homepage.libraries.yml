@@ -1,0 +1,117 @@
+public_header:
+  css:
+    theme:
+      css/public-header.css: {}
+  dependencies:
+    - cba/global
+public_footer:
+  css:
+    theme:
+      css/public-footer.css: {}
+  dependencies:
+    - cba/global
+leaving_notice:
+  css:
+    theme:
+      css/leaving-notice.css: {}
+  js:
+    js/leaving-notice.js: {}
+  dependencies:
+    - cba/global
+    - core/drupal
+    - core/once
+requirement:
+  css:
+    theme:
+      css/requirement.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+section_heading:
+  css:
+    theme:
+      css/section-bands.css: {}
+      css/section-heading.css: {}
+  dependencies:
+    - cba/global
+columns:
+  css:
+    component:
+      css/columns.css: {}
+tabs:
+  css:
+    component:
+      css/tabs.css: {}
+  js:
+    js/tabs.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+access_reports:
+  css:
+    theme:
+      css/access-reports.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+quote:
+  css:
+    theme:
+      css/quote.css: {}
+  dependencies:
+    - cba/global
+timeline:
+  css:
+    theme:
+      css/timeline.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+report_grid:
+  css:
+    theme:
+      css/report-grid.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+identity_theft:
+  css:
+    theme:
+      css/identity-theft.css: {}
+  dependencies:
+    - foster_homepage/guide
+disputes:
+  css:
+    theme:
+      css/disputes.css: {}
+  dependencies:
+    - foster_homepage/guide
+credit_freezes:
+  css:
+    theme:
+      css/credit-freezes.css: {}
+  dependencies:
+    - foster_homepage/guide
+guide:
+  css:
+    theme:
+      css/guide.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+bureau_guide:
+  css:
+    theme:
+      css/bureau-guide.css: {}
+  dependencies:
+    - foster_homepage/guide
+    - foster_homepage/timeline
+privacy_policy:
+  css:
+    theme:
+      css/privacy-policy.css: {}
+  dependencies:
+    - foster_homepage/section_heading
+back_to_top:
+  css:
+    theme:
+      css/back-to-top.css: {}
+  js:
+    js/back-to-top.js: {}
+  dependencies:
+    - back_to_top/back_to_top_js

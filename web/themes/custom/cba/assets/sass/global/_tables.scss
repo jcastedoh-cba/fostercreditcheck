@@ -1,0 +1,99 @@
+@use "../abstracts/variables" as *;
+
+// defaults: emitted at its established library position.
+@mixin defaults {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th {
+    background: $cba-blue-dark;
+    color: $cba-white;
+  }
+
+  th,
+  td {
+    border: 1px solid $cba-border;
+    padding: 0.75rem;
+    vertical-align: top;
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-main table:not(:where(.cba-events__month-grid table)) {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) caption {
+    padding: 0.75rem 0;
+    color: $cba-ink;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) th,
+  .cba-main table:not(:where(.cba-events__month-grid table)) td {
+    border: 1px solid #486578;
+    padding: 0.9rem;
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) thead th {
+    background: #407899;
+    color: $cba-white;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) thead th a {
+    color: inherit;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) tbody tr,
+  .cba-main table:not(:where(.cba-events__month-grid table)) tbody td {
+    background: $cba-white;
+    color: $cba-text;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) tbody th {
+    background: #edf4f8;
+    color: $cba-ink;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)) tfoot th,
+  .cba-main table:not(:where(.cba-events__month-grid table)) tfoot td {
+    background: #edf4f8;
+    color: $cba-ink;
+    font-weight: 700;
+  }
+
+  .cba-main table:not(:where(.cba-events__month-grid table)).cba-table--wide {
+    min-width: 40rem;
+  }
+
+  .cba-main .table-responsive {
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+  }
+
+  .cba-main .table-responsive:focus-visible {
+    outline: 3px solid $cba-blue;
+    outline-offset: 2px;
+  }
+}

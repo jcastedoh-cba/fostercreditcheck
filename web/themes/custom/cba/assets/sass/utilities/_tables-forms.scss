@@ -1,0 +1,5 @@
+// Compatibility entry. Shared table/form rules live in global/.
+@use "../global/tables";
+@use "../global/forms";
+@include tables.defaults;
+@include forms.defaults;
