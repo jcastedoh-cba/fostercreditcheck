@@ -26,7 +26,7 @@ final class StaticExportForm extends FormBase {
 
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $form['description'] = [
-      '#markup' => $this->t('Generate the public pages and their assets in the static/ directory.'),
+      '#markup' => $this->t('Generate the public pages and their assets in static/ and replace the private database backup at @path.', ['@path' => StaticExporter::BACKUP_FILE]),
     ];
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
@@ -45,6 +45,7 @@ final class StaticExportForm extends FormBase {
         return;
       }
       $this->messenger()->addStatus($this->formatPlural($pages, 'Generated the static site with one public page.', 'Generated the static site with @count public pages.'));
+      $this->messenger()->addStatus($this->t('Database backup updated at @path.', ['@path' => StaticExporter::BACKUP_FILE]));
     }
     catch (\Exception $exception) {
       Error::logException($this->getLogger('foster_static_export'), $exception);

@@ -28,7 +28,7 @@ final class StaticExportCommands extends DrushCommands {
   public function export(): void {
     $pages = $this->exporter->export();
     $message = $pages > 0
-      ? sprintf('Exported %d public content pages to static/.', $pages)
+      ? sprintf('Exported %d public content pages to static/ and updated %s.', $pages, StaticExporter::BACKUP_FILE)
       : 'A static export is already running.';
     $this->logger()->notice($message);
   }

@@ -13,11 +13,14 @@ use Drupal\path_alias\AliasManagerInterface;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Psr7\Uri;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Process\Process;
 
 /**
- * Builds a standalone copy of the published site from anonymous requests.
+ * Builds the public site and refreshes its private database backup.
  */
 final class StaticExporter {
+
+  public const BACKUP_FILE = 'backup/latest.sql.gz';
 
   private const LOCK = 'foster_static_export';
   private const MANIFEST = 'export-manifest.json';
@@ -34,12 +37,14 @@ final class StaticExporter {
   ) {}
 
   public function export(): int {
+    $run = bin2hex(random_bytes(8));
     if (!$this->lock->acquire(self::LOCK, 900)) {
       return 0;
     }
 
     $root = dirname($this->appRoot);
-    $stage = $root . '/.static-export-' . bin2hex(random_bytes(8));
+    $stage = $root . '/.static-export-' . $run;
+    $backupStage = NULL;
     $filesystem = new Filesystem();
     try {
       if (!mkdir($stage, 0755)) {
@@ -83,17 +88,55 @@ final class StaticExporter {
         'sha256' => $files,
       ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
 
-      $this->replaceOutput($filesystem, $root, $stage);
+      $backupStage = $this->createBackupWorkspace($root, $run);
+      $archive = $this->dumpDatabase($backupStage, (string) $source);
+      $this->replaceOutput($filesystem, $root, $stage, $archive);
       return count($pages);
     }
     finally {
       try {
-        $filesystem->remove($stage);
+        $filesystem->remove($backupStage === NULL ? $stage : [$stage, $backupStage]);
       }
       finally {
         $this->lock->release(self::LOCK);
       }
     }
+  }
+
+  private function createBackupWorkspace(string $root, string $run): string {
+    $directory = dirname($root . '/' . self::BACKUP_FILE);
+    if (is_link($directory) || (!is_dir($directory) && !mkdir($directory, 0700))) {
+      throw new \RuntimeException('The database backup must use a real backup directory in the project root.');
+    }
+    $workspace = $directory . '/.dump-' . $run;
+    if (!mkdir($workspace, 0700)) {
+      throw new \RuntimeException('Could not create the database backup workspace.');
+    }
+    return $workspace;
+  }
+
+  private function dumpDatabase(string $workspace, string $source): string {
+    $dump = $workspace . '/latest.sql';
+    $process = new Process([
+      dirname($this->appRoot) . '/vendor/bin/drush',
+      '--root=' . $this->appRoot,
+      '--uri=' . $source,
+      '--no-interaction',
+      'sql:dump',
+      '--gzip',
+      '--result-file=' . $dump,
+    ], $this->appRoot);
+    $process->setTimeout(300);
+    $process->disableOutput();
+    $process->run();
+    $archive = $dump . '.gz';
+    if (!$process->isSuccessful() || !is_file($archive) || filesize($archive) <= 20) {
+      throw new \RuntimeException('Drush did not create a compressed database backup. Check that the database and dump utilities are available.');
+    }
+    if (!chmod($archive, 0600)) {
+      throw new \RuntimeException('Could not protect the database backup file.');
+    }
+    return $archive;
   }
 
   private function pageRoutes(): array {
@@ -163,7 +206,7 @@ final class StaticExporter {
     return ltrim($path, '/') . '/';
   }
 
-  private function replaceOutput(Filesystem $filesystem, string $root, string $stage): void {
+  private function replaceOutput(Filesystem $filesystem, string $root, string $stage, string $archive): void {
     $target = $root . '/static';
     if (is_link($target)) {
       throw new \RuntimeException('The static output directory must not be a symbolic link.');
@@ -178,10 +221,16 @@ final class StaticExporter {
       $previous = $root . '/.static-previous-' . bin2hex(random_bytes(8));
       $filesystem->rename($target, $previous);
     }
+    $published = FALSE;
     try {
       $filesystem->rename($stage, $target);
+      $published = TRUE;
+      $filesystem->rename($archive, $root . '/' . self::BACKUP_FILE, TRUE);
     }
     catch (\Throwable $exception) {
+      if ($published) {
+        $filesystem->rename($target, $stage);
+      }
       if ($previous !== NULL) {
         $filesystem->rename($previous, $target);
       }
