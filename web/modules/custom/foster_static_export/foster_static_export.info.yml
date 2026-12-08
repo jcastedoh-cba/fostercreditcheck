@@ -1,0 +1,10 @@
+name: Foster Static Export
+type: module
+description: Builds the public Foster site as standalone files on cron.
+package: Foster Credit Check
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:path_alias
+  - foster_homepage:foster_homepage
+  - redirect:redirect

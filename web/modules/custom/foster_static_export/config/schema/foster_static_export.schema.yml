@@ -1,0 +1,7 @@
+foster_static_export.settings:
+  type: config_object
+  label: 'Foster static export settings'
+  mapping:
+    public_url:
+      type: uri
+      label: 'Public website URL used for canonical links'

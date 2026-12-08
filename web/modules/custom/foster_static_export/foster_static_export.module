@@ -1,0 +1,16 @@
+<?php
+
+/**
+ * @file
+ * Builds the static public website during Drupal cron.
+ */
+
+/**
+ * Implements hook_cron().
+ */
+function foster_static_export_cron(): void {
+  $pages = \Drupal::service('foster_static_export.exporter')->export();
+  if ($pages > 0) {
+    \Drupal::logger('foster_static_export')->notice('Generated a static export with @count public content pages.', ['@count' => $pages]);
+  }
+}

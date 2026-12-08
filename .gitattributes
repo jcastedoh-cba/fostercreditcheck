@@ -63,3 +63,6 @@ core/.phpstan-baseline.php text eol=lf whitespace=blank-at-eol,-blank-at-eof,-sp
 *.ttf     -text diff
 *.woff    -text diff
 *.woff2   -text diff
+
+# Keep generated exports byte-for-byte so the manifest also matches a checkout.
+static/** -text !diff -whitespace linguist-generated=true

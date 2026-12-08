@@ -15,6 +15,9 @@ node_modules/
 /web/autoload_runtime.php
 
 /private/
+/backup/
+/.static-export-*/
+/.static-previous-*/
 /web/sites/*/files/*
 !/web/sites/*/files/.htaccess
 /web/sites/*/private/

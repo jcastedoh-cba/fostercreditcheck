@@ -1,0 +1,188 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\foster_static_export;
+
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Lock\LockBackendInterface;
+use Drupal\Core\Routing\RequestContext;
+use Drupal\Core\Session\AnonymousUserSession;
+use Drupal\path_alias\AliasManagerInterface;
+use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Psr7\Uri;
+use Symfony\Component\Filesystem\Filesystem;
+
+/**
+ * Builds a standalone copy of the published site from anonymous requests.
+ */
+final class StaticExporter {
+
+  private const LOCK = 'foster_static_export';
+  private const MANIFEST = 'export-manifest.json';
+
+  public function __construct(
+    private readonly EntityTypeManagerInterface $entities,
+    private readonly AliasManagerInterface $aliases,
+    private readonly ClientInterface $httpClient,
+    private readonly RequestContext $requestContext,
+    private readonly ConfigFactoryInterface $config,
+    private readonly LockBackendInterface $lock,
+    private readonly string $appRoot,
+  ) {}
+
+  public function export(): int {
+    if (!$this->lock->acquire(self::LOCK, 900)) {
+      return 0;
+    }
+
+    $root = dirname($this->appRoot);
+    $stage = $root . '/.static-export-' . bin2hex(random_bytes(8));
+    $filesystem = new Filesystem();
+    try {
+      if (!mkdir($stage, 0755)) {
+        throw new \RuntimeException('Could not create the static export workspace.');
+      }
+      $source = new Uri(getenv('IS_DDEV_PROJECT') === 'true' && getenv('DDEV_PRIMARY_URL')
+        ? getenv('DDEV_PRIMARY_URL') : $this->requestContext->getCompleteBaseUrl());
+      $public = new Uri((string) $this->config->get('foster_static_export.settings')->get('public_url'));
+      foreach ([$source, $public] as $site) {
+        if (!in_array($site->getScheme(), ['http', 'https'], TRUE) || $site->getHost() === '' || $site->getUserInfo() !== '' || !in_array($site->getPath(), ['', '/'], TRUE)) {
+          throw new \RuntimeException('The source and public URLs must be site origins.');
+        }
+      }
+
+      [$pages, $routes] = $this->pageRoutes();
+      $assets = new AssetMirror($this->httpClient, $source, $public, $stage);
+      $transform = new PageTransformer($assets, $source, $public, $routes);
+      $index = [];
+      foreach ($pages as $path => [$directory, $title]) {
+        [$html, $record] = $transform->page($assets->page($path), $path, $directory, $title);
+        $assets->write($directory . 'index.html', $html);
+        $index[] = $record;
+      }
+
+      foreach (['/search/node' => 'search/', '/search/node/help' => 'search/node/help/'] as $path => $directory) {
+        [$html] = $transform->page($assets->page($path), $path, $directory);
+        $assets->write($directory . 'index.html', $html);
+      }
+      $assets->write('assets/search.js', file_get_contents(__DIR__ . '/../js/static-search.js'));
+      $assets->write('assets/search-index.js', 'window.fosterSearchIndex = ' . json_encode($index, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . ";\n");
+      $this->writeRedirects($assets, $transform, $pages, $routes);
+
+      $files = [];
+      foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($stage, \FilesystemIterator::SKIP_DOTS)) as $file) {
+        $files[substr($file->getPathname(), strlen($stage) + 1)] = hash_file('sha256', $file->getPathname());
+      }
+      ksort($files);
+      $assets->write(self::MANIFEST, json_encode([
+        'generator' => self::LOCK,
+        'pages' => array_keys($pages),
+        'sha256' => $files,
+      ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n");
+
+      $this->replaceOutput($filesystem, $root, $stage);
+      return count($pages);
+    }
+    finally {
+      try {
+        $filesystem->remove($stage);
+      }
+      finally {
+        $this->lock->release(self::LOCK);
+      }
+    }
+  }
+
+  private function pageRoutes(): array {
+    $storage = $this->entities->getStorage('node');
+    $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'page')->condition('status', 1)->sort('nid')->execute();
+    $front = $this->aliases->getPathByAlias((string) $this->config->get('system.site')->get('page.front'));
+    $pages = [];
+    $routes = ['/search' => 'search/', '/search/node' => 'search/', '/search/node/help' => 'search/node/help/'];
+    $anonymous = new AnonymousUserSession();
+    foreach ($storage->loadMultiple($ids) as $page) {
+      if (!$page->access('view', $anonymous)) {
+        continue;
+      }
+      $nodePath = '/node/' . $page->id();
+      $alias = $this->aliases->getAliasByPath($nodePath, $page->language()->getId());
+      $path = $nodePath === $front ? '/' : $alias;
+      $directory = self::directory($path);
+      if (isset($routes[$path])) {
+        throw new \RuntimeException('Two public pages use the same export path: ' . $path);
+      }
+      $pages[$path] = [$directory, $page->label()];
+      $routes[$nodePath] = $routes[$alias] = $routes[$path] = $directory;
+    }
+    if (!isset($pages['/'])) {
+      throw new \RuntimeException('Set a published Basic Page as the Drupal homepage before exporting.');
+    }
+    return [$pages, $routes];
+  }
+
+  private function writeRedirects(AssetMirror $assets, PageTransformer $transform, array $pages, array $routes): void {
+    $redirects = ['/search/node' => '/search'];
+    foreach ($routes as $path => $directory) {
+      if (!isset($pages[$path]) && $directory === '' && !str_starts_with($path, '/node/')) {
+        $redirects[$path] = '/';
+      }
+    }
+    foreach ($this->entities->getStorage('redirect')->loadMultiple() as $redirect) {
+      $redirectSource = $redirect->getSource();
+      if (empty($redirectSource['path']) || !empty($redirectSource['query'])) {
+        continue;
+      }
+      $source = '/' . trim($redirectSource['path'], '/');
+      $target = $redirect->getRedirect()['uri'];
+      if (!isset($pages[$source]) && !isset($routes[$source])) {
+        $redirects[$source] = str_starts_with($target, 'internal:') ? substr($target, 9) : $target;
+      }
+    }
+    foreach ($redirects as $path => $target) {
+      $directory = self::directory($path);
+      $assets->write($directory . 'index.html', $transform->redirect($path, $target, $directory));
+    }
+  }
+
+  private static function directory(string $path): string {
+    if ($path === '/') {
+      return '';
+    }
+    if (!preg_match('#^/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+$#D', $path)) {
+      throw new \RuntimeException('Unsupported static page path: ' . $path);
+    }
+    return ltrim($path, '/') . '/';
+  }
+
+  private function replaceOutput(Filesystem $filesystem, string $root, string $stage): void {
+    $target = $root . '/static';
+    if (is_link($target)) {
+      throw new \RuntimeException('The static output directory must not be a symbolic link.');
+    }
+    $previous = NULL;
+    if (file_exists($target)) {
+      $marker = $target . '/' . self::MANIFEST;
+      $manifest = is_file($marker) ? json_decode(file_get_contents($marker), TRUE, 512, JSON_THROW_ON_ERROR) : [];
+      if (($manifest['generator'] ?? NULL) !== self::LOCK) {
+        throw new \RuntimeException('The existing static directory is not an export generated by this module.');
+      }
+      $previous = $root . '/.static-previous-' . bin2hex(random_bytes(8));
+      $filesystem->rename($target, $previous);
+    }
+    try {
+      $filesystem->rename($stage, $target);
+    }
+    catch (\Throwable $exception) {
+      if ($previous !== NULL) {
+        $filesystem->rename($previous, $target);
+      }
+      throw $exception;
+    }
+    if ($previous !== NULL) {
+      $filesystem->remove($previous);
+    }
+  }
+
+}
