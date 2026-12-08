@@ -2,6 +2,7 @@
 
 $databases = [];
 $settings['update_free_access'] = FALSE;
+$settings['enable_html5_validation'] = FALSE;
 $settings['container_yamls'][] = __DIR__ . '/services.yml';
 $settings['file_scan_ignore_directories'] = ['node_modules', 'bower_components'];
 $settings['entity_update_batch_size'] = 50;

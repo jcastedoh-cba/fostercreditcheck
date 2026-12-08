@@ -17,6 +17,13 @@ timezone: America/New_York
 nodejs_version: "24"
 corepack_enable: true
 default_container_timeout: "240"
+web_extra_daemons:
+    - name: drupal-cron
+      command: bash /var/www/html/.ddev/scripts/run-local-scheduler.sh
+      directory: /var/www/html
+hooks:
+    post-start:
+        - exec: chmod a-w /var/www/html/web/sites/default/settings.php /var/www/html/web/sites/default/services.yml
 
 # Key features of DDEV's config.yaml:
 
