@@ -15,6 +15,10 @@ const FOSTER_IDENTITY_THEFT_PAGE_UUID = 'a8bfe5d1-7432-42a8-ad81-000000000002';
  */
 function foster_homepage_theme(): array {
   return [
+    'node__foster_identity_theft' => [
+      'base hook' => 'node',
+      'template' => 'node--foster-identity-theft',
+    ],
     'foster_homepage_site_alert' => [
       'variables' => [
         'message' => '',
@@ -39,6 +43,22 @@ function foster_homepage_theme(): array {
       'variables' => ['heading' => '', 'introduction' => [], 'steps' => []],
     ],
   ];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for node templates.
+ */
+function foster_homepage_theme_suggestions_node_alter(array &$suggestions, array $variables): void {
+  $node = $variables['elements']['#node'] ?? NULL;
+  if (($variables['elements']['#view_mode'] ?? '') !== 'full' || !$node instanceof NodeInterface
+    || $node->uuid() !== FOSTER_IDENTITY_THEFT_PAGE_UUID) {
+    return;
+  }
+
+  $intro = $node->get('field_content_sections')->first()?->entity;
+  if ($intro?->bundle() === 'rich_text' && $intro->isPublished() && !$intro->field_section_title->isEmpty()) {
+    $suggestions[] = 'node__foster_identity_theft';
+  }
 }
 
 /**
@@ -111,11 +131,13 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
 
   $title = $paragraph->hasField('field_section_title') ? $paragraph->get('field_section_title')->value : NULL;
   if ($title !== NULL && $title !== '') {
-    $identity_theft_section = $paragraph->getParentEntity()?->uuid() === FOSTER_IDENTITY_THEFT_PAGE_UUID;
+    $parent = $paragraph->getParentEntity();
+    $identity_theft_subsection = $parent?->uuid() === FOSTER_IDENTITY_THEFT_PAGE_UUID
+      && (string) $parent->field_content_sections->target_id !== (string) $paragraph->id();
     $variables['content']['field_item'] = [
       'heading' => [
         '#type' => 'inline_template',
-        '#template' => $identity_theft_section
+        '#template' => $identity_theft_subsection
           ? '<h2 class="foster-section-heading">{{ title }}</h2>'
           : '<h1 class="foster-section-heading">{{ title }}</h1>',
         '#context' => ['title' => $title],

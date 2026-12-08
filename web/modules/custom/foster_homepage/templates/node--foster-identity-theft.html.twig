@@ -1,0 +1,17 @@
+{# The first Section Content paragraph supplies the page heading. #}
+<article{{ attributes.addClass('cba-basic-page') }}>
+  {% if cba_has_sidebar %}
+    <div class="cba-basic-page__columns">
+      <div class="cba-basic-page__main">
+        {{ cba_page_navigation }}
+        {{ content|without('links', 'field_sidebar_sections') }}
+      </div>
+      <aside class="cba-basic-page__sidebar" aria-label="{{ 'Related information'|t }}">
+        {{ content.field_sidebar_sections }}
+      </aside>
+    </div>
+  {% else %}
+    {{ cba_page_navigation }}
+    {{ content|without('links', 'field_sidebar_sections') }}
+  {% endif %}
+</article>
