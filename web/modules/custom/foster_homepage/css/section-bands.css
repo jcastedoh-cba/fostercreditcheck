@@ -48,7 +48,7 @@
   z-index: -1;
 }
 
-.cba-basic-page--home :is(.foster-requirement, .foster-report-cta) .cba-item {
+.cba-basic-page--home :is(.foster-requirement, .foster-report-cta, .foster-homepage-quote) .cba-item {
   background: transparent;
 }
 
