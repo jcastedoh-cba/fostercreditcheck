@@ -57,7 +57,8 @@
 
 .foster-access-reports .foster-tabs__panel {
   color: #616263;
-  padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1rem, 2vw, 1.75rem);
+  padding-block: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.25rem);
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
 }
 
 .foster-access-reports .foster-columns__right .cba-item--with-media {
