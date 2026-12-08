@@ -16,6 +16,7 @@ node_modules/
 
 /private/
 /backup/
+/scripts/
 /.static-export-*/
 /.static-previous-*/
 /web/sites/*/files/*
