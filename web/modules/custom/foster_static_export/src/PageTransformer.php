@@ -102,7 +102,10 @@ final class PageTransformer {
     }
     foreach ($xpath->query('//head/meta[@content]') as $meta) {
       $property = $meta->getAttribute('property') ?: $meta->getAttribute('name');
-      if (in_array(strtolower($property), ['msapplication-config', 'msapplication-tileimage'], TRUE)) {
+      if (strtolower($property) === 'generator') {
+        $meta->parentNode->removeChild($meta);
+      }
+      elseif (in_array(strtolower($property), ['msapplication-config', 'msapplication-tileimage'], TRUE)) {
         $meta->setAttribute('content', $this->assets->assetReference($meta->getAttribute('content'), $base, $directory));
       }
       elseif (preg_match('/^(?:og|twitter):(?:url|image(?::(?:url|secure_url))?)$/D', $property)) {
@@ -188,13 +191,13 @@ final class PageTransformer {
       return $reference;
     }
     $url = UriResolver::resolve($base, new Uri($reference));
+    if ($this->assets->isLegacyDocument($url) || $this->assets->isPublicAsset($url)) {
+      return $this->assets->assetReference($reference, $base, $directory);
+    }
     if (!$this->assets->isLocal($url)) {
       return $reference;
     }
     $path = rtrim($url->getPath(), '/') ?: '/';
-    if ($this->assets->isLegacyDocument($url) || $this->assets->isPublicAsset($url)) {
-      return $this->assets->assetReference($reference, $base, $directory);
-    }
     if (!isset($this->routes[$path])) {
       throw new \RuntimeException('A public page links to an unexported path: ' . $path);
     }
@@ -205,7 +208,7 @@ final class PageTransformer {
 
   private function publicReference(string $reference, UriInterface $base, string $directory): string {
     $url = UriResolver::resolve($base, new Uri($reference));
-    if (!$this->assets->isLocal($url)) {
+    if (!$this->assets->isLocal($url) && !$this->assets->isLegacyDocument($url)) {
       return $reference;
     }
     return (string) UriResolver::resolve($this->publicSite->withPath('/' . $directory), new Uri($this->navigation($reference, $base, $directory)));

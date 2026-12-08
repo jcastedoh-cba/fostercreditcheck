@@ -17,6 +17,17 @@ use Wikimedia\Minify\ParseError;
  */
 final class AssetMirror {
 
+  private const FOSTER_DOWNLOADS = [
+    '/wp-content/uploads/2022/12/Dispute-log.pdf' => 'files/dispute-log.pdf',
+    '/wp-content/uploads/2023/05/Achieving-Credit-Strength-Young-People-Toolkit-1.pdf' => 'files/credit-strength-toolkit.pdf',
+  ];
+
+  private const TRAINING_DOWNLOADS = [
+    '/wp-content/uploads/Credit-and-My-Future_Final.pdf' => 'files/credit-and-my-future.pdf',
+    '/wp-content/uploads/How-to-Get-Your-Free-Credit-Report-1.pdf' => 'files/how-to-get-your-free-credit-report.pdf',
+    '/wp-content/uploads/Protecting-Your-Identity-1.pdf' => 'files/protecting-your-identity.pdf',
+  ];
+
   private array $files = [];
 
   public function __construct(
@@ -35,8 +46,7 @@ final class AssetMirror {
   }
 
   public function isLegacyDocument(UriInterface $url): bool {
-    return $this->matchesSite($url, $this->publicSite)
-      && (bool) preg_match('#^/wp-content/uploads/\d{4}/\d{2}/[A-Za-z0-9._-]+\.pdf$#i', $url->getPath());
+    return $this->legacyDestination($url) !== NULL;
   }
 
   public function isPublicAsset(UriInterface $url): bool {
@@ -49,37 +59,31 @@ final class AssetMirror {
   }
 
   public function copy(UriInterface $url): string {
-    $legacy = $this->isLegacyDocument($url);
-    if (!$legacy && !$this->isPublicAsset($url)) {
+    $download = $this->legacyDestination($url);
+    if ($download === NULL && !$this->isPublicAsset($url)) {
       throw new \RuntimeException('The export cannot copy this asset: ' . $url->getPath());
     }
 
     $path = $url->getPath();
     $name = basename(rawurldecode($path));
-    $key = $path;
-    if (!preg_match('/^(?:css|js)_[A-Za-z0-9_-]+\.(?:css|js)$/', $name)) {
+    $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+    $key = $download === NULL ? $path : $download;
+    if ($download === NULL && !preg_match('/^(?:css|js)_[A-Za-z0-9_-]+\.(?:css|js)$/', $name)) {
       $key .= '?' . $url->getQuery();
     }
     if (isset($this->files[$key])) {
       return $this->files[$key];
     }
 
-    $file = $legacy
-      ? ltrim($path, '/')
-      : 'assets/' . substr(hash('sha256', $key), 0, 12) . '-' . preg_replace('/[^a-zA-Z0-9._-]/', '-', $name);
+    $directory = $extension === 'pdf' ? 'files/' : 'assets/';
+    $file = $download ?? $directory . substr(hash('sha256', $key), 0, 12) . '-' . preg_replace('/[^a-zA-Z0-9._-]/', '-', $name);
     $this->files[$key] = $file;
-    $link = $legacy ? $url : $this->source->withPath($path)->withQuery($url->getQuery());
-    $previous = dirname($this->output) . '/static/';
-    $cached = $legacy ? realpath($previous . $file) : FALSE;
-    $data = $cached && str_starts_with($cached, $previous) && is_file($cached) ? file_get_contents($cached) : FALSE;
-    if ($data === FALSE || !str_starts_with($data, '%PDF-')) {
-      $data = $this->fetch($link);
-    }
-    if ($legacy && !str_starts_with($data, '%PDF-')) {
+    $link = $download === NULL ? $this->source->withPath($path)->withQuery($url->getQuery()) : $url;
+    $data = ($download === NULL ? NULL : $this->previousPdf($file, ltrim($path, '/'))) ?? $this->fetch($link);
+    if ($extension === 'pdf' && !str_starts_with($data, '%PDF-')) {
       throw new \RuntimeException('The original download is not a PDF: ' . $path);
     }
 
-    $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
     $relative = fn (string $reference): string => $this->assetReference($reference, $link, 'assets/');
     if ($extension === 'css') {
       $data = $this->rewriteCss($data, $relative);
@@ -106,7 +110,7 @@ final class AssetMirror {
       return $reference;
     }
     $url = UriResolver::resolve($base, new Uri($reference));
-    if (!$this->isLocal($url)) {
+    if (!$this->isLocal($url) && !$this->isLegacyDocument($url)) {
       return $reference;
     }
     $file = self::relative($directory, $this->copy($url));
@@ -157,6 +161,32 @@ final class AssetMirror {
 
   public static function relative(string $fromDirectory, string $target): string {
     return (str_repeat('../', substr_count($fromDirectory, '/')) . $target) ?: './';
+  }
+
+  private function legacyDestination(UriInterface $url): ?string {
+    $path = $url->getPath();
+    if ($this->matchesSite($url, $this->publicSite)
+        && preg_match('#^/wp-content/uploads/(\d{4}/\d{2}/[A-Za-z0-9._-]+\.pdf)$#i', $path, $matches)) {
+      return self::FOSTER_DOWNLOADS[$path] ?? 'files/' . $matches[1];
+    }
+    if ($url->getScheme() === 'https' && $url->getHost() === 'cbatraininginstitute.org' && $url->getPort() === NULL) {
+      return self::TRAINING_DOWNLOADS[$path] ?? NULL;
+    }
+    return NULL;
+  }
+
+  private function previousPdf(string $file, string $oldFile): ?string {
+    $previous = dirname($this->output) . '/static/';
+    foreach ([$file, $oldFile] as $candidate) {
+      $cached = realpath($previous . $candidate);
+      if ($cached && str_starts_with($cached, $previous) && is_file($cached)) {
+        $data = file_get_contents($cached);
+        if ($data !== FALSE && str_starts_with($data, '%PDF-')) {
+          return $data;
+        }
+      }
+    }
+    return NULL;
   }
 
   private function matchesSite(UriInterface $url, UriInterface $site): bool {
