@@ -41,7 +41,7 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
     $variables['content']['field_item'] = [
       'heading' => [
         '#type' => 'inline_template',
-        '#template' => '<h2 class="foster-section-heading">{{ title }}</h2>',
+        '#template' => '<h1 class="foster-section-heading">{{ title }}</h1>',
         '#context' => ['title' => $title],
       ],
       'items' => $variables['content']['field_item'] ?? [],

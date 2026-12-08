@@ -6,8 +6,8 @@
 
 .foster-requirement .foster-section-heading {
   color: var(--cba-blue-dark);
-  font-size: clamp(1.4rem, 2.2vw, 1.7rem);
-  font-weight: 400;
+  font-size: clamp(1.65rem, 2.65vw, 2.1rem);
+  font-weight: 600;
   margin: 0 auto clamp(2rem, 5vw, 3.5rem);
   max-width: none;
   padding-block-end: 4rem;
@@ -66,7 +66,7 @@
 }
 
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child,
-.foster-requirement .text-formatted > h3 + p {
+.foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child {
   padding-inline-start: var(--foster-symbol-column);
   position: relative;
 }
@@ -76,7 +76,7 @@
 }
 
 .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child::before,
-.foster-requirement .text-formatted > h3 + p::before {
+.foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child::before {
   display: grid;
   font: 900 var(--foster-symbol-size) / 1 "Font Awesome 5 Free";
   height: var(--foster-symbol-size);
@@ -93,27 +93,28 @@
   content: "\f05a" / "";
 }
 
-.foster-requirement .text-formatted > h3 {
+.cba-basic-page--home .foster-requirement .cba-item .cba-item__content > h2.cba-item__heading {
+  color: var(--cba-blue-dark);
   font-size: clamp(1.1rem, 1.8vw, 1.3rem);
-  font-weight: 400;
+  font-weight: 600;
   margin: 0 0 1.1rem;
   text-align: center;
 }
 
-.foster-requirement .text-formatted > h3 + p::before {
+.foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child::before {
   color: var(--cba-gold);
   content: "\f059" / "";
 }
 
 @media (max-width: 575px) {
   .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child,
-  .foster-requirement .text-formatted > h3 + p {
+  .foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child {
     padding-block-start: calc(var(--foster-symbol-size) + 1rem);
     padding-inline-start: 0;
   }
 
   .foster-requirement > .field--name-field-item > .field__item:first-child .text-formatted > p:first-child::before,
-  .foster-requirement .text-formatted > h3 + p::before {
+  .foster-requirement > .field--name-field-item > .field__item:last-child .text-formatted > p:first-child::before {
     inset-block-start: 0;
     inset-inline-start: calc(50% - var(--foster-symbol-size) / 2);
     transform: none;

@@ -53,33 +53,56 @@ $requirement_parts = static function (string $markup): array {
   return [
     $document->saveHTML($nodes[0]),
     $document->saveHTML($nodes[1]),
-    $document->saveHTML($nodes[2]) . "\n" . $document->saveHTML($nodes[3]),
+    trim($nodes[2]->textContent),
+    $document->saveHTML($nodes[3]),
   ];
 };
 
 if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
   foreach ($homepage->get('field_content_sections') as $reference) {
     $requirement = $reference->entity;
-    if ($requirement?->uuid() !== $requirement_uuid || !$requirement->get('field_section_title')->isEmpty() || $requirement->get('field_item')->count() !== 1) {
+    if ($requirement?->uuid() !== $requirement_uuid) {
       continue;
     }
 
-    $first_item = $requirement->get('field_item')->first()->entity;
-    if ($first_item?->bundle() !== 'item') {
-      throw new RuntimeException('The homepage requirement section is missing its original Item.');
+    $items = $requirement->get('field_item');
+    if ($requirement->get('field_section_title')->isEmpty() && $items->count() === 1) {
+      $first_item = $items->first()->entity;
+      if ($first_item?->bundle() !== 'item') {
+        throw new RuntimeException('The homepage requirement section is missing its original Item.');
+      }
+      [$notice, $agencies, $rationale_heading, $rationale] = $requirement_parts($first_item->get('field_body')->value ?? '');
+      $first_item->set('field_heading', NULL);
+      $first_item->set('field_body', $formatted($notice));
+      $first_item->setNewRevision(TRUE);
+      $first_item->save();
+      $requirement->set('field_section_title', $copy['requirement']['heading']);
+      $requirement->set('field_item', $references([$first_item, $item('', $agencies), $item($rationale_heading, $rationale)]));
     }
-    [$notice, $agencies, $rationale] = $requirement_parts($first_item->get('field_body')->value ?? '');
-    $first_item->set('field_heading', NULL);
-    $first_item->set('field_body', $formatted($notice));
-    $first_item->setNewRevision(TRUE);
-    $first_item->save();
-    $requirement->set('field_section_title', $copy['requirement']['heading']);
-    $requirement->set('field_item', $references([$first_item, $item('', $agencies), $item('', $rationale)]));
+    else {
+      $rationale_reference = $items->get(2);
+      $rationale_item = $rationale_reference?->entity;
+      if ($items->count() !== 3 || $rationale_item?->bundle() !== 'item' || !$rationale_item->get('field_heading')->isEmpty()) {
+        break;
+      }
+      $body = $rationale_item->get('field_body')->first();
+      $document = Html::load($body?->value ?? '');
+      $heading = $document->getElementsByTagName('body')->item(0)->firstElementChild;
+      if ($heading?->tagName !== 'h3' || trim($heading->textContent) === '') {
+        break;
+      }
+      $rationale_item->set('field_heading', trim($heading->textContent));
+      $heading->parentNode->removeChild($heading);
+      $body->set('value', trim(Html::serialize($document)));
+      $rationale_item->setNewRevision(TRUE);
+      $rationale_item->save();
+      $rationale_reference->target_revision_id = $rationale_item->getRevisionId();
+    }
     $requirement->setNewRevision(TRUE);
     $requirement->save();
     $reference->target_revision_id = $requirement->getRevisionId();
     $homepage->setNewRevision(TRUE);
-    $homepage->setRevisionLogMessage('Split the requirement section into three editable Items.');
+    $homepage->setRevisionLogMessage('Set the requirement section and Item headings.');
     $homepage->save();
     break;
   }
@@ -147,8 +170,9 @@ foreach ($copy['actions'] as $link) {
 }
 $actions = '<p class="d-flex flex-wrap gap-3">' . implode(' ', $buttons) . '</p>' . $copy['follow_up'];
 
+[$notice, $agencies, $rationale_heading, $rationale] = $requirement_parts($copy['requirement']['body']);
 $sections = [
-  $section('rich_text', array_map(static fn (string $part): Paragraph => $item('', $part), $requirement_parts($copy['requirement']['body'])), [
+  $section('rich_text', [$item('', $notice), $item('', $agencies), $item($rationale_heading, $rationale)], [
     'uuid' => $requirement_uuid,
     'field_section_title' => $copy['requirement']['heading'],
   ]),
