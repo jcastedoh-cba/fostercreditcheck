@@ -26,7 +26,7 @@ $footer_menus = [
       5 => ['Privacy Policy', 'internal:/privacy-policy-2'],
       6 => ['Data Security Commitment', 'https://www.creditbuildersalliance.org/about-cba/data-security-commitment/'],
       7 => ['Resources', 'internal:/resources'],
-      8 => ['CBA Newsletter Signup', 'internal:/newsletter'],
+      8 => ['CBA Newsletter Signup', 'https://creditbuildersalliance.org/cba-newsletter/'],
     ],
   ],
 ];
@@ -68,7 +68,8 @@ foreach ($footer_menus as $menu_id => $menu) {
         'weight' => $weight,
       ])->save();
     }
-    elseif (str_starts_with($uri, 'internal:') && $link->get('link')->uri === 'https://www.fostercreditcheck.org' . substr($uri, strlen('internal:')) . '/') {
+    elseif ((str_starts_with($uri, 'internal:') && $link->get('link')->uri === 'https://www.fostercreditcheck.org' . substr($uri, strlen('internal:')) . '/')
+      || ($id === 8 && in_array($link->get('link')->uri, ['internal:/newsletter', 'https://www.fostercreditcheck.org/newsletter/'], TRUE))) {
       $link->get('link')->first()->set('uri', $uri);
       $link->save();
     }
@@ -97,7 +98,7 @@ HTML
   'contact' => [13, 'footer_contact', 0, 'Contact', '1', <<<'HTML'
 <p><strong>Credit Builders Alliance<sup>®</sup></strong><br>1701 K Street NW, Suite 1000<br>Washington, DC 20006</p>
 <p><a href="tel:+12027309390">202-730-9390</a><br><a href="mailto:info@creditbuildersalliance.org">info@creditbuildersalliance.org</a></p>
-<p><a href="/feedback">Feedback</a></p>
+<p><a href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a></p>
 HTML
   ],
   'social' => [14, 'footer_social', 0, 'Footer social links', '0', <<<'HTML'
@@ -134,7 +135,11 @@ foreach ($footer_blocks as $block_id => [$id, , , $label, , $body]) {
     ])->save();
   }
   elseif ($block_id === 'contact' && ($body_item = $block->get('body')->first())) {
-    $updated = str_replace('href="https://www.fostercreditcheck.org/feedback/"', 'href="/feedback"', $body_item->value);
+    $updated = str_replace(
+      ['href="/feedback">Feedback</a>', 'href="https://www.fostercreditcheck.org/feedback/">Feedback</a>'],
+      'href="https://creditbuildersalliance.org/about-cba/contact-us/">Contact Us</a>',
+      $body_item->value,
+    );
     if ($updated !== $body_item->value) {
       $body_item->set('value', $updated);
       $block->setNewRevision(TRUE);

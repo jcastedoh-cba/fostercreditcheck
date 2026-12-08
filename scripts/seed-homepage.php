@@ -149,10 +149,7 @@ $navigation = [
 ];
 
 $pending_pages = [
-  '27166177-cbc4-4884-bc2c-e953b33d4a81' => ['Privacy Policy', '/privacy-policy-2'],
-  '300e7ca1-bee3-4304-b67b-18db83e4e7fd' => ['CBA Newsletter Signup', '/newsletter'],
-  '229fb4c5-2311-45d8-92b6-00707ccd1d1e' => ['Feedback', '/feedback'],
-  '386df0e5-c8e5-4cbb-8519-4c02efc84fff' => ['Thank You for Your Feedback', '/feedback-thank-you'],
+  FOSTER_PRIVACY_POLICY_PAGE_UUID => ['Privacy Policy', '/privacy-policy-2'],
 ];
 foreach ($pending_pages as $uuid => [$title, $alias]) {
   if (!$node_storage->loadByProperties(['uuid' => $uuid]) && $aliases->getPathByAlias($alias) === $alias) {
@@ -208,6 +205,7 @@ if ($link && $link->isEnabled() && $link->label() === 'LinkedIn' && $link->get('
 }
 
 require __DIR__ . '/style-homepage.php';
+require __DIR__ . '/update-site-information.php';
 
 $search = \Drupal::entityTypeManager()->getStorage('search_page')->load('node_search');
 if ($search?->status()) {

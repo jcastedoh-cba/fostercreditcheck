@@ -66,6 +66,12 @@ identity_theft:
       css/identity-theft.css: {}
   dependencies:
     - foster_homepage/section_heading
+privacy_policy:
+  css:
+    theme:
+      css/privacy-policy.css: {}
+  dependencies:
+    - foster_homepage/section_heading
 back_to_top:
   css:
     theme:
