@@ -85,3 +85,19 @@
 .foster-timeline__step .cba-item__body p:last-child {
   margin-block-end: 0;
 }
+
+.foster-timeline-resources.cba-paragraph--rich-text {
+  margin-block-end: 0;
+  text-align: center;
+}
+
+.foster-timeline-resources .text-formatted > p:has(> .cba-component-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.foster-timeline-resources .text-formatted > p:last-child {
+  margin-block-end: 0;
+}

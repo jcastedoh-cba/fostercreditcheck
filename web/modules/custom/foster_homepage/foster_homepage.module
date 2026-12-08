@@ -120,6 +120,11 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
     $variables['attributes']['class'][] = 'foster-access-reports';
     $variables['#attached']['library'][] = 'foster_homepage/access_reports';
   }
+  elseif ($paragraph->uuid() === 'a566d5d3-4246-4194-b5fd-77bf568274c4') {
+    $variables['attributes']['class'][] = 'foster-timeline-resources';
+    $variables['attributes']['id'] = 'timeline-resources';
+    $variables['#attached']['library'][] = 'foster_homepage/timeline';
+  }
   elseif ($paragraph->uuid() === '5c603bf2-9753-4642-8448-1278727fbc86') {
     $variables['attributes']['class'][] = 'foster-homepage-quote';
     $variables['attributes']['id'] = 'homepage-quote';

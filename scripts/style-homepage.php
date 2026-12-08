@@ -272,7 +272,7 @@ $sections = [
     'field_heading' => $copy['problem']['heading'],
     'field_body' => $formatted($copy['problem']['body']),
   ]),
-  $section('rich_text', [$item('', $actions)]),
+  $section('rich_text', [$item('', $actions)], ['uuid' => 'a566d5d3-4246-4194-b5fd-77bf568274c4']),
   $section('rich_text', [$item('', '<blockquote>' . $copy['testimonial']['quote'] . '</blockquote>' . $copy['testimonial']['credit'])], [
     'uuid' => '5c603bf2-9753-4642-8448-1278727fbc86',
   ]),
