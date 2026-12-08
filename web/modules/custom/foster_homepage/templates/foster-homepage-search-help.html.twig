@@ -1,0 +1,11 @@
+<div class="cba-basic-page foster-search-help">
+  <h1 class="foster-section-heading">{{ heading }}</h1>
+  <div class="foster-search-help__body">
+    <ul>
+      {% for tip in tips %}
+        <li>{{ tip }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <a class="cba-component-button" href="{{ path('search.view_node_search') }}">{{ 'Back to search'|t }}</a>
+</div>

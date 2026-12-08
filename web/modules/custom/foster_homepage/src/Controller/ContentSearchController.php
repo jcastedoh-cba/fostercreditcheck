@@ -81,4 +81,20 @@ final class ContentSearchController extends SearchController {
     ];
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public function searchHelp(SearchPageInterface $entity): array {
+    $build = parent::searchHelp($entity);
+    $heading = $this->t('About searching');
+
+    return [
+      '#theme' => 'foster_homepage_search_help',
+      '#title' => $heading,
+      '#heading' => $heading,
+      '#tips' => $build['search_help']['list']['#items'],
+      '#attached' => ['library' => ['foster_homepage/section_heading']],
+    ];
+  }
+
 }

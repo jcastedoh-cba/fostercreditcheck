@@ -5,6 +5,7 @@
  * Theme hooks for the Foster Credit Check homepage.
  */
 
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 use Drupal\node\NodeInterface;
 
@@ -53,11 +54,23 @@ function foster_homepage_theme(): array {
         'searched' => FALSE,
       ],
     ],
+    'foster_homepage_search_help' => [
+      'variables' => ['heading' => '', 'tips' => []],
+    ],
     'search_result__node_search' => [
       'base hook' => 'search_result',
       'template' => 'search-result--node-search',
     ],
   ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for the content search form.
+ */
+function foster_homepage_form_search_form_alter(array &$form, FormStateInterface $form_state): void {
+  if ($form_state->get('search_page_id') === 'node_search') {
+    unset($form['advanced']);
+  }
 }
 
 /**

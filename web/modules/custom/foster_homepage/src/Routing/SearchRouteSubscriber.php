@@ -27,6 +27,11 @@ final class SearchRouteSubscriber extends RouteSubscriberBase {
       $default->setDefault('_controller', $controller);
       $default->setOption('_foster_content_search', TRUE);
     }
+
+    if ($help = $collection->get('search.help_node_search')) {
+      $help->setDefault('_controller', ContentSearchController::class . '::searchHelp');
+      $help->setOption('_foster_content_search', TRUE);
+    }
   }
 
 }

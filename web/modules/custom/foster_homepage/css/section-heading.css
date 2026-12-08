@@ -1,4 +1,4 @@
-:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-report-grid, .foster-identity-theft, .foster-privacy-policy) {
+:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-report-grid, .foster-identity-theft, .foster-privacy-policy, .foster-search-help) {
   --foster-section-heading-color: #12335b;
   --foster-section-text-color: #4b4f58;
   --foster-section-accent: #d78f12;
@@ -8,7 +8,7 @@
   --foster-section-subheading-size: 1.24375rem;
 }
 
-:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy) .foster-section-heading,
+:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy, .foster-search-help) .foster-section-heading,
 .foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title {
   color: var(--foster-section-heading-color);
   font-size: 1.59375rem;
@@ -22,7 +22,7 @@
   width: 100%;
 }
 
-:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy) .foster-section-heading::before,
+:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy, .foster-search-help) .foster-section-heading::before,
 .foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title::before {
   background: linear-gradient(to right, var(--foster-section-accent) 0 calc(50% - 2rem), transparent calc(50% - 2rem) calc(50% + 2rem), var(--foster-section-accent) calc(50% + 2rem));
   content: "";
@@ -32,7 +32,7 @@
   position: absolute;
 }
 
-:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy) .foster-section-heading::after,
+:is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy, .foster-search-help) .foster-section-heading::after,
 .foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title::after {
   border: 1px solid currentColor;
   border-radius: 50%;
@@ -54,8 +54,18 @@
   color: var(--foster-section-link-color);
 }
 
+.foster-search-help__body {
+  color: var(--foster-section-text-color);
+  font-size: var(--foster-section-body-size);
+  line-height: var(--foster-section-body-leading);
+}
+
+.foster-search-help__body li + li {
+  margin-block-start: 0.375rem;
+}
+
 @media (max-width: 767px) {
-  :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy) .foster-section-heading,
+  :is(.foster-requirement, .foster-access-reports, .foster-timeline, .foster-identity-theft, .foster-privacy-policy, .foster-search-help) .foster-section-heading,
   .foster-report-grid.cba-paragraph--card-grid > .cba-card-grid__title {
     font-size: 1.75rem;
   }
