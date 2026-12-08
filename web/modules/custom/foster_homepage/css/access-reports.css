@@ -1,8 +1,6 @@
 .foster-access-reports {
   --foster-column-widths: minmax(0, 3.15fr) minmax(0, 1fr);
-  --foster-heading-gap: 1.5rem;
   background: var(--cba-white);
-  padding-block: clamp(1.75rem, 3.4vw, 3rem);
 }
 
 .foster-access-reports #ACCESS_REPORTS {

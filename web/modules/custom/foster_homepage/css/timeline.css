@@ -3,7 +3,6 @@
 }
 
 .foster-timeline {
-  --foster-heading-gap: 1.5rem;
   --foster-timeline-marker-size: clamp(2rem, 3vw, 2.5rem);
   --foster-timeline-gap: clamp(1rem, 2vw, 1.5rem);
 }

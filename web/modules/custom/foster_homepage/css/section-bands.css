@@ -1,9 +1,38 @@
 .cba-basic-page--home > .field--name-field-content-sections {
   --foster-band-gray: #f2f4f7;
+  --foster-band-padding: clamp(1.5rem, 3vw, 2.5rem);
+  --foster-heading-gap: 1.5rem;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-grid, .foster-report-cta, #problem-timeline, .foster-timeline-resources, .foster-homepage-quote)) {
+  display: flow-root;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item > :is(.foster-requirement, .foster-access-reports, .foster-report-grid, .foster-report-cta, #problem-timeline, .foster-timeline-resources, .foster-homepage-quote) {
+  margin-block: 0;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-grid, #problem-timeline)) {
+  padding-block-start: var(--foster-band-padding);
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-access-reports, .foster-report-cta, .foster-homepage-quote)) {
+  padding-block-end: var(--foster-band-padding);
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-report-cta, .foster-timeline-resources)) {
+  padding-block-start: clamp(1rem, 2vw, 1.5rem);
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item > #problem-timeline {
+  padding-block: 0;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item > .foster-homepage-quote {
+  padding-block-end: 0;
 }
 
 .cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta)) {
-  display: flow-root;
   isolation: isolate;
   position: relative;
 }
@@ -22,6 +51,3 @@
   background: transparent;
 }
 
-.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> .foster-report-grid) + .field__item > .foster-report-cta {
-  margin-block-start: 0;
-}
