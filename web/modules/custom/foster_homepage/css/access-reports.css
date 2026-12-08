@@ -1,20 +1,8 @@
 .foster-access-reports {
-  --foster-access-background: #f2f4f7;
   --foster-column-widths: minmax(0, 3.15fr) minmax(0, 1fr);
   --foster-heading-gap: 1.5rem;
-  isolation: isolate;
+  background: var(--cba-white);
   padding-block: clamp(1.75rem, 3.4vw, 3rem);
-  position: relative;
-}
-
-.foster-access-reports::before {
-  background: var(--foster-access-background);
-  box-shadow: 0 0 0 100vmax var(--foster-access-background);
-  clip-path: inset(0 -100vmax);
-  content: "";
-  inset: 0;
-  position: absolute;
-  z-index: -1;
 }
 
 .foster-access-reports #ACCESS_REPORTS {
@@ -56,6 +44,7 @@
 }
 
 .foster-access-reports .foster-tabs__panel {
+  box-shadow: inset 0 0 0 1px var(--cba-border);
   color: #616263;
   padding-block: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2.25rem);
   padding-inline: clamp(1rem, 2vw, 1.75rem);

@@ -1,0 +1,27 @@
+.cba-basic-page--home > .field--name-field-content-sections {
+  --foster-band-gray: #f2f4f7;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta)) {
+  display: flow-root;
+  isolation: isolate;
+  position: relative;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> :is(.foster-requirement, .foster-report-grid, .foster-report-cta))::before {
+  background: var(--foster-band-gray);
+  box-shadow: 0 0 0 100vmax var(--foster-band-gray);
+  clip-path: inset(0 -100vmax);
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.cba-basic-page--home :is(.foster-requirement, .foster-report-cta) .cba-item {
+  background: transparent;
+}
+
+.cba-basic-page--home > .field--name-field-content-sections > .field__item:has(> .foster-report-grid) + .field__item > .foster-report-cta {
+  margin-block-start: 0;
+}

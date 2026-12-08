@@ -1,7 +1,6 @@
 .foster-requirement {
   --foster-symbol-size: clamp(2rem, 2.5vw, 2.75rem);
   --foster-symbol-column: calc(var(--foster-symbol-size) + clamp(1rem, 2.25vw, 2.5rem));
-  background: var(--cba-white);
 }
 
 .foster-requirement > .field--name-field-item > .field__item + .field__item {

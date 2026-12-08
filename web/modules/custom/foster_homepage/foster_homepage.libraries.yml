@@ -19,6 +19,7 @@ requirement:
 section_heading:
   css:
     theme:
+      css/section-bands.css: {}
       css/section-heading.css: {}
   dependencies:
     - cba/global
