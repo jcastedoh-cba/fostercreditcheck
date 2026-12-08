@@ -10,6 +10,16 @@ public_footer:
       css/public-footer.css: {}
   dependencies:
     - cba/global
+leaving_notice:
+  css:
+    theme:
+      css/leaving-notice.css: {}
+  js:
+    js/leaving-notice.js: {}
+  dependencies:
+    - cba/global
+    - core/drupal
+    - core/once
 requirement:
   css:
     theme:

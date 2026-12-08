@@ -62,6 +62,9 @@ function foster_homepage_theme(): array {
     'foster_homepage_search_help' => [
       'variables' => ['heading' => '', 'tips' => []],
     ],
+    'foster_homepage_leaving_notice' => [
+      'variables' => [],
+    ],
     'search_result__node_search' => [
       'base hook' => 'search_result',
       'template' => 'search-result--node-search',
@@ -282,6 +285,18 @@ function foster_homepage_page_attachments(array &$attachments): void {
   if (\Drupal::theme()->getActiveTheme()->getName() === 'cba') {
     $attachments['#attached']['library'][] = 'foster_homepage/public_header';
     $attachments['#attached']['library'][] = 'foster_homepage/public_footer';
+  }
+}
+
+/**
+ * Implements hook_page_bottom().
+ */
+function foster_homepage_page_bottom(array &$page_bottom): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'cba') {
+    $page_bottom['foster_leaving_notice'] = [
+      '#theme' => 'foster_homepage_leaving_notice',
+      '#attached' => ['library' => ['foster_homepage/leaving_notice']],
+    ];
   }
 }
 
