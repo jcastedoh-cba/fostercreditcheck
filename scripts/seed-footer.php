@@ -23,7 +23,7 @@ $footer_menus = [
   'footer_members' => [
     'label' => 'Policies and Notifications',
     'links' => [
-      5 => ['Privacy Policy', 'internal:/privacy-policy-2'],
+      5 => ['Privacy Policy', 'internal:/privacy-policy'],
       6 => ['Data Security Commitment', 'https://www.creditbuildersalliance.org/about-cba/data-security-commitment/'],
       7 => ['Resources', 'internal:/resources'],
       8 => ['CBA Newsletter Signup', 'https://creditbuildersalliance.org/cba-newsletter/'],
@@ -69,6 +69,7 @@ foreach ($footer_menus as $menu_id => $menu) {
       ])->save();
     }
     elseif ((str_starts_with($uri, 'internal:') && $link->get('link')->uri === 'https://www.fostercreditcheck.org' . substr($uri, strlen('internal:')) . '/')
+      || ($id === 5 && in_array($link->get('link')->uri, ['internal:/privacy-policy-2', 'https://www.fostercreditcheck.org/privacy-policy-2/'], TRUE))
       || ($id === 8 && in_array($link->get('link')->uri, ['internal:/newsletter', 'https://www.fostercreditcheck.org/newsletter/'], TRUE))) {
       $link->get('link')->first()->set('uri', $uri);
       $link->save();

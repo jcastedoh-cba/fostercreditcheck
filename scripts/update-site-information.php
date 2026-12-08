@@ -38,13 +38,42 @@ if ($privacy->body->isEmpty() && $privacy->field_content_sections->isEmpty()) {
   $privacy->save();
 }
 
+$manager = \Drupal::entityTypeManager();
+$aliases = \Drupal::service('path_alias.manager');
+$old_policy_alias = '/privacy-policy-2';
+$policy_alias = '/privacy-policy';
+$policy_path = '/node/' . $privacy->id();
+$policy_language = $privacy->language()->getId();
+
+if ($privacy->path->alias === $old_policy_alias) {
+  if ($aliases->getPathByAlias($policy_alias, $policy_language) !== $policy_alias) {
+    throw new RuntimeException('The clean privacy policy alias is already in use.');
+  }
+  $alias = $manager->getStorage('path_alias')->load($privacy->path->pid);
+  $alias->setAlias($policy_alias)->save();
+}
+
+if ($aliases->getPathByAlias($policy_alias, $policy_language) !== $policy_path ||
+    $aliases->getPathByAlias($old_policy_alias, $policy_language) !== $old_policy_alias) {
+  throw new RuntimeException('The privacy policy aliases do not match the expected paths.');
+}
+
+$redirects = $manager->getStorage('redirect');
+$policy_redirect = \Drupal::service('redirect.repository')->findMatchingRedirect($old_policy_alias, [], $policy_language)
+  ?? $redirects->create(['language' => $policy_language, 'uid' => 1]);
+if ($policy_redirect->isNew() || $policy_redirect->getRedirect()['uri'] !== 'internal:' . $policy_path || (int) $policy_redirect->getStatusCode() !== 301) {
+  $policy_redirect->setSource($old_policy_alias);
+  $policy_redirect->setRedirect($policy_path);
+  $policy_redirect->setStatusCode(301);
+  $policy_redirect->save();
+}
+
 $feedback = 'https://creditbuildersalliance.org/feedback/';
 $retired = [
   'feedback' => ['229fb4c5-2311-45d8-92b6-00707ccd1d1e', $feedback],
   'feedback-thank-you' => ['386df0e5-c8e5-4cbb-8519-4c02efc84fff', $feedback],
   'newsletter' => ['300e7ca1-bee3-4304-b67b-18db83e4e7fd', 'https://creditbuildersalliance.org/cba-newsletter/'],
 ];
-$redirects = \Drupal::entityTypeManager()->getStorage('redirect');
 foreach ($retired as $path => [$uuid, $destination]) {
   $node = $repository->loadEntityByUuid('node', $uuid);
   $sources = [$path];

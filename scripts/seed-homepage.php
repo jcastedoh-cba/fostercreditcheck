@@ -149,7 +149,7 @@ $navigation = [
 ];
 
 $pending_pages = [
-  FOSTER_PRIVACY_POLICY_PAGE_UUID => ['Privacy Policy', '/privacy-policy-2'],
+  FOSTER_PRIVACY_POLICY_PAGE_UUID => ['Privacy Policy', '/privacy-policy'],
 ];
 foreach ($pending_pages as $uuid => [$title, $alias]) {
   if (!$node_storage->loadByProperties(['uuid' => $uuid]) && $aliases->getPathByAlias($alias) === $alias) {
