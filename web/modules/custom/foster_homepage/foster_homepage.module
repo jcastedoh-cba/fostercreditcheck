@@ -43,6 +43,20 @@ function foster_homepage_theme(): array {
     'foster_homepage_timeline' => [
       'variables' => ['heading' => '', 'introduction' => [], 'steps' => []],
     ],
+    'foster_homepage_content_search' => [
+      'variables' => [
+        'heading' => '',
+        'form' => [],
+        'status' => '',
+        'results' => [],
+        'pager' => [],
+        'searched' => FALSE,
+      ],
+    ],
+    'search_result__node_search' => [
+      'base hook' => 'search_result',
+      'template' => 'search-result--node-search',
+    ],
   ];
 }
 
@@ -182,8 +196,10 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
  * Implements hook_preprocess_HOOK() for page templates.
  */
 function foster_homepage_preprocess_page(array &$variables): void {
-  $node = \Drupal::routeMatch()->getParameter('node');
-  if ($node instanceof NodeInterface && foster_homepage_is_sectioned_guide($node)) {
+  $route_match = \Drupal::routeMatch();
+  $node = $route_match->getParameter('node');
+  if ($route_match->getRouteObject()?->getOption('_foster_content_search') ||
+    ($node instanceof NodeInterface && foster_homepage_is_sectioned_guide($node))) {
     unset($variables['page']['content']['cba_page_title']);
   }
 }
