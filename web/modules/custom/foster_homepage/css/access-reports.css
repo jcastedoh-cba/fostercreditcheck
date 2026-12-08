@@ -39,7 +39,7 @@
   padding-block: 0;
 }
 
-.foster-access-reports :is(.cba-item, .foster-tabs__panel) {
+.foster-access-reports .cba-item {
   background: transparent;
 }
 
