@@ -5,6 +5,8 @@
  * Theme hooks for the Foster Credit Check homepage.
  */
 
+use Drupal\Core\Render\Element;
+
 /**
  * Implements hook_theme().
  */
@@ -29,6 +31,9 @@ function foster_homepage_theme(): array {
     ],
     'foster_homepage_tabs' => [
       'variables' => ['tabs' => []],
+    ],
+    'foster_homepage_timeline' => [
+      'variables' => ['heading' => '', 'introduction' => [], 'steps' => []],
     ],
   ];
 }
@@ -65,6 +70,29 @@ function foster_homepage_preprocess_paragraph(array &$variables): void {
       '#tabs' => $tabs,
       '#attached' => ['library' => ['foster_homepage/tabs']],
     ];
+    return;
+  }
+
+  if ($paragraph->bundle() === 'timeline') {
+    $variables['attributes']['class'][] = 'cba-paragraph';
+    $content = &$variables['content'];
+    $items = $content['field_item'] ?? [];
+    $steps = [];
+    foreach (Element::children($items) as $delta) {
+      $steps[] = $items[$delta];
+    }
+    $content['field_item'] = [
+      '#theme' => 'foster_homepage_timeline',
+      '#heading' => $paragraph->field_heading->value,
+      '#introduction' => $content['field_body'] ?? [],
+      '#steps' => $steps,
+      '#cache' => $items['#cache'] ?? [],
+      '#attached' => ['library' => ['foster_homepage/timeline']],
+    ];
+    unset($content['field_body']);
+    if ($paragraph->uuid() === 'dfec6f59-0202-41e3-b2cd-c62302ab75c3') {
+      $variables['attributes']['id'] = 'problem-timeline';
+    }
     return;
   }
 

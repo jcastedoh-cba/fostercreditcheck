@@ -11,6 +11,7 @@ dependencies:
     - paragraphs.paragraphs_type.item
     - paragraphs.paragraphs_type.rich_text
     - paragraphs.paragraphs_type.slideshow
+    - paragraphs.paragraphs_type.timeline
   module:
     - entity_reference_revisions
 id: node.page.field_content_sections
@@ -33,5 +34,6 @@ settings:
       card_grid: card_grid
       item: item
       slideshow: slideshow
+      timeline: timeline
     negate: 0
 field_type: entity_reference_revisions

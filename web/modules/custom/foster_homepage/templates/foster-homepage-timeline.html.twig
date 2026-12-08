@@ -1,0 +1,18 @@
+<section class="foster-timeline">
+  {% if heading %}
+    <h1 class="foster-section-heading">{{ heading }}</h1>
+  {% endif %}
+  {% if introduction %}
+    <div class="foster-timeline__intro">{{ introduction }}</div>
+  {% endif %}
+  {% if steps %}
+    <ol class="foster-timeline__steps" role="list">
+      {% for step in steps %}
+        <li class="foster-timeline__step">
+          <span class="foster-timeline__marker"><span class="visually-hidden">{{ 'Step'|t }} </span>{{ loop.index }}</span>
+          {{ step }}
+        </li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+</section>

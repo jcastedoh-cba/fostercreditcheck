@@ -47,6 +47,12 @@ quote:
       css/quote.css: {}
   dependencies:
     - cba/global
+timeline:
+  css:
+    theme:
+      css/timeline.css: {}
+  dependencies:
+    - foster_homepage/section_heading
 back_to_top:
   css:
     theme:

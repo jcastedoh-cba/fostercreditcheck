@@ -21,12 +21,17 @@ if (!$homepage) {
 $requirement_uuid = 'd9fe48b7-a459-4d7f-b161-c9d594515cc6';
 $access_uuid = '08b97b38-ce01-4726-88db-d730067cf825';
 $access_accordion_uuid = 'c7157ef9-9c49-4690-a466-a10af97c05d6';
+$problem_slideshow_uuid = '350e2255-aa31-476e-a544-9c8363924ecb';
+$problem_timeline_uuid = 'dfec6f59-0202-41e3-b2cd-c62302ab75c3';
 if (!FieldConfig::loadByName('paragraph', 'rich_text', 'field_section_title')) {
   throw new RuntimeException('Import the Section Content title field before setting up the requirement section.');
 }
 if (!FieldConfig::loadByName('paragraph', 'two_column_items', 'field_left_column')
   || !FieldConfig::loadByName('paragraph', 'tabs', 'field_item')) {
   throw new RuntimeException('Import the Tabs and Two columns paragraph configuration before setting up the credit report section.');
+}
+if (!FieldConfig::loadByName('paragraph', 'timeline', 'field_item')) {
+  throw new RuntimeException('Import the Timeline paragraph configuration before setting up the credit report steps.');
 }
 
 $source = file_get_contents(__DIR__ . '/homepage-content.json');
@@ -162,11 +167,34 @@ if ($repository->loadEntityByUuid('paragraph', $requirement_uuid)) {
     }
     break;
   }
+
+  foreach ($sections as $delta => $reference) {
+    $slideshow = $reference->entity;
+    if ($slideshow?->bundle() !== 'slideshow'
+      || ($slideshow->uuid() !== $problem_slideshow_uuid && $slideshow->field_heading->value !== $copy['problem']['heading'])) {
+      continue;
+    }
+    $steps = [];
+    foreach ($slideshow->field_item->referencedEntities() as $original_step) {
+      $step = $original_step->createDuplicate();
+      $step->set('field_heading', preg_replace('/^STEP\s+\d+\s+/i', '', $original_step->field_heading->value ?? ''));
+      $steps[] = $step;
+    }
+    $timeline = $section('timeline', $steps, [
+      'uuid' => $problem_timeline_uuid,
+      'field_heading' => $slideshow->field_heading->getValue(),
+      'field_body' => $slideshow->field_body->getValue(),
+    ]);
+    $sections->set($delta, ['entity' => $timeline]);
+    $homepage->setNewRevision(TRUE);
+    $homepage->setRevisionLogMessage('Present the credit report steps as a timeline.');
+    $homepage->save();
+    break;
+  }
   return;
 }
 
-if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load('card_grid')
-  || !FieldConfig::loadByName('paragraph', 'slideshow', 'field_body')) {
+if (!\Drupal::entityTypeManager()->getStorage('paragraphs_type')->load('card_grid')) {
   throw new RuntimeException('Import the homepage paragraph configuration before setting up its content.');
 }
 
@@ -239,7 +267,8 @@ $sections = [
     'field_card_design' => 'vertical',
   ]),
   $section('rich_text', [$report_cta]),
-  $section('slideshow', array_map(static fn (array $step): Paragraph => $item($step['label'] . ' ' . $step['heading'], $step['body']), $copy['problem']['steps']), [
+  $section('timeline', array_map(static fn (array $step): Paragraph => $item($step['heading'], $step['body']), $copy['problem']['steps']), [
+    'uuid' => $problem_timeline_uuid,
     'field_heading' => $copy['problem']['heading'],
     'field_body' => $formatted($copy['problem']['body']),
   ]),

@@ -1,0 +1,36 @@
+uuid: 0ef72765-25a8-493e-ba66-465783a6ab0d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.timeline.field_body
+    - field.field.paragraph.timeline.field_heading
+    - field.field.paragraph.timeline.field_item
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - entity_reference_revisions
+    - text
+id: paragraph.timeline.default
+targetEntityType: paragraph
+bundle: timeline
+mode: default
+content:
+  field_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  field_item:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_heading: true
+  search_api_excerpt: true
