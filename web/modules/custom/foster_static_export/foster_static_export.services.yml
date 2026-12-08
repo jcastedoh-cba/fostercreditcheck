@@ -1,4 +1,8 @@
 services:
+  foster_static_export.path_policy:
+    class: Drupal\foster_static_export\ExportPathPolicy
+    arguments: ['@path.validator', '@router.route_provider']
+
   foster_static_export.exporter:
     class: Drupal\foster_static_export\StaticExporter
-    arguments: ['@entity_type.manager', '@path_alias.manager', '@http_client', '@router.request_context', '@config.factory', '@lock', '%app.root%']
+    arguments: ['@entity_type.manager', '@path_alias.manager', '@http_client', '@router.request_context', '@config.factory', '@lock', '@foster_static_export.path_policy', '%app.root%']

@@ -22,6 +22,7 @@ final class PageTransformer {
     private readonly UriInterface $source,
     private readonly UriInterface $publicSite,
     private readonly array $routes,
+    private readonly ExportPathPolicy $pathPolicy,
   ) {
     $this->parser = new HTML5(['disable_html_ns' => TRUE]);
   }
@@ -51,7 +52,13 @@ final class PageTransformer {
       $actions->parentNode->removeChild($actions);
     }
     foreach ($xpath->query('//a[@href] | //area[@href]') as $link) {
-      $link->setAttribute('href', $this->navigation($link->getAttribute('href'), $base, $directory));
+      $href = $link->getAttribute('href');
+      if ($this->isPrivateLink($href, $path)) {
+        $link->removeAttribute('href');
+      }
+      else {
+        $link->setAttribute('href', $this->navigation($href, $base, $directory));
+      }
     }
     foreach ($xpath->query('//form') as $form) {
       if ($form->getAttribute('role') !== 'search') {
@@ -120,7 +127,22 @@ final class PageTransformer {
     if ($directory === 'search/') {
       $this->enableStaticSearch($dom, $xpath, $directory);
     }
-    return [$this->parser->saveHTML($dom), $record];
+    foreach ($xpath->query('//comment()') as $comment) {
+      $comment->parentNode->removeChild($comment);
+    }
+    foreach ($xpath->query('//text()[not(normalize-space()) and not(ancestor::pre or ancestor::textarea or ancestor::script or ancestor::style or ancestor::template or ancestor::svg or ancestor::math)]') as $space) {
+      // Keep one separator so inline elements still have spaces between them.
+      $space->nodeValue = ' ';
+    }
+    return [trim($this->parser->saveHTML($dom)) . "\n", $record];
+  }
+
+  public function isPrivateLink(string $reference, string $pagePath): bool {
+    if ($reference === '' || str_starts_with($reference, '#')) {
+      return FALSE;
+    }
+    $url = UriResolver::resolve($this->source->withPath($pagePath), new Uri($reference));
+    return $this->assets->isLocal($url) && $this->pathPolicy->isPrivate($url->getPath());
   }
 
   public function redirect(string $path, string $target, string $directory): string {

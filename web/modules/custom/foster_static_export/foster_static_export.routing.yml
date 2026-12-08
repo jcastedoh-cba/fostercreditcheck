@@ -1,0 +1,9 @@
+foster_static_export.generate:
+  path: '/admin/config/system/static-export'
+  defaults:
+    _form: '\Drupal\foster_static_export\Form\StaticExportForm'
+    _title: 'Static site export'
+  requirements:
+    _permission: 'generate foster static export'
+  options:
+    _admin_route: true

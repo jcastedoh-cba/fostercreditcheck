@@ -29,6 +29,7 @@ final class StaticExporter {
     private readonly RequestContext $requestContext,
     private readonly ConfigFactoryInterface $config,
     private readonly LockBackendInterface $lock,
+    private readonly ExportPathPolicy $pathPolicy,
     private readonly string $appRoot,
   ) {}
 
@@ -55,7 +56,7 @@ final class StaticExporter {
 
       [$pages, $routes] = $this->pageRoutes();
       $assets = new AssetMirror($this->httpClient, $source, $public, $stage);
-      $transform = new PageTransformer($assets, $source, $public, $routes);
+      $transform = new PageTransformer($assets, $source, $public, $routes, $this->pathPolicy);
       $index = [];
       foreach ($pages as $path => [$directory, $title]) {
         [$html, $record] = $transform->page($assets->page($path), $path, $directory, $title);
@@ -108,6 +109,9 @@ final class StaticExporter {
       }
       $nodePath = '/node/' . $page->id();
       $alias = $this->aliases->getAliasByPath($nodePath, $page->language()->getId());
+      if ($this->pathPolicy->isPrivate($alias)) {
+        continue;
+      }
       $path = $nodePath === $front ? '/' : $alias;
       $directory = self::directory($path);
       if (isset($routes[$path])) {
@@ -136,11 +140,14 @@ final class StaticExporter {
       }
       $source = '/' . trim($redirectSource['path'], '/');
       $target = $redirect->getRedirect()['uri'];
-      if (!isset($pages[$source]) && !isset($routes[$source])) {
+      if (!isset($pages[$source]) && !isset($routes[$source]) && !$this->pathPolicy->isPrivate($source)) {
         $redirects[$source] = str_starts_with($target, 'internal:') ? substr($target, 9) : $target;
       }
     }
     foreach ($redirects as $path => $target) {
+      if ($transform->isPrivateLink($target, $path)) {
+        continue;
+      }
       $directory = self::directory($path);
       $assets->write($directory . 'index.html', $transform->redirect($path, $target, $directory));
     }

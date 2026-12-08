@@ -8,6 +8,9 @@ use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\UriResolver;
 use Psr\Http\Message\UriInterface;
+use Wikimedia\Minify\CSSMin;
+use Wikimedia\Minify\JavaScriptMinifier;
+use Wikimedia\Minify\ParseError;
 
 /**
  * Copies public assets and resolves dependencies in stylesheets and icons.
@@ -122,6 +125,10 @@ final class AssetMirror {
   }
 
   public function write(string $file, string $contents): void {
+    $extension = pathinfo($file, PATHINFO_EXTENSION);
+    if (in_array($extension, ['css', 'js'], TRUE) && !str_ends_with($file, '.min.' . $extension)) {
+      $contents = $this->minify($contents, $file, $extension);
+    }
     $target = $this->output . '/' . $file;
     $parent = dirname($target);
     if (!is_dir($parent) && !mkdir($parent, 0755, TRUE) && !is_dir($parent)) {
@@ -130,6 +137,22 @@ final class AssetMirror {
     if (file_put_contents($target, $contents) !== strlen($contents)) {
       throw new \RuntimeException('Could not write ' . $file);
     }
+  }
+
+  private function minify(string $contents, string $file, string $extension): string {
+    $minified = $extension === 'css'
+      ? CSSMin::minify($contents)
+      : JavaScriptMinifier::minify($contents, static function (ParseError $error) use ($file): void {
+        throw new \RuntimeException(sprintf('Could not minify %s at byte %d: %s', $file, $error->getOffset(), $error->getMessage()));
+      });
+
+    preg_match_all('~/\*[\s\S]*?\*/~', $contents, $comments);
+    foreach ($comments[0] as $comment) {
+      if (preg_match('/^\/\*!|@license\b|@preserve\b|\bcopyright\b/i', $comment) && !str_contains($minified, $comment)) {
+        $minified .= "\n" . $comment;
+      }
+    }
+    return strlen($minified) < strlen($contents) ? $minified : $contents;
   }
 
   public static function relative(string $fromDirectory, string $target): string {
@@ -143,7 +166,7 @@ final class AssetMirror {
   }
 
   private function fetch(UriInterface $url): string {
-    $options = ['allow_redirects' => FALSE, 'connect_timeout' => 5, 'timeout' => 20];
+    $options = ['allow_redirects' => FALSE, 'cookies' => FALSE, 'connect_timeout' => 5, 'timeout' => 20];
     $endpoint = $url->withFragment('');
     if ($this->matchesSite($url, $this->source) && getenv('IS_DDEV_PROJECT') === 'true') {
       $endpoint = $endpoint->withScheme('http')->withHost('127.0.0.1')->withPort(NULL);

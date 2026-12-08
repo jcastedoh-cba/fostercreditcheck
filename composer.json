@@ -37,7 +37,8 @@
         "drupal/token_or": "^2.3",
         "drupal/twig_tweak": "^3.4",
         "drupal/ultimate_cron": "^2.0@beta",
-        "drush/drush": "^13.7"
+        "drush/drush": "^13.7",
+        "wikimedia/minify": "^2.12"
     },
     "conflict": {
         "drupal/drupal": "*"
@@ -58,6 +59,9 @@
     },
     "extra": {
         "drupal-scaffold": {
+            "file-mapping": {
+                "[project-root]/.gitattributes": false
+            },
             "locations": {
                 "web-root": "web/"
             }
