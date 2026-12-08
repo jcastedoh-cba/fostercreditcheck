@@ -19,6 +19,14 @@
   padding-block: clamp(1.25rem, 4vw, 3.75rem) clamp(1.25rem, 3vw, 2.5rem);
 }
 
+.path-frontpage .cba-main:has(.field--name-field-content-sections > :last-child > .foster-homepage-quote) {
+  padding-block-end: 0;
+}
+
+.path-frontpage .field--name-field-content-sections > :last-child > .foster-homepage-quote {
+  margin-block-end: 0;
+}
+
 .foster-homepage-quote .text-formatted:has(> blockquote) {
   background: #12335b;
   border-radius: 1.25rem;
