@@ -3,6 +3,7 @@
   --foster-column-widths: minmax(0, 3.15fr) minmax(0, 1fr);
   --foster-heading-gap: 1.5rem;
   isolation: isolate;
+  padding-block: clamp(1.75rem, 3.4vw, 3rem);
   position: relative;
 }
 
@@ -17,12 +18,27 @@
 }
 
 .foster-access-reports #ACCESS_REPORTS {
-  margin-block-end: 1.5rem;
   text-align: center;
 }
 
 .foster-access-reports #ACCESS_REPORTS p:last-child {
   margin-block-end: 0;
+}
+
+.foster-access-reports.cba-paragraph--rich-text > .field--name-field-item > .field__item + .field__item {
+  margin-block-start: clamp(1rem, 2vw, 1.5rem);
+}
+
+.foster-access-reports .paragraph:is(.paragraph--type--two-column-items, .paragraph--type--tabs) {
+  padding-block: 0;
+}
+
+.foster-access-reports :is(.cba-item, .foster-tabs__panel) {
+  background: transparent;
+}
+
+.foster-access-reports .foster-tabs__panel {
+  padding: clamp(0.75rem, 1.5vw, 1.25rem) clamp(1rem, 2vw, 1.75rem);
 }
 
 .foster-access-reports .foster-columns__right .cba-item--with-media {
@@ -32,5 +48,6 @@
 .foster-access-reports .foster-columns__right .cba-item__media img {
   display: block;
   height: auto;
+  margin-block-end: 0;
   width: 100%;
 }
