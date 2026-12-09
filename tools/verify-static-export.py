@@ -20,6 +20,7 @@ REQUIRED = {
     "404.html", "robots.txt", "sitemap.xml", "redirects.json",
 }
 PRIVATE_PREFIXES = {"admin", "backup", "private", "user"}
+STAGE_ROBOTS = b"User-agent: *\nDisallow: /\n"
 
 
 def require(condition, message):
@@ -172,7 +173,7 @@ class HostedCheck:
         self.base = base.rstrip("/") + "/"
         self.curl = ["curl", "--disable", "--silent", "--show-error", "--globoff", "--max-time", "10",
                      "--header", "Accept-Encoding: identity", "--write-out",
-                     "\n%{http_code}\n%{content_type}\n%header{cache-control}\n%{redirect_url}"]
+                     "\n%{http_code}\n%{content_type}\n%header{cache-control}\n%header{x-robots-tag}\n%{redirect_url}"]
         if address:
             address = ip_address(address)
             port = parsed.port or (443 if parsed.scheme == "https" else 80)
@@ -183,10 +184,10 @@ class HostedCheck:
         url = self.base + path.lstrip("/")
         result = subprocess.run([*self.curl, "--url", url], capture_output=True, check=False)
         require(result.returncode == 0, f"{url}: {result.stderr.decode(errors='replace').strip()}")
-        body, status, content_type, cache, location = result.stdout.rsplit(b"\n", 4)
-        return body, int(status), content_type.decode(), cache.decode(), location.decode()
+        body, status, content_type, cache, robots, location = result.stdout.rsplit(b"\n", 5)
+        return body, int(status), content_type.decode(), cache.decode(), robots.decode(), location.decode()
 
-    def verify(self, root, manifest, redirects, deployed):
+    def verify(self, root, manifest, redirects, deployed, environment="prod"):
         checks = dict(manifest["sha256"])
         checks["export-manifest.json"] = sha256((root / "export-manifest.json").read_bytes()).hexdigest()
         for route in manifest["pages"]:
@@ -194,8 +195,10 @@ class HostedCheck:
             checks[url] = checks[output_path(url)]
         checks["/search/?keys=credit"] = checks["search/index.html"]
         if deployed:
+            checks.pop("redirects.json")
             for source in redirects:
-                checks.pop(output_path(source + "/"), None)
+                if not PurePosixPath(source).suffix:
+                    checks.pop(output_path(source.rstrip("/") + "/"), None)
 
         def verify_file(entry):
             name, checksum = entry
@@ -203,12 +206,23 @@ class HostedCheck:
                 path = name
             else:
                 path = quote(name, safe="/")
-            body, status, content_type, cache, _ = self.fetch(path)
+            body, status, content_type, cache, robots, _ = self.fetch(path)
             require(status == 200, f"{name}: expected HTTP 200, received {status}.")
-            require(sha256(body).hexdigest() == checksum, f"{name}: hosted bytes differ from the local export.")
-            metadata = manifest["objects"].get(name)
+            stage_robots = deployed and environment == "stage" and name == "robots.txt"
+            if stage_robots:
+                require(body == STAGE_ROBOTS, "Stage robots.txt must disallow all crawlers.")
+                metadata = {"content_type": "text/plain", "cache_control": "public, max-age=0, must-revalidate"}
+            else:
+                require(sha256(body).hexdigest() == checksum, f"{name}: hosted bytes differ from the local export.")
+                metadata = manifest["objects"].get(output_path(urlsplit(path).path))
+            if deployed:
+                directives = {item.strip().lower() for item in robots.split(",")}
+                if environment == "stage":
+                    require({"noindex", "nofollow"} <= directives, f"{name}: staging X-Robots-Tag is missing.")
+                elif name == "/":
+                    require(not directives & {"noindex", "none"}, "The production homepage is marked noindex.")
             if deployed and metadata:
-                require(content_type.split(";")[0].lower() == metadata["content_type"].split(";")[0],
+                require(content_type.split(";")[0].lower() == metadata["content_type"].split(";")[0].lower(),
                         f"{name}: unexpected hosted Content-Type {content_type}.")
                 directives = {item.strip().lower() for item in cache.split(",")}
                 expected = {item.strip().lower() for item in metadata["cache_control"].split(",")}
@@ -221,19 +235,31 @@ class HostedCheck:
                 list(workers.map(verify_file, pending[offset:offset + 4]))
 
         missing = "/_release-check/missing-" + checks["export-manifest.json"][:12] + "/"
-        body, status, _, _, _ = self.fetch(missing)
+        body, status, _, _, _, _ = self.fetch(missing)
         error = root / manifest["error_responses"]["404"]
         require(status == 404 and body == error.read_bytes(), "Missing URL did not return the exported 404 page with HTTP 404.")
         for path in ("/admin", "/user/login", "/backup/latest.sql.gz"):
-            _, status, _, _, _ = self.fetch(path)
+            _, status, _, _, _, _ = self.fetch(path)
             require(status in {403, 404}, f"{path}: private URL returned HTTP {status}.")
 
         if deployed:
+            _, status, _, _, _, _ = self.fetch("/redirects.json")
+            require(status in {403, 404}, "Deployment redirect metadata is publicly served.")
+            for route in manifest["pages"]:
+                if route != "/":
+                    _, status, _, _, _, location = self.fetch(route)
+                    require(status == 301 and location == urljoin(self.base, route.lstrip("/") + "/"),
+                            f"{route}: expected a permanent redirect to its trailing-slash URL.")
             for source, rule in redirects.items():
                 expected = urljoin(self.base, rule["location"].lstrip("/"))
-                for variant in (source, source + "/") if not PurePosixPath(source).suffix else (source,):
-                    _, status, _, _, location = self.fetch(quote(variant, safe="/"))
+                variants = (source,) if PurePosixPath(source).suffix else (source.rstrip("/"), source.rstrip("/") + "/")
+                for variant in variants:
+                    _, status, _, _, _, location = self.fetch(quote(variant, safe="/"))
                     require(status == rule["status"] and location == expected, f"{variant}: unexpected redirect ({status}, {location}).")
+                query = "?release_check=a%20b&release_check=c%2Bd"
+                _, status, _, _, _, location = self.fetch(quote(source, safe="/") + query)
+                require(status == rule["status"] and location == expected + query,
+                        f"{source}: redirect did not preserve the incoming query string.")
         return len(checks)
 
 
@@ -245,15 +271,20 @@ def main():
     parser.add_argument("--resolve", metavar="IP", help="connect the URL hostname to this IP while keeping TLS verification")
     parser.add_argument("--deployed", action="store_true",
                         help="also require hosted cache headers and native HTTP redirects")
+    parser.add_argument("--environment", choices=("stage", "prod"),
+                        help="hosting policy to check with --deployed (default: prod)")
     args = parser.parse_args()
     if (args.resolve or args.deployed) and not args.url:
         parser.error("--resolve and --deployed require --url")
+    if args.environment and not args.deployed:
+        parser.error("--environment requires --deployed")
 
     try:
         manifest, redirects = verify_export(args.directory)
         print(f"Verified {len(manifest['sha256'])} files, {len(manifest['pages'])} public pages, and {len(redirects)} redirect rules on disk.")
         if args.url:
-            count = HostedCheck(args.url, args.resolve).verify(args.directory, manifest, redirects, args.deployed)
+            count = HostedCheck(args.url, args.resolve).verify(args.directory, manifest, redirects, args.deployed,
+                                                               args.environment or "prod")
             print(f"Verified {count} hosted paths, the branded 404, and private URL exclusions.")
     except (OSError, KeyError, TypeError, ValueError, ElementTree.ParseError) as error:
         print(f"Static export verification failed. {error}", file=sys.stderr)
