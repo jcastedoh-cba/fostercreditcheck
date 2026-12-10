@@ -1,0 +1,23 @@
+uuid: d4c531ec-1940-4c6b-a9dd-10468147f722
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000018'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_sponsor
+theme: cba
+region: footer_brand
+weight: -10
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000018'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000018'
+  label: 'Footer sponsor acknowledgment'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

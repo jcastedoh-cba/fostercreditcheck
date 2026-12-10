@@ -1,0 +1,97 @@
+// Login, password reset and public registration share one layout.
+.cba-page--login {
+  .cba-main__inner {
+    max-width: var(--cba-container);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .cba-page-heading {
+    margin: 0 0 1.5rem;
+    padding: 0;
+
+    h1 {
+      color: var(--cba-blue-dark);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin: 0;
+      text-transform: none;
+    }
+  }
+
+  nav.tabs { display: none; }
+
+  :is(form.user-login-form, form.user-pass, form.cba-registration-form) {
+    background: var(--cba-white);
+    border: 1px solid var(--cba-border);
+    border-radius: var(--cba-radius);
+    box-shadow: var(--cba-shadow);
+    margin: 0 auto 3rem;
+    max-width: 560px;
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    .form-item { margin-bottom: 1.25rem; }
+
+    label {
+      color: var(--cba-blue-dark);
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    select, textarea {
+      min-height: 2.75rem;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .form-type-checkbox {
+      display: grid;
+      grid-template-columns: 1.1rem minmax(0, 1fr);
+      align-items: start;
+      gap: 0.65rem;
+
+      input { margin-top: 0.4rem; }
+      .description { grid-column: 2; margin-top: 0; }
+    }
+
+    .description {
+      color: var(--cba-muted);
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+
+    .form-actions { margin: 1.5rem 0 0; }
+
+    .form-submit {
+      background: var(--cba-blue);
+      border: 1px solid var(--cba-blue);
+      border-radius: 3px;
+      color: var(--cba-white);
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      min-height: 2.75rem;
+      padding: 0.7rem 1.35rem;
+      text-transform: uppercase;
+
+      &:hover, &:focus {
+        background: var(--cba-blue-dark);
+        border-color: var(--cba-blue-dark);
+        color: var(--cba-white);
+      }
+    }
+  }
+
+  .cba-auth-link {
+    margin: -1.5rem auto 3rem;
+    max-width: 560px;
+    text-align: center;
+
+    a { color: var(--cba-blue); font-weight: 600; }
+
+    &:has(+ .cba-auth-link--register) { margin-bottom: 0.5rem; }
+  }
+
+  .cba-auth-link--register { margin-top: 0; }
+}

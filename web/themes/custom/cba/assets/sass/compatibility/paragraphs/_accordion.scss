@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_accordion.scss.
+@use "../../paragraphs/accordion";
+@include accordion.defaults;

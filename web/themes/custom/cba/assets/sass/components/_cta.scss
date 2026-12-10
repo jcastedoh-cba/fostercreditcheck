@@ -1,0 +1,24 @@
+@use "../abstracts/variables" as *;
+
+.cba-cta,
+.paragraph--type--office-hours-cta,
+.paragraph--type--newsletter-cta,
+.paragraph--type--image-cta-band {
+  text-align: center;
+
+  .cba-cta__inner,
+  > .field {
+    width: min(100% - 2rem, 900px);
+    margin-inline: auto;
+  }
+}
+
+.paragraph--type--newsletter-cta {
+  background: $cba-green;
+  color: $cba-white;
+
+  h2,
+  h3 {
+    color: $cba-white;
+  }
+}

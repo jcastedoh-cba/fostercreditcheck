@@ -1,0 +1,11 @@
+uuid: 3ebf45ba-1eeb-4213-b8d2-dd3e60d894dd
+langcode: en
+status: true
+dependencies: {  }
+name: 'Basic page'
+type: page
+description: "Use <em>basic pages</em> for your static content, such as an 'About us' page."
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: false

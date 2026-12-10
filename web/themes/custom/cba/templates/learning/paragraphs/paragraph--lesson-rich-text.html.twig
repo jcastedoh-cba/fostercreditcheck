@@ -1,0 +1,5 @@
+{{ attach_library('cba/lms') }}
+
+<div{{ attributes.addClass('cba-lesson-rich-text') }}>
+  {{ content.field_lesson_rich_text|without('label') }}
+</div>

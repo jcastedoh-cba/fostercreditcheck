@@ -1,0 +1,101 @@
+@use "../global/buttons";
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--hero-banner {
+    align-items: initial;
+    background-color: $cba-blue-dark;
+    background-image: none;
+    border-radius: $cba-radius;
+    color: $cba-white;
+    display: block;
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+    min-height: 0;
+    overflow: hidden;
+    padding: clamp(2rem, 5vw, 4rem);
+    position: relative;
+    text-align: left;
+
+    &::before {
+      display: none;
+    }
+
+    > .cba-hero-banner__inner {
+      margin-inline: auto;
+      max-width: var(--cba-container);
+    }
+
+    .cba-item {
+      align-items: center;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      color: inherit;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      margin: 0 auto;
+      max-width: 64rem;
+      padding: 0;
+    }
+
+    .cba-item__media {
+      flex: 0 1 42%;
+    }
+    .cba-item__content {
+      flex: 1 1 58%;
+    }
+    .cba-item__heading {
+      color: $cba-white;
+    }
+
+    @media (max-width: 700px) {
+      padding: 1.5rem;
+
+      .cba-item {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-paragraph--hero-banner {
+    --cba-banner-background: #{$cba-banner-blue};
+    border-radius: 0;
+    background: var(--cba-banner-background);
+    box-shadow: 0 0 0 100vmax var(--cba-banner-background);
+    clip-path: inset(0 -100vmax);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    margin-block: 2.5rem;
+    color: $cba-white;
+  }
+
+  .cba-paragraph--hero-banner .cba-item {
+    max-width: none;
+    gap: 2.5rem;
+  }
+
+  .cba-paragraph--hero-banner .cba-item__heading {
+    color: $cba-white;
+    font-size: clamp(1.75rem, 3vw, 2.6rem);
+  }
+
+  @include buttons.hero-light-cta;
+
+  @include buttons.hero-light-cta-hover;
+
+  .cba-paragraph--hero-banner.cba-hero-banner--light {
+    --cba-banner-background: #{$cba-surface-light};
+    color: $cba-ink;
+  }
+
+  .cba-paragraph--hero-banner.cba-hero-banner--light .cba-item__heading {
+    color: $cba-component-blue;
+  }
+
+  @include buttons.hero-blue-cta;
+
+  @include buttons.hero-blue-cta-hover;
+}

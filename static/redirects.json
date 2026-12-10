@@ -1,0 +1,46 @@
+{
+    "/feedback": {
+        "location": "https://creditbuildersalliance.org/feedback/",
+        "status": 301
+    },
+    "/feedback-thank-you": {
+        "location": "https://creditbuildersalliance.org/feedback/",
+        "status": 301
+    },
+    "/home": {
+        "location": "/",
+        "status": 301
+    },
+    "/newsletter": {
+        "location": "https://creditbuildersalliance.org/cba-newsletter/",
+        "status": 301
+    },
+    "/node/13": {
+        "location": "https://creditbuildersalliance.org/cba-newsletter/",
+        "status": 301
+    },
+    "/node/14": {
+        "location": "https://creditbuildersalliance.org/feedback/",
+        "status": 301
+    },
+    "/node/15": {
+        "location": "https://creditbuildersalliance.org/feedback/",
+        "status": 301
+    },
+    "/privacy-policy-2": {
+        "location": "/privacy-policy/",
+        "status": 301
+    },
+    "/search/node": {
+        "location": "/search/",
+        "status": 301
+    },
+    "/wp-content/uploads/2022/12/Dispute-log.pdf": {
+        "location": "/files/dispute-log.pdf",
+        "status": 301
+    },
+    "/wp-content/uploads/2023/05/Achieving-Credit-Strength-Young-People-Toolkit-1.pdf": {
+        "location": "/files/credit-strength-toolkit.pdf",
+        "status": 301
+    }
+}

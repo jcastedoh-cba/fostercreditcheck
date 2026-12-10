@@ -1,0 +1,23 @@
+uuid: 35fa34b4-8ece-4b51-85f7-e3bb07e3dad7
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_cta
+    - paragraphs.paragraphs_type.item
+  module:
+    - link
+id: paragraph.item.field_cta
+field_name: field_cta
+entity_type: paragraph
+bundle: item
+label: 'Call to action'
+description: 'Optional button link displayed below the item body.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

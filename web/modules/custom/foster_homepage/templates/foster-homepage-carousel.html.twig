@@ -1,0 +1,40 @@
+{% if heading %}
+  <h2 class="cba-item__heading">{{ heading }}</h2>
+{% endif %}
+{% if introduction %}
+  {{ introduction }}
+{% endif %}
+<section class="cba-slider" aria-label="{{ heading ?: 'Foster Credit Check'|t }}"{% if not hero %} aria-roledescription="{{ 'carousel'|t }}" data-cba-slider data-autoplay="false"{% endif %}>
+  <div class="cba-slider__slides">
+    {% for slide in slides %}
+      <article class="cba-slider__slide cba-slider__slide--left{{ loop.first ? ' is-active' : '' }}"{% if not hero %} data-cba-slide role="group" aria-roledescription="{{ 'slide'|t }}" aria-label="{{ '@current of @total'|t({'@current': loop.index, '@total': slides|length}) }}"{% endif %}{% if not loop.first %} hidden{% endif %}>
+        {% if slide.image is defined %}
+          {{ slide.image }}
+          <div class="cba-slider__scrim" aria-hidden="true"></div>
+        {% endif %}
+        <div class="container cba-slider__inner">
+          <div class="cba-slider__copy">
+            {% if hero %}
+              <h1>{{ slide.title }}</h1>
+            {% else %}
+              <h3 class="h2 text-white">{{ slide.title }}</h3>
+            {% endif %}
+            <div class="cba-slider__body">{{ slide.body }}</div>
+            {{ slide.link|default('') }}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if not hero and slides|length > 1 %}
+    <div class="container cba-slider__controls" data-cba-slider-controls hidden>
+      <div class="cba-slider__dots">
+        {% for slide in slides %}
+          <button type="button" data-cba-slide-to="{{ loop.index0 }}" aria-label="{{ 'Show slide @number: @title'|t({'@number': loop.index, '@title': slide.title}) }}"{% if loop.first %} aria-current="true"{% endif %}><span aria-hidden="true"></span></button>
+        {% endfor %}
+      </div>
+      <button type="button" class="cba-slider__pause" data-cba-slide-pause>{{ 'Play slides'|t }}</button>
+      <span class="visually-hidden" role="status" data-cba-slide-status></span>
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,19 @@
+<div{{ attributes.addClass('cba-resource-search', dom_id ? 'js-view-dom-id-' ~ dom_id) }}>
+  {{ title_prefix }}
+  {{ title }}
+  {{ title_suffix }}
+  <div class="cba-resource-search__layout">
+    <aside class="cba-resource-search__sidebar" aria-label="{{ 'Search and filters'|t }}">
+      {{ exposed }}
+    </aside>
+    <section class="cba-resource-search__results" aria-label="{{ 'Search results'|t }}">
+      {% if header %}<div class="view-header" role="status" aria-live="polite">{{ header }}</div>{% endif %}
+      {{ attachment_before }}
+      {% if rows %}<div class="view-content">{{ rows }}</div>{% elseif empty %}<div class="view-empty">{{ empty }}</div>{% endif %}
+      {{ pager }}
+      {{ attachment_after }}
+      {% if footer %}<div class="view-footer">{{ footer }}</div>{% endif %}
+      {{ feed_icons }}
+    </section>
+  </div>
+</div>

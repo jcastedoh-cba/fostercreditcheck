@@ -1,0 +1,10 @@
+uuid: e85f15fc-7db1-4b00-9a45-dc54b4a7b3d7
+langcode: en
+status: true
+dependencies: {  }
+id: timeline
+label: Timeline
+icon_uuid: null
+icon_default: null
+description: 'Displays reusable Items as an ordered vertical timeline.'
+behavior_plugins: {  }

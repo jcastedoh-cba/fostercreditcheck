@@ -1,0 +1,10 @@
+uuid: d3449e3d-dc0d-46ca-b82a-8ce962ca1830
+langcode: en
+status: true
+dependencies: {  }
+id: card_grid
+label: 'Card Grid'
+icon_uuid: null
+icon_default: null
+description: 'Displays reusable items in a card layout.'
+behavior_plugins: {  }

@@ -1,0 +1,10 @@
+uuid: 774642ab-e6cc-47bb-9f25-963d25c5f9f4
+langcode: en
+status: true
+dependencies: {  }
+id: tabs
+label: Tabs
+icon_uuid: null
+icon_default: null
+description: 'Displays each Item in its own tab.'
+behavior_plugins: {  }

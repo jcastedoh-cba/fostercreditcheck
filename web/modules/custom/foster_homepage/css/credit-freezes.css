@@ -1,0 +1,12 @@
+.foster-credit-freezes .foster-columns .cba-item__heading {
+  text-align: center;
+}
+
+.foster-credit-freezes__bureaus {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.foster-credit-freezes__bureaus .cba-component-button {
+  justify-content: center;
+}

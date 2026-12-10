@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * CBA course product page.
+ */
+#}
+<article{{ attributes.addClass('cba-commerce-product') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {% set has_image = not product_entity.field_product_image.isEmpty() %}
+  <div class="cba-commerce-product__hero{{ not has_image ? ' cba-commerce-product__hero--without-image' : '' }}">
+    {% if has_image %}
+    <div class="cba-commerce-product__image">
+      {{ product.field_product_image }}
+    </div>
+    {% endif %}
+    <div class="cba-commerce-product__summary">
+      {% if product.field_product_categories %}
+        <div class="cba-commerce-product__eyebrow">{{ product.field_product_categories }}</div>
+      {% endif %}
+      <h1>{{ product_entity.label }}</h1>
+      {% if product.field_product_short_description %}
+        <div class="cba-commerce-product__short-description">
+          {{ product.field_product_short_description }}
+        </div>
+      {% endif %}
+      {% if cba_product_price is not empty %}
+        <div class="cba-commerce-product__price">${{ cba_product_price }}</div>
+      {% endif %}
+      <div class="cba-commerce-product__purchase">
+        {{ product.variations }}
+      </div>
+    </div>
+  </div>
+
+  {{ cba_page_navigation }}
+
+  {% if not product_entity.body.isEmpty() %}
+  <section class="cba-commerce-product__description" aria-labelledby="cba-product-description-title">
+    <h2 id="cba-product-description-title">{{ 'Description'|t }}</h2>
+    {{ product.body }}
+  </section>
+  {% endif %}
+
+  {{ cba_related_cache }}
+  {% if cba_related_products %}
+    <section class="cba-commerce-product__related" aria-labelledby="cba-related-products-title">
+      <h2 id="cba-related-products-title">{{ 'Related products'|t }}</h2>
+      <div class="cba-commerce-product__related-grid">
+        {% for related in cba_related_products %}
+          <article class="cba-commerce-product__related-card">
+            <a class="cba-commerce-product__related-image" href="{{ related.url }}" aria-label="{{ related.title }}">
+              {{ related.image }}
+            </a>
+            <h3><a href="{{ related.url }}">{{ related.title }}</a></h3>
+            {% if related.price is not empty %}
+              <div class="cba-commerce-product__related-price">${{ related.price }}</div>
+            {% endif %}
+            <div class="cba-commerce-product__related-purchase">
+              {{ related.purchase }}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</article>

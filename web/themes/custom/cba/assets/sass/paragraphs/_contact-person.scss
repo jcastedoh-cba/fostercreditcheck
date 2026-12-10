@@ -1,0 +1,19 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--contact-person {
+    border-left: 3px solid $cba-blue-bright;
+    margin-block: 0.75rem;
+    padding: 0.15rem 0 0.15rem 1rem;
+
+    .cba-contact-person__name {
+      color: $cba-blue-dark;
+      font-weight: 700;
+    }
+    .cba-contact-person__title {
+      color: $cba-muted;
+      font-size: 0.95rem;
+    }
+  }
+}

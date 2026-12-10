@@ -1,0 +1,19 @@
+uuid: 67b31a08-9791-49d1-ae47-0d2469b1e7bf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.slideshow
+id: paragraph.slideshow.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: slideshow
+label: 'Slideshow heading'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

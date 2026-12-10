@@ -1,0 +1,6 @@
+{# CBA-specific profile detail; the shared dashboard markup lives in the content module. #}
+{% extends '@cba_training_content/account/cba-account-dashboard.html.twig' %}
+
+{% block profile_extra_details %}
+  <div><dt>{{ 'Last sign-in'|t }}</dt><dd>{{ profile.last_login ? profile.last_login|format_date('medium') : 'Not available'|t }}</dd></div>
+{% endblock %}

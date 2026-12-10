@@ -1,0 +1,11 @@
+uuid: 4df7a5dc-0de0-4d3b-bcfb-38d13dbe1142
+langcode: en
+status: true
+dependencies:
+  module:
+    - config_split
+id: config_split.token
+label: Token
+description: null
+targetEntityType: config_split
+cache: true

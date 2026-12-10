@@ -1,0 +1,1165 @@
+/* Generated from CBA assets/sass/cba-profile.scss. Edit Sass; run npm run build. */
+.path-account .cba-main,
+.path-account-profile .cba-main,
+.path-account-addresses .cba-main,
+.path-account-notifications .cba-main,
+.path-account-password .cba-main,
+.path-account-courses .cba-main,
+.path-account-certificates .cba-main,
+.cba-main.cba-page--account-orders,
+.cba-main.cba-page--account-invoice {
+  background: #f5f7fa;
+}
+
+.path-account .cba-main__inner,
+.path-account-profile .cba-main__inner,
+.path-account-addresses .cba-main__inner,
+.path-account-notifications .cba-main__inner,
+.path-account-password .cba-main__inner,
+.path-account-courses .cba-main__inner,
+.path-account-certificates .cba-main__inner,
+.cba-main.cba-page--account-orders .cba-main__inner,
+.cba-main.cba-page--account-invoice .cba-main__inner {
+  margin: 0 auto;
+  max-width: var(--cba-container);
+  padding: 1.5rem var(--cba-page-gutter) clamp(2rem, 5vw, 4rem);
+  width: 100%;
+}
+
+.cba-account {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 260px minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: none;
+  width: 100%;
+}
+
+.cba-account__sidebar {
+  align-self: start;
+  background: #ffffff;
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(18, 51, 95, 0.06);
+  overflow: hidden;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.cba-account__user-card {
+  align-items: center;
+  border-bottom: 1px solid #e4e9ef;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 58px minmax(0, 1fr);
+  padding: 1.25rem;
+}
+
+.cba-account__user-card strong,
+.cba-account__user-card small,
+.cba-account__hello {
+  display: block;
+}
+
+.cba-account__user-card strong {
+  color: #111;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.cba-account__user-card small,
+.cba-account__hello {
+  color: #647487;
+  font-size: 0.78rem;
+}
+
+.cba-account__avatar {
+  border: 3px solid #eef3f7;
+  border-radius: 50%;
+  height: 58px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 58px;
+}
+
+.cba-account__avatar--initials {
+  align-items: center;
+  background: #12335f;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: center;
+}
+
+.cba-account__nav ul,
+.cba-account__nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0.55rem 0;
+}
+
+.cba-account__nav ul,
+.cba-account__nav ol,
+.cba-account__nav li {
+  list-style-type: none !important;
+}
+
+.cba-account__nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.cba-account__nav a {
+  align-items: center;
+  border-left: 4px solid transparent;
+  color: #33475b;
+  display: grid;
+  font-size: 0.94rem;
+  gap: 0.75rem;
+  grid-template-columns: 1.2rem minmax(0, 1fr);
+  padding: 0.8rem 1.1rem;
+  text-decoration: none;
+}
+
+.cba-account__nav a:focus,
+.cba-account__nav a:hover {
+  background: #f3f7fb;
+  color: #07508a;
+}
+
+.cba-site-wrapper .cba-account__nav a:hover > span,
+.cba-site-wrapper .cba-account__nav a:focus-visible > span {
+  text-decoration: underline !important;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+.cba-account__nav a:focus-visible {
+  outline: 2px solid #1174c6;
+  outline-offset: -3px;
+}
+
+.cba-account__nav a.is-active {
+  background: #edf5fb;
+  border-left-color: #1174c6;
+  color: #07508a;
+  font-weight: 700;
+}
+
+.cba-account__nav i {
+  text-align: center;
+}
+
+.cba-account__main {
+  min-width: 0;
+}
+
+.cba-account__page-header {
+  align-items: flex-start;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.cba-account__page-header h1 {
+  color: #111;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.2;
+  margin: 0.15rem 0 0.55rem;
+  text-transform: none;
+}
+
+.cba-account__page-header p {
+  color: #536579;
+  margin: 0;
+  max-width: 760px;
+}
+
+.cba-account__eyebrow {
+  color: #07508a;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cba-account__primary-link,
+.cba-account .button--primary,
+.cba-account input[type=submit].button--primary {
+  align-items: center;
+  background: #12335f;
+  border: 1px solid #12335f;
+  border-radius: 999px;
+  color: #ffffff !important;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.55rem;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.15rem;
+  text-decoration: none !important;
+}
+
+.cba-account__certificate-actions {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 180px;
+}
+
+.cba-account__certificate-actions > a {
+  width: 100%;
+}
+
+.cba-account__primary-link:focus,
+.cba-account__primary-link:hover,
+.cba-account .button--primary:focus,
+.cba-account .button--primary:hover {
+  background: #07508a;
+  border-color: #07508a;
+}
+
+.cba-account__primary-link,
+.cba-account .button--primary {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cba-account__profile-card,
+.cba-account__quick-actions,
+.cba-account__course-card,
+.cba-account__certificate-card,
+.cba-account__empty-state,
+.cba-account__main > .form-item,
+.cba-account__main > .form-wrapper:not(.form-actions),
+.cba-account__main > details,
+.cba-account__main > .cba-account__form-grid,
+.cba-account__main > .cba-account__identity-grid,
+.cba-account__main > .cba-account__address-grid {
+  background: #ffffff;
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(18, 51, 95, 0.05);
+}
+
+.cba-account__profile-card,
+.cba-account__quick-actions,
+.cba-account__empty-state {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.cba-account__section-heading {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.cba-account__section-heading h2 {
+  color: #111;
+  font-size: 1.4rem;
+  margin: 0;
+  text-transform: none;
+}
+
+.cba-account__role {
+  background: #eaf3fa;
+  border: 1px solid #cfe1ef;
+  border-radius: 999px;
+  color: #07508a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.4rem 0.75rem;
+}
+
+.cba-account__profile-details {
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.cba-account__profile-details div {
+  border-top: 1px solid #e5ebf1;
+  padding-top: 0.8rem;
+}
+
+.cba-account__profile-details dt {
+  color: #647487;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.cba-account__profile-details dd {
+  color: #111;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cba-account__summary-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.25rem 0;
+}
+
+.cba-account__summary-card {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 48px minmax(0, 1fr);
+  padding: 1.2rem;
+}
+
+.cba-account__summary-card > a {
+  color: #07508a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  grid-column: 1/-1;
+  text-decoration: none;
+}
+
+.cba-account__summary-icon {
+  align-items: center;
+  background: #edf5fb;
+  border-radius: 12px;
+  color: #07508a;
+  display: inline-flex;
+  font-size: 1.25rem;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.cba-account__summary-card > div > span,
+.cba-account__summary-card > div > strong {
+  display: block;
+}
+
+.cba-account__summary-card > div > span {
+  color: #647487;
+  font-size: 0.8rem;
+}
+
+.cba-account__summary-card > div > strong {
+  color: #111;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.cba-account__action-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cba-account__action-grid a {
+  align-items: center;
+  border: 1px solid #dfe6ee;
+  border-radius: 10px;
+  color: #33475b;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 40px minmax(0, 1fr);
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.cba-account__action-grid a:focus,
+.cba-account__action-grid a:hover {
+  border-color: #1174c6;
+  box-shadow: 0 4px 18px rgba(7, 80, 138, 0.1);
+}
+
+.cba-account__action-grid a:focus-visible {
+  outline: 2px solid #1174c6;
+  outline-offset: 3px;
+}
+
+.cba-account__action-grid i {
+  align-items: center;
+  background: #edf5fb;
+  border-radius: 9px;
+  color: #07508a;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  width: 40px;
+}
+
+.cba-account__action-grid strong,
+.cba-account__action-grid small {
+  display: block;
+}
+
+.cba-account__action-grid small {
+  color: #647487;
+  margin-top: 0.15rem;
+}
+
+.cba-account__identity-grid,
+.cba-account__form-grid,
+.cba-account__address-grid {
+  display: grid;
+  gap: 1.1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.25rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+}
+
+.cba-account__read-only {
+  background: #f6f8fa;
+  border: 1px solid #e0e6ed;
+  border-radius: 9px;
+  padding: 0.9rem 1rem;
+}
+
+.cba-account__read-only span,
+.cba-account__read-only strong,
+.cba-account__read-only small {
+  display: block;
+}
+
+.cba-account__read-only span {
+  color: #647487;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.cba-account__read-only strong {
+  color: #111;
+  margin: 0.2rem 0;
+}
+
+.cba-account__read-only small {
+  color: #6d7d8e;
+}
+
+.cba-account__field-full {
+  grid-column: 1/-1;
+}
+
+.cba-account .form-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.cba-account label,
+.cba-account legend {
+  color: #1a2b3d;
+  font-weight: 700;
+}
+
+.cba-account input[type=text],
+.cba-account input[type=email],
+.cba-account input[type=tel],
+.cba-account input[type=password],
+.cba-account textarea,
+.cba-account select {
+  border: 1px solid #cbd6e1;
+  border-radius: 7px;
+  box-shadow: none;
+  max-width: 100%;
+  min-height: 44px;
+  width: 100%;
+}
+
+.cba-account input:focus,
+.cba-account textarea:focus,
+.cba-account select:focus {
+  border-color: #1174c6;
+  box-shadow: 0 0 0 3px rgba(17, 116, 198, 0.12);
+}
+
+.cba-account-profile-form .cba-account__form-grid > div:has(> .form-type-managed-file) {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+
+.cba-account-profile-form .form-managed-file {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+.cba-account-profile-form .form-managed-file > input[type=file] {
+  flex: 1 1 18rem;
+  min-width: 0;
+  width: auto;
+}
+
+.cba-account-profile-form .form-managed-file > input[type=submit] {
+  flex: 0 0 auto;
+  margin: 0;
+  width: auto;
+}
+
+.cba-account-profile-form .form-managed-file > .ajax-progress {
+  flex-basis: 100%;
+}
+
+.cba-account__address-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cba-account__organization-field {
+  background: #f6f8fa;
+  border: 1px solid #dfe6ee;
+  border-radius: 9px;
+  padding: 1rem;
+}
+
+.cba-account__organization-field .description {
+  color: #5d6d7e;
+  line-height: 1.5;
+  margin-top: 0.5rem;
+}
+
+.cba-account__address-grid details {
+  border: 1px solid #dfe6ee;
+  border-radius: 9px;
+  padding: 0.5rem 1rem 1rem;
+}
+
+.cba-account__address-grid summary {
+  color: #12335f;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.75rem 0;
+}
+
+.cba-account__address {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.cba-account__address .address-container-inline {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cba-account__address .address-container-inline > .form-item {
+  margin: 0;
+  width: auto;
+}
+
+.cba-account__notification-list .fieldset-wrapper > .checkbox,
+.cba-account__notification-list .form-checkboxes {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cba-account__notification-list {
+  padding: 0.9rem 1rem 1.1rem;
+}
+
+.cba-account__notification-list legend {
+  margin: 0 0 0.8rem;
+  padding: 0 0.35rem;
+}
+
+.cba-account__main > .form-actions {
+  margin-top: 1.25rem;
+}
+
+.cba-account__notification-list .fieldset-wrapper > .checkbox > .js-form-type-checkbox,
+.cba-account__notification-list .fieldset-wrapper > .checkbox > .form-type-checkbox,
+.cba-account__notification-list .form-checkboxes > .js-form-type-checkbox,
+.cba-account__notification-list .form-checkboxes > .form-type-checkbox {
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e0e6ed;
+  border-radius: 8px;
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem;
+}
+
+.cba-account__notification-list .js-form-type-checkbox input,
+.cba-account__notification-list .form-type-checkbox input {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.cba-account__notification-list .js-form-type-checkbox label,
+.cba-account__notification-list .form-type-checkbox label {
+  cursor: pointer;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cba-account__alert {
+  align-items: flex-start;
+  background: #fff7df;
+  border: 1px solid #f1d47c;
+  border-radius: 10px;
+  color: #5d4700;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+}
+
+.cba-account__alert p {
+  margin: 0.25rem 0 0;
+}
+
+.cba-account__empty-state {
+  text-align: center;
+}
+
+.cba-account__empty-state > i {
+  color: #9aafc2;
+  font-size: 3rem;
+}
+
+.cba-account__empty-state h2 {
+  color: #111;
+  font-size: 1.4rem;
+  margin: 1rem 0 0.45rem;
+  text-transform: none;
+}
+
+.cba-account__course-list,
+.cba-account__certificate-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.cba-account__course-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.cba-account__course-filter {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #c8d5e2;
+  border-radius: 999px;
+  color: #12335f;
+  display: inline-flex;
+  font-weight: 700;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.5rem 0.9rem;
+  text-decoration: none;
+}
+
+.cba-account__course-filter span {
+  align-items: center;
+  background: #edf3f8;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.78rem;
+  justify-content: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0 0.4rem;
+}
+
+.cba-account__course-filter:focus,
+.cba-account__course-filter:hover,
+.cba-account__course-filter.is-active {
+  background: #12335f;
+  border-color: #12335f;
+  color: #ffffff;
+}
+
+.cba-account__course-filter:focus span,
+.cba-account__course-filter:hover span,
+.cba-account__course-filter.is-active span {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cba-account__course-card,
+.cba-account__certificate-card {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.cba-account__certificate-card {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+}
+
+.cba-account__course-card h2,
+.cba-account__certificate-card h2 {
+  color: #111;
+  font-size: 1.15rem;
+  margin: 0.3rem 0;
+  text-transform: none;
+}
+
+.cba-account__certificate-icon {
+  align-items: center;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  min-height: 72px;
+}
+
+.cba-account__certificate-icon i {
+  color: #d89b12;
+  font-size: 2.5rem;
+}
+
+.cba-account__certificate-details {
+  align-self: center;
+  min-width: 0;
+}
+
+.cba-account__certificate-details p:last-child {
+  margin-bottom: 0;
+}
+
+.cba-account__certificate-dialog {
+  background: #ffffff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(9, 47, 87, 0.3);
+  height: min(88vh, 900px);
+  max-width: 1100px;
+  padding: 0;
+  width: min(92vw, 1100px);
+}
+
+.cba-account__certificate-dialog::backdrop {
+  background: rgba(9, 28, 48, 0.72);
+}
+
+.cba-account__certificate-dialog-header {
+  align-items: center;
+  border-bottom: 1px solid #dfe6ee;
+  display: flex;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 0.75rem 1rem 0.75rem 1.5rem;
+}
+
+.cba-account__certificate-dialog-header h2 {
+  color: #12335f;
+  font-size: 1.25rem;
+  margin: 0;
+  text-transform: none;
+}
+
+.cba-account__certificate-dialog-header button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  color: #12335f;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.25rem;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.cba-account__certificate-dialog-header button:focus,
+.cba-account__certificate-dialog-header button:hover {
+  background: #edf3f8;
+}
+
+.cba-account__certificate-dialog iframe {
+  border: 0;
+  display: block;
+  height: calc(100% - 64px);
+  width: 100%;
+}
+
+.cba-certificate-verification {
+  max-width: 760px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border: 1px solid #d6e0e9;
+  border-top: 5px solid #07599b;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(9, 47, 87, 0.1);
+}
+
+.cba-certificate-verification__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0 2rem;
+  border: 1px solid #d6e0e9;
+  border-radius: 4px;
+}
+
+.cba-certificate-verification dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 2rem 0;
+}
+
+.cba-certificate-verification dt {
+  color: #51677c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cba-certificate-verification dd {
+  margin: 0.25rem 0 0;
+  color: #092f57;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.cba-account-orders,
+.cba-account-order__invoice {
+  background: #ffffff;
+  border: 1px solid #dfe6ee;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(18, 51, 95, 0.05);
+}
+
+.cba-account-orders {
+  overflow-x: auto;
+}
+
+.cba-account-orders__table,
+.cba-account-order__items table {
+  margin: 0;
+  width: 100%;
+}
+
+.cba-main .cba-account-orders > .table-responsive,
+.cba-main .cba-account-orders__table {
+  margin-bottom: 0;
+}
+
+.cba-account-orders__table th,
+.cba-account-order__items th {
+  background: #12335f;
+  border-color: #29486f;
+  color: #ffffff;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cba-account-orders__table td,
+.cba-account-order__items td {
+  background: #ffffff;
+  color: #1a2b3d;
+  vertical-align: middle;
+}
+
+.cba-account-orders__action {
+  text-align: right;
+}
+
+.cba-account-orders__action .cba-account__primary-link {
+  font-size: 0.82rem;
+  min-height: 38px;
+  padding: 0.5rem 0.85rem;
+}
+
+.cba-account__status {
+  background: #edf5fb;
+  border: 1px solid #cfe1ef;
+  border-radius: 999px;
+  color: #07508a;
+  display: inline-flex;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.3rem 0.65rem;
+}
+
+.cba-account__status--complete {
+  background: #eaf7ed;
+  border-color: #b9dfc1;
+  color: #256437;
+}
+
+.cba-account__status--active {
+  background: #eaf7ed;
+  border-color: #b9dfc1;
+  color: #256437;
+}
+
+.cba-account__status--expired {
+  background: #fff0ee;
+  border-color: #efb9b1;
+  color: #a33b2f;
+}
+
+.cba-account__certificate-issued {
+  margin-bottom: 0.45rem;
+}
+
+.cba-account__certificate-expiry {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: inline-flex;
+  font-size: 0.94rem;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 0.65rem;
+}
+
+.cba-account__certificate-expiry strong {
+  font-weight: 800;
+}
+
+.cba-account__certificate-expiry--active {
+  background: #f1f8f2;
+  border-color: #c5e2ca;
+  color: #256437;
+}
+
+.cba-account__certificate-expiry--expired {
+  background: #fff0ee;
+  border-color: #efb9b1;
+  color: #a33b2f;
+}
+
+.cba-account-order__invoice {
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.cba-account-order__invoice-header {
+  align-items: flex-start;
+  border-bottom: 2px solid #07508a;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  padding-bottom: 1.4rem;
+}
+
+.cba-account-order__invoice-header > div span,
+.cba-account-order__invoice-header > div strong {
+  display: block;
+}
+
+.cba-account-order__invoice-header > div span {
+  color: #647487;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cba-account-order__invoice-header > div strong {
+  color: #12335f;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin-top: 0.25rem;
+}
+
+.cba-account-order__invoice-header dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.cba-account-order__invoice-header dl div {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto minmax(8rem, 1fr);
+}
+
+.cba-account-order__invoice-header dt {
+  color: #647487;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cba-account-order__invoice-header dd {
+  color: #111;
+  margin: 0;
+  text-align: right;
+}
+
+.cba-account-order__customer {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 1.5rem 0;
+}
+
+.cba-account-order__customer section {
+  background: #f7f9fb;
+  border: 1px solid #e2e8ef;
+  border-radius: 9px;
+  padding: 1rem;
+}
+
+.cba-account-order__customer h2 {
+  color: #12335f;
+  font-size: 1rem;
+  margin: 0 0 0.65rem;
+  text-transform: none;
+}
+
+.cba-account-order__customer p:last-child,
+.cba-account-order__customer .field:last-child {
+  margin-bottom: 0;
+}
+
+.cba-account-order__totals {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1.25rem 0 0 auto;
+  max-width: 320px;
+}
+
+.cba-account-order__totals > div {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.cba-account-order__total {
+  border-top: 2px solid #12335f;
+  color: #12335f;
+  font-size: 1.1rem;
+  margin-top: 0.35rem;
+  padding-top: 0.65rem;
+}
+
+.cba-account-order__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 920px) {
+  .cba-account {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cba-account__sidebar {
+    position: static;
+  }
+  .cba-account__nav ul {
+    display: grid;
+    gap: 0.35rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0.5rem;
+  }
+  .cba-account__nav a {
+    border-bottom: 3px solid transparent;
+    border-left: 0;
+    min-width: 0;
+    padding: 0.75rem 0.65rem;
+  }
+  .cba-account__nav a.is-active {
+    border-bottom-color: #1174c6;
+  }
+  .cba-account__summary-grid,
+  .cba-account__action-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .cba-account__page-header,
+  .cba-account__section-heading,
+  .cba-account__course-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .cba-account__certificate-card {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+  .cba-account__certificate-card > .cba-account__certificate-actions {
+    grid-column: 1/-1;
+    min-width: 0;
+    width: 100%;
+  }
+  .cba-account__certificate-icon {
+    min-height: 56px;
+  }
+  .cba-account__profile-details,
+  .cba-account__identity-grid,
+  .cba-account__form-grid,
+  .cba-account__notification-list .fieldset-wrapper > .checkbox,
+  .cba-account__notification-list .form-checkboxes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cba-account__field-full {
+    grid-column: auto;
+  }
+  .cba-account__address .address-container-inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cba-account-order__invoice-header {
+    flex-direction: column;
+  }
+  .cba-account-order__invoice-header dl,
+  .cba-account-order__customer {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+  .cba-account-order__invoice-header dd {
+    text-align: left;
+  }
+}
+@media print {
+  .cba-main.cba-page--account-invoice {
+    background: #ffffff;
+    padding: 0;
+  }
+  .cba-page--account-invoice .cba-account {
+    display: block;
+    max-width: none;
+  }
+  .cba-page--account-invoice .cba-account__sidebar,
+  .cba-page--account-invoice .cba-account__page-header,
+  .cba-page--account-invoice .cba-account-order__actions {
+    display: none !important;
+  }
+  .cba-page--account-invoice .cba-account-order__invoice {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .cba-account-order__invoice-header,
+  .cba-account-order__customer,
+  .cba-account-order__items,
+  .cba-account-order__totals {
+    -moz-column-break-inside: avoid;
+         break-inside: avoid;
+  }
+}
+.cba-account__identity-grid .cba-account__read-only strong {
+  overflow-wrap: anywhere;
+}
+
+.cba-account__identity-grid .cba-account__read-only small {
+  display: block;
+  margin-top: 0.35rem;
+}

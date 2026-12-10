@@ -1,0 +1,53 @@
+{{ attach_library('cba/lms') }}
+
+<section{{ attributes.addClass('cba-categorization') }} data-cba-categorization>
+  <p class="cba-categorization__prompt">{{ paragraph.field_categorization_prompt.value }}</p>
+
+  <div class="cba-categorization__bank" data-cba-categorization-bank>
+    <h3 class="cba-categorization__heading">{{ 'Items to categorize'|t }}</h3>
+    <div class="cba-categorization__items" data-cba-categorization-items role="list">
+      {% for category_item in paragraph.field_categorization_categories %}
+        {% set category = category_item.entity %}
+        {% if category %}
+          {% for item_reference in category.field_category_items %}
+            {% set item = item_reference.entity %}
+            {% if item %}
+              <button
+                class="cba-categorization__item"
+                type="button"
+                draggable="true"
+                data-cba-categorization-item
+                data-cba-correct-category="{{ category.id() }}"
+                role="listitem">
+                {{ item.field_item_text.value }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="cba-categorization__categories" data-cba-categorization-categories>
+    {% for category_reference in paragraph.field_categorization_categories %}
+      {% set category = category_reference.entity %}
+      {% if category %}
+        <div
+          class="cba-categorization__category"
+          data-cba-categorization-zone="{{ category.id() }}"
+          role="group"
+          tabindex="0"
+          aria-label="{{ category.field_category_label.value }}">
+          <h3 class="cba-categorization__heading">{{ category.field_category_label.value }}</h3>
+          <div class="cba-categorization__dropzone" data-cba-categorization-dropzone role="list"></div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="cba-categorization__actions">
+    <button class="cba-quiz__submit" type="button" data-cba-categorization-check>{{ 'Check Answers'|t }}</button>
+    <button class="cba-categorization__reset" type="button" data-cba-categorization-reset>{{ 'Reset'|t }}</button>
+    <p class="cba-quiz__message" data-cba-categorization-message hidden aria-live="polite"></p>
+  </div>
+</section>

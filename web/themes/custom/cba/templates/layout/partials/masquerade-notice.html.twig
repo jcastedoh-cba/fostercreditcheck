@@ -1,0 +1,10 @@
+{# Shared impersonation notice. Inputs: switch-back URL and reviewed user label. #}
+{% if cba_masquerade_switch_back_url %}
+  <div class="cba-masquerade-bar" role="status">
+    <div class="cba-masquerade-bar__inner">
+      <span>{{ 'You are reviewing the site as @name.'|t({'@name': cba_masquerade_user_label}) }}</span>
+      <a href="{{ cba_masquerade_switch_back_url }}">{{ 'Switch back to administrator'|t }}</a>
+    </div>
+  </div>
+{% endif %}
+

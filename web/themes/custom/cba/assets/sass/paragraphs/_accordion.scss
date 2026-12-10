@@ -1,0 +1,88 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--accordion {
+    margin: 2rem auto;
+    max-width: 60rem;
+
+    .cba-accordion__item {
+      background: $cba-white;
+      border: 1px solid $cba-border;
+      border-radius: $cba-radius;
+      margin-block: 0.75rem;
+      overflow: clip;
+    }
+
+    .cba-accordion__item > summary {
+      color: $cba-blue-dark;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: 700;
+      list-style-position: inside;
+      padding: 1rem 1.25rem;
+    }
+
+    .cba-accordion__panel {
+      border-top: 1px solid $cba-border;
+      padding: 1rem 1.25rem;
+    }
+    .cba-accordion__panel .cba-item__heading {
+      display: none;
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-paragraph--accordion .cba-accordion__item {
+    border-radius: 0;
+    margin-block: 0.5rem;
+    border-color: $cba-component-border;
+  }
+
+  .cba-paragraph--accordion .cba-accordion__item > summary {
+    position: relative;
+    list-style: none;
+    background: #edf3f7;
+    color: #073b65;
+    padding: 1rem 3.25rem 1rem 1.25rem;
+    font-size: 1.15rem;
+    min-height: 52px;
+  }
+
+  .cba-paragraph--accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .cba-paragraph--accordion summary::after {
+    content: "+";
+    position: absolute;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.75rem;
+    font-weight: 400;
+  }
+
+  .cba-paragraph--accordion details[open] > summary::after {
+    content: "−";
+  }
+
+  .cba-paragraph--accordion summary:hover {
+    background: #dfeaf1;
+  }
+
+  .cba-paragraph--accordion summary:focus-visible {
+    outline: 3px solid $cba-component-blue;
+    outline-offset: -3px;
+  }
+
+  .cba-paragraph--accordion .cba-accordion__panel {
+    padding: 1.5rem;
+  }
+
+  .cba-paragraph--accordion .cba-item {
+    padding: 0;
+  }
+}

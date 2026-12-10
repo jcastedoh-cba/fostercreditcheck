@@ -1,0 +1,13 @@
+{# Native, keyboard-accessible disclosure panels. #}
+<div{{ attributes.addClass('cba-paragraph', 'cba-paragraph--accordion') }}>
+  {% for item in paragraph.field_item %}
+    {% if item.entity %}
+      <details class="cba-accordion__item">
+        <summary>{{ item.entity.field_heading.value|default('Details'|t) }}</summary>
+        <div class="cba-accordion__panel">
+          {{ content.field_item[loop.index0] }}
+        </div>
+      </details>
+    {% endif %}
+  {% endfor %}
+</div>

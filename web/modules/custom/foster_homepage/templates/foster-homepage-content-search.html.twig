@@ -1,0 +1,26 @@
+<div class="cba-page-heading">
+  <h1>{{ heading }}</h1>
+</div>
+<div class="cba-resource-search">
+  <div class="cba-resource-search__layout">
+    <aside class="cba-resource-search__sidebar" aria-label="{{ 'Search options'|t }}">
+      {{ form }}
+    </aside>
+    <section class="cba-resource-search__results" aria-label="{{ 'Search results'|t }}">
+      {% if status %}
+        <div class="view-header" role="status">{{ status }}</div>
+      {% endif %}
+      {% if searched %}
+        {% set rows = results|render %}
+        {% if rows|trim %}
+          <div class="view-content">{{ rows }}</div>
+        {% else %}
+          <p class="view-empty">{{ 'Your search yielded no results.'|t }}</p>
+        {% endif %}
+      {% else %}
+        <p>{{ 'Enter keywords to search Foster Credit Check.'|t }}</p>
+      {% endif %}
+      {{ pager }}
+    </section>
+  </div>
+</div>

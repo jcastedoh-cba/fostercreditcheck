@@ -1,0 +1,28 @@
+@use "../abstracts/variables" as *;
+
+.cba-section,
+.paragraph:not(.cba-paragraph) {
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+
+.cba-section--soft,
+.paragraph--type--stats-group,
+.paragraph--type--newsletter-cta {
+  background: $cba-soft;
+}
+
+.cba-section__inner,
+.paragraph:not(.cba-paragraph) > .field,
+.paragraph__inner {
+  width: min(100% - 2rem, var(--cba-container));
+  margin-inline: auto;
+}
+
+.cba-section-heading,
+.paragraph--type--section-heading {
+  text-align: center;
+
+  h2 {
+    margin-bottom: 0.75rem;
+  }
+}

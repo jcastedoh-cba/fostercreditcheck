@@ -1,0 +1,7 @@
+{# Hero banner section with its content item. #}
+{% set background = paragraph.field_banner_background.value|default('blue') %}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--hero-banner', background == 'light' ? 'cba-hero-banner--light' : 'cba-hero-banner--blue') }}>
+  <div class="cba-hero-banner__inner">
+    {{ content.field_item }}
+  </div>
+</section>

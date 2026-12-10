@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Individual file, email, telephone, web, button, or embedded resource.
+ */
+#}
+{% if cba_resource.url %}
+  {% if cba_resource.display == 'embed' and cba_resource.extension == 'pdf' %}
+    <div{{ attributes.addClass('cba-resource-item', 'cba-resource-item--embed') }}>
+      <div class="cba-document-viewer">
+        <object
+          data="{{ cba_resource.url }}#view=FitH"
+          type="application/pdf"
+          aria-label="{{ cba_resource.title }}"
+        >
+          <p>
+            {{ 'Your browser cannot display this PDF inline.'|t }}
+            <a href="{{ cba_resource.url }}" target="_blank" rel="noopener noreferrer">{{ 'Open the document'|t }}</a>.
+          </p>
+        </object>
+      </div>
+    </div>
+  {% elseif cba_resource.display == 'button' %}
+    <div{{ attributes.addClass('cba-resource-item', 'cba-resource-item--button') }}>
+      <a class="cba-post-button" href="{{ cba_resource.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="cba-resource-item__icon" aria-hidden="true">
+          <i class="{{ cba_resource.icon_class }}"></i>
+        </span>
+        <span class="cba-resource-item__title">{{ cba_resource.title }}</span>
+      </a>
+    </div>
+  {% else %}
+    <div{{ attributes.addClass('cba-resource-item', 'cba-resource-item--text-link', cba_resource.is_file ? 'cba-resource-item--file' : 'cba-resource-item--link') }}>
+      <span class="cba-resource-item__icon" aria-hidden="true">
+        <i class="{{ cba_resource.icon_class }}"></i>
+      </span>
+      <a href="{{ cba_resource.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="cba-resource-item__title">{{ cba_resource.title }}</span>
+        {% if cba_resource.extension %}
+          <span class="visually-hidden">({{ cba_resource.extension|upper }})</span>
+        {% endif %}
+      </a>
+    </div>
+  {% endif %}
+{% endif %}

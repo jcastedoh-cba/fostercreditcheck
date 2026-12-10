@@ -1,0 +1,166 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-main nav[aria-label="pagination-heading"] {
+    margin: 2rem auto 3rem;
+    width: 100%;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] > h4 {
+    margin: 0;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] ul.pagination,
+  .cba-main ul.pager__items {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] .page-item,
+  .cba-main ul.pager__items > li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] .page-link,
+  .cba-main ul.pager__items a,
+  .cba-main ul.pager__items span {
+    align-items: center;
+    background: $cba-white;
+    border: 1px solid $cba-border;
+    border-radius: 3px;
+    color: $cba-blue;
+    display: inline-flex;
+    justify-content: center;
+    line-height: 1.2;
+    min-height: 2.35rem;
+    min-width: 2.35rem;
+    padding: 0.45rem 0.7rem;
+    text-decoration: none;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] .page-link:hover,
+  .cba-main nav[aria-label="pagination-heading"] .page-link:focus,
+  .cba-main ul.pager__items a:hover,
+  .cba-main ul.pager__items a:focus {
+    background: #edf3f9;
+    border-color: $cba-blue;
+    color: $cba-blue-dark;
+    text-decoration: none;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] .page-item.active .page-link,
+  .cba-main ul.pager__items .is-active a,
+  .cba-main ul.pager__items .is-active span {
+    background: $cba-blue;
+    border-color: $cba-blue;
+    color: $cba-white;
+  }
+
+  .cba-main nav[aria-label="pagination-heading"] .page-item.disabled .page-link,
+  .cba-main ul.pager__items .is-disabled a,
+  .cba-main ul.pager__items .is-disabled span {
+    background: $cba-soft;
+    color: $cba-muted;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 575px) {
+    .cba-main nav[aria-label="pagination-heading"] ul.pagination,
+    .cba-main ul.pager__items {
+      gap: 0.25rem;
+    }
+
+    .cba-main nav[aria-label="pagination-heading"] .page-link,
+    .cba-main ul.pager__items a,
+    .cba-main ul.pager__items span {
+      min-height: 2.15rem;
+      min-width: 2.15rem;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-main :is(.pager__items, .pagination) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cba-main :is(.pager__items, .pagination) > li {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .cba-main :is(.pager__items, .pagination) > li > a,
+  .cba-main :is(.pager__items, .pagination) > li > span:not(.visually-hidden) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #c9d7e2;
+    border-radius: 4px;
+    background: $cba-white;
+    color: $cba-blue;
+    line-height: 1.3;
+  }
+
+  .cba-main :is(.pager__items, .pagination) > li > a:hover {
+    background: #edf4f8;
+    border-color: $cba-blue;
+  }
+
+  .cba-main :is(.pager__items, .pagination) > li > a:focus-visible {
+    outline: 3px solid $cba-focus;
+    outline-offset: 2px;
+  }
+
+  .cba-main
+    :is(.pager__items, .pagination)
+    > li:is(.is-active, .active)
+    > :is(a, span),
+  .cba-main :is(.pager__items, .pagination) a[aria-current="page"] {
+    color: $cba-white;
+    background: $cba-blue;
+    border-color: $cba-blue;
+  }
+
+  .cba-main :is(.pager__items, .pagination) a > span {
+    display: inline;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    line-height: inherit;
+  }
+
+  .cba-main :is(.pager__items, .pagination) > li.pager__item--ellipsis {
+    padding: 0.5rem;
+    color: $cba-muted-ink;
+  }
+}

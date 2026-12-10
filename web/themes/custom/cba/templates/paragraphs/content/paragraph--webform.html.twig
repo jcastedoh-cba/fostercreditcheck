@@ -1,0 +1,7 @@
+{# Embedded Webform section. #}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--webform') }}>
+  <div class="cba-webform__inner">
+    {% if cba_webform_title %}<h2 class="cba-webform__title">{{ cba_webform_title }}</h2>{% endif %}
+    {{ content.field_webform }}
+  </div>
+</section>

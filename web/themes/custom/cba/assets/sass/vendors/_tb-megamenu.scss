@@ -1,0 +1,99 @@
+@use "../abstracts/variables" as *;
+
+.tb-megamenu,
+.tb-megamenu .nav-collapse,
+.tb-megamenu .navbar-inner,
+.tb-megamenu .nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  min-height: 0;
+  padding: 0;
+}
+
+.tb-megamenu .nav {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.tb-megamenu .nav > li {
+  display: flex;
+  float: none;
+  margin: 0;
+  position: relative;
+}
+
+.tb-megamenu .nav > li > a,
+.tb-megamenu .nav > li > span.tb-megamenu-no-link {
+  background: transparent;
+  border: 0;
+  color: $cba-blue-dark;
+  font-family: $cba-font-body;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 40px;
+  padding: 12px 17px;
+  text-shadow: none;
+  text-transform: uppercase;
+}
+
+.tb-megamenu .nav > .active > a,
+.tb-megamenu .nav > .active > a:hover,
+.tb-megamenu .nav > .active > a:focus,
+.tb-megamenu .nav > li > a:hover,
+.tb-megamenu .nav > li > a:focus,
+.tb-megamenu .nav > li.open > a {
+  background: transparent;
+  box-shadow: none;
+  color: $cba-gold;
+}
+
+.tb-megamenu .dropdown-menu,
+.tb-megamenu .mega-dropdown-menu,
+.tb-megamenu .mega-inner {
+  background: $cba-white;
+  border-color: $cba-border;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.tb-megamenu .dropdown-menu {
+  border: 1px solid $cba-border;
+  margin-top: 0;
+  min-width: 220px;
+  padding: 0;
+}
+
+.tb-megamenu .dropdown-menu li > a,
+.tb-megamenu .dropdown-menu li > span.tb-megamenu-no-link {
+  color: #1b1f23;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  min-height: 43px;
+  padding: 12px 15px;
+  text-transform: none;
+}
+
+.tb-megamenu .dropdown-menu li > a:hover,
+.tb-megamenu .dropdown-menu li > a:focus,
+.tb-megamenu .dropdown-menu .active > a {
+  background: #f3f3f3;
+  color: $cba-blue-dark;
+}
+
+@media (max-width: 991px) {
+  .tb-megamenu .nav {
+    flex-wrap: wrap;
+  }
+
+  .tb-megamenu .nav > li > a,
+  .tb-megamenu .nav > li > span.tb-megamenu-no-link {
+    font-size: 14px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}

@@ -1,0 +1,6 @@
+{% if left or right %}
+  <div class="foster-columns">
+    {% if left %}<div class="foster-columns__left">{{ left }}</div>{% endif %}
+    {% if right %}<div class="foster-columns__right">{{ right }}</div>{% endif %}
+  </div>
+{% endif %}

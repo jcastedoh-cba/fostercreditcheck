@@ -1,0 +1,61 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--contact-card {
+    background: $cba-white;
+    border: 1px solid $cba-border;
+    border-radius: $cba-radius;
+    box-shadow: $cba-shadow;
+    margin: 2.5rem auto;
+    max-width: 58rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    .cba-contact-card__heading {
+      color: $cba-blue-dark;
+      margin-top: 0;
+    }
+    .cba-contact-card__details {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 1.5rem;
+    }
+
+    .field--name-field-contact-people {
+      margin-top: 1.25rem;
+    }
+
+    @media (max-width: 650px) {
+      .cba-contact-card__details {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-contact-card__details {
+    border-top: 1px solid $cba-component-border;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .cba-contact-card__methods {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cba-paragraph--contact-card {
+    border: 1px solid $cba-component-border;
+    border-top: 4px solid $cba-component-blue;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: $cba-white;
+  }
+}

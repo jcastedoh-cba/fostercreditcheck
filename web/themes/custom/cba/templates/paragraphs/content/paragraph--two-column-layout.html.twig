@@ -1,0 +1,13 @@
+{# Introductory copy with two side-by-side content columns. #}
+<section{{ attributes.addClass('cba-paragraph', 'cba-paragraph--two-column-layout') }}>
+  {% if content.field_heading %}
+    <h2 class="cba-two-column__heading">{{ paragraph.field_heading.value }}</h2>
+  {% endif %}
+  {% if content.field_body %}
+    <div class="cba-two-column__intro">{{ content.field_body }}</div>
+  {% endif %}
+  <div class="cba-two-column__columns">
+    <div class="cba-two-column__column">{{ content.field_left_body }}</div>
+    <div class="cba-two-column__column">{{ content.field_right_body }}</div>
+  </div>
+</section>

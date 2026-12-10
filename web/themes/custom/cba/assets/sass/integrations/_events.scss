@@ -1,0 +1,607 @@
+@use "../global/buttons";
+@use "../abstracts/variables" as *;
+
+// Events layout, calendar and detail components.
+.cba-events,
+.cba-event-page {
+  padding-block: 2rem 3rem;
+  color: #17364b;
+  min-width: 0;
+}
+
+.cba-events h1,
+.cba-event-page h1 {
+  color: #00558a;
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.2;
+}
+
+.cba-events__intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cba-events__intro p {
+  margin: 0;
+}
+
+.cba-events__views {
+  display: flex;
+  border: 1px solid #b9c7d0;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cba-events__views a {
+  padding: 0.6rem 1.3rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: #00558a;
+  background: $cba-white;
+}
+
+.cba-events__views a[aria-current] {
+  background: #00558a;
+  color: $cba-white;
+}
+
+.cba-events__filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  background: #f5f7f8;
+  border: 1px solid #dce3e7;
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.cba-events__filter-panel {
+  margin-bottom: 1.75rem;
+}
+
+.cba-events__filter-panel > summary {
+  display: none;
+}
+
+.cba-events__filter-panel .cba-events__filters {
+  margin-bottom: 0;
+}
+
+.cba-events__filters label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.cba-events__filters input,
+.cba-events__filters select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 3rem;
+  background: $cba-white;
+  border: 1px solid #8194a2;
+  border-radius: 3px;
+  color: #17364b;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
+
+.cba-events__filter-actions {
+  display: flex;
+  align-items: end;
+  gap: 1.25rem;
+  grid-column: span 1;
+  flex-wrap: wrap;
+  padding-bottom: 0.1rem;
+}
+
+@include buttons.events-primary;
+
+.cba-events a:focus-visible,
+.cba-events button:focus-visible,
+.cba-event-details a:focus-visible {
+  outline: 3px solid #ffbd28;
+  outline-offset: 3px;
+}
+
+.cba-events input:focus-visible,
+.cba-events select:focus-visible {
+  outline: 2px solid #00558a;
+  outline-offset: 2px;
+}
+
+.cba-events__count {
+  font-size: 0.95rem;
+  color: #52697a;
+  margin-block: 1rem 1.5rem;
+}
+
+.cba-events__card {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid #dce3e7;
+  align-items: flex-start;
+}
+
+.cba-events__date-badge {
+  width: 4.8rem;
+  flex-shrink: 0;
+  text-align: center;
+  border: 1px solid #d2dfe6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cba-events__date-badge span {
+  display: block;
+  background: #00558a;
+  color: $cba-white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.3rem;
+}
+
+.cba-events__date-badge strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.4;
+  padding: 0.35rem;
+  color: #00558a;
+}
+
+.cba-events__card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cba-events__card h2 {
+  font-size: 1.4rem;
+  line-height: 1.35;
+  margin: 0.35rem 0 0.7rem;
+}
+
+.cba-events__card h2 a,
+.cba-events__month-grid a,
+.cba-events__agenda a {
+  color: #00558a;
+}
+
+.cba-events__card p {
+  margin: 0 0 0.85rem;
+  line-height: 1.6;
+}
+
+.cba-events__categories {
+  color: #52697a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cba-events__when {
+  color: #375467;
+  font-size: 0.95rem;
+}
+
+.cba-events__thumbnail {
+  width: 15rem;
+  flex-shrink: 0;
+}
+
+.cba-events__thumbnail img {
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cba-events__details-link {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.cba-events__calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  background: #00558a;
+  color: $cba-white;
+  border-radius: 4px 4px 0 0;
+}
+
+.cba-events__calendar-header span {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.cba-events__calendar-header h2 {
+  color: $cba-white;
+  margin: 0.3rem 0 0;
+  font-size: 1.8rem;
+}
+
+.cba-events__calendar-header nav {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cba-events__calendar-header a {
+  color: $cba-white;
+  border: 1px solid #b6d2e4;
+  border-radius: 3px;
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.cba-events__calendar-header a:hover {
+  background: $cba-white;
+  color: #00558a;
+}
+
+.cba-events__month-grid table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9rem;
+}
+
+.cba-events__month-grid th {
+  padding: 0.8rem 0.4rem;
+  background: #edf3f6;
+  color: #17364b;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid #d4dfe5;
+}
+
+.cba-events__month-grid td {
+  height: 8rem;
+  vertical-align: top;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d4dfe5;
+  background: $cba-white;
+  overflow-wrap: anywhere;
+}
+
+.cba-events__day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 1.7rem;
+  font-weight: 700;
+  color: #375467;
+}
+
+.cba-events__month-grid .cba-events__outside {
+  background: #f7f8f9;
+  color: #71818a;
+}
+
+.cba-events__outside .cba-events__day-number {
+  color: #71818a;
+}
+
+.cba-events__today .cba-events__day-number {
+  background: #00558a;
+  color: $cba-white;
+  border-radius: 50%;
+}
+
+.cba-events__month-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.cba-events__month-grid li {
+  padding: 0.6rem 0.5rem;
+  background: #edf4f8;
+  border-left: 3px solid #8db33a;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
+}
+
+.cba-events__month-grid li span,
+.cba-events__month-grid li small {
+  display: block;
+  color: #476171;
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.cba-events__month-grid li a {
+  display: block;
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+
+.cba-events__month-grid li small {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+.cba-events__agenda {
+  display: none;
+}
+
+.cba-events__empty {
+  padding: 2rem;
+  background: #f5f7f8;
+  border-left: 4px solid #8db33a;
+}
+
+.cba-events__empty h2,
+.cba-events__empty h3 {
+  font-size: 1.3rem;
+}
+
+.cba-event-details__back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.cba-event-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.cba-event-details__facts {
+  padding: 1.5rem;
+  background: #f5f7f8;
+  border-top: 4px solid #8db33a;
+  align-self: start;
+}
+
+.cba-event-details__facts h2 {
+  font-size: 1.5rem;
+  color: #00558a;
+  margin: 0 0 1rem;
+}
+
+.cba-event-details__facts dt {
+  font-weight: 700;
+  margin-top: 1.2rem;
+}
+
+.cba-event-details__facts dd {
+  margin: 0.3rem 0 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.cba-event-details__facts dl {
+  margin: 0 0 1.5rem;
+}
+
+.cba-event-details__image {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 30rem;
+  object-fit: contain;
+  margin-bottom: 1.5rem;
+}
+
+.cba-event-details__address {
+  white-space: pre-line;
+}
+
+.cba-event-details__description {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.cba-event-details__description img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cba-event-details__description table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cba-event-details__past {
+  font-weight: 700;
+  color: #52697a;
+}
+
+.cba-event-details__register {
+  margin-top: 0.5rem;
+}
+
+.cba-event-details__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.cba-event-details__download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  font-weight: 700;
+  color: #00558a;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+  .cba-events__thumbnail {
+    width: 11rem;
+  }
+  .cba-events__filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cba-events__filter-actions {
+    grid-column: 1/-1;
+  }
+  .cba-events__month-grid td {
+    padding: 0.4rem;
+  }
+  .cba-events__month-grid li {
+    padding: 0.4rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .cba-events__month-grid {
+    display: none;
+  }
+  .cba-events__agenda {
+    display: block;
+  }
+  .cba-events__agenda section {
+    margin: 1.5rem 0;
+  }
+  .cba-events__agenda h3 {
+    color: #00558a;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #cbd8df;
+    padding-bottom: 0.7rem;
+    margin: 0;
+  }
+  .cba-events__agenda article {
+    padding: 1rem 1.25rem;
+    background: #f5f7f8;
+    border-left: 3px solid #8db33a;
+    margin-top: 0.7rem;
+  }
+  .cba-events__agenda article p {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+  }
+  .cba-events__agenda h4 {
+    font-size: 1.1rem;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .cba-event-details__layout {
+    grid-template-columns: 1fr;
+  }
+  .cba-event-details__facts {
+    grid-row: 1;
+  }
+  .cba-events__calendar-header {
+    align-items: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .cba-events__filter-panel > summary {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #dce3e7;
+    border-radius: 4px;
+    background: #f5f7f8;
+    color: #00558a;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+  }
+  .cba-events__filter-panel > summary::-webkit-details-marker {
+    display: none;
+  }
+  .cba-events__filter-panel > summary span {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+  .cba-events__filter-panel > summary::after {
+    content: "+";
+    font-size: 1.4rem;
+    margin-left: auto;
+  }
+  .cba-events__filter-panel[open] > summary::after {
+    content: "−";
+  }
+  .cba-events__filter-panel > summary:focus-visible {
+    outline: 3px solid #ffbd28;
+    outline-offset: 3px;
+  }
+  .cba-events__intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .cba-events__filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 1rem;
+    gap: 1rem;
+  }
+  .cba-events__search {
+    grid-column: 1/-1;
+  }
+  .cba-events__thumbnail {
+    display: none;
+  }
+  .cba-events__card {
+    gap: 1rem;
+  }
+  .cba-events__calendar-header {
+    flex-direction: column;
+    padding: 1.2rem;
+  }
+  .cba-events__calendar-header nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .cba-events__calendar-header a {
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .cba-events__filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cba-events__filter-actions {
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .cba-events__card h2 {
+    font-size: 1.2rem;
+  }
+  .cba-events__date-badge {
+    width: 3.6rem;
+  }
+  .cba-events__date-badge strong {
+    font-size: 1.6rem;
+  }
+  .cba-events__calendar-header nav {
+    gap: 0.35rem;
+  }
+  .cba-events__calendar-header a {
+    font-size: 0.8rem;
+  }
+  .cba-event-details__facts {
+    padding: 1rem;
+  }
+}

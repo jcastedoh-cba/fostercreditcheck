@@ -1,0 +1,27 @@
+uuid: c329fb04-ddfa-4e9f-80d4-a7a788358ac5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item
+    - paragraphs.paragraphs_type.item
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - entity_reference_revisions
+id: paragraph.timeline.field_item
+field_name: field_item
+entity_type: paragraph
+bundle: timeline
+label: Steps
+description: 'Add one Item for each step.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+    negate: 0
+field_type: entity_reference_revisions

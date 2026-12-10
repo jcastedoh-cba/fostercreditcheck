@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * CBA page template.
+ *
+ * The page shell is full width. Standard Drupal page content is constrained
+ * inside .cba-main__inner. Feature-specific page extensions can override
+ * main_hero without adding conditional markup to this shared shell.
+ */
+#}
+<div class="cba-site-wrapper">
+  {% include '@cba/layout/partials/site-header.html.twig' with {
+    page: page,
+    cba_account_authenticated: cba_account_authenticated,
+    cba_account_url: cba_account_url,
+    cba_account_label: cba_account_label,
+    cba_account_items: cba_account_items,
+    cba_cart_url: cba_cart_url,
+    cba_cart_count: cba_cart_count,
+    cba_header_mt_current_url: cba_header_mt_current_url,
+    cba_header_mt_program_url: cba_header_mt_program_url,
+  } only %}
+
+  {{ page.site_alert }}
+  {{ page.hero }}
+
+  {% include '@cba/layout/partials/masquerade-notice.html.twig' with {
+    cba_masquerade_switch_back_url: cba_masquerade_switch_back_url,
+    cba_masquerade_user_label: cba_masquerade_user_label,
+  } only %}
+
+  <main id="main-content" class="cba-main{% if cba_page_class %} {{ cba_page_class }}{% endif %}" role="main" tabindex="-1">
+    {% block main_hero %}{% endblock %}
+    <div class="cba-main__inner">
+      {% if cba_print_logo %}
+        <div class="cba-print-header">
+          <img src="{{ cba_print_logo }}" alt="{{ 'CBA Training Institute'|t }}" />
+        </div>
+      {% endif %}
+      {% if cba_page_heading %}
+        <div class="cba-page-heading">
+          <h1>{{ cba_page_heading }}</h1>
+        </div>
+      {% endif %}
+      {{ cba_page_navigation }}
+      {{ page.content }}
+      {% include '@cba/layout/partials/auth-links.html.twig' with {
+        cba_auth_link: cba_auth_link,
+        cba_register_link: cba_register_link,
+      } only %}
+    </div>
+  </main>
+
+  {% include '@cba/layout/partials/site-footer.html.twig' with {
+    page: page,
+    cba_footer_variant: cba_footer_variant,
+  } only %}
+</div>

@@ -1,0 +1,158 @@
+@use "../abstracts/variables" as *;
+
+@media (max-width: 991.98px) {
+  .cba-utility {
+    overflow: visible;
+  }
+  .cba-utility__inner {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .cba-utility .menu--utility-menu,
+  .cba-utility .menu--utility-menu > ul,
+  .cba-utility nav.menu--utility-menu > ul,
+  .cba-utility-menu {
+    display: grid;
+    gap: 0.15rem 0.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cba-utility .menu--utility-menu > ul.cba-utility-menu,
+  .cba-utility nav.menu--utility-menu > ul.cba-utility-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .cba-utility .menu--utility-menu > ul > li > a,
+  .cba-utility-menu__link {
+    font-size: 11px;
+    line-height: 1.15;
+    min-height: 32px;
+    padding: 0.3rem 0.25rem;
+    text-align: center;
+    white-space: normal;
+    width: 100%;
+  }
+
+  .cba-utility .menu--utility-menu > ul > li > a[href*="marketplace"],
+  .cba-utility-menu__link--marketplace {
+    margin-left: 0;
+  }
+
+  .cba-header__inner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 0;
+  }
+
+  .cba-header__branding {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .cba-header__nav {
+    align-items: stretch;
+    display: block;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .cba-header__nav > *,
+  .cba-header__nav .region,
+  .cba-header__nav .block-menu {
+    width: 100%;
+  }
+
+  .cba-menu,
+  .menu--main .cba-menu {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .cba-menu__item {
+    border-top: 1px solid $cba-border;
+    display: block;
+    width: 100%;
+  }
+
+  .cba-menu__item:last-child {
+    border-bottom: 1px solid $cba-border;
+  }
+
+  .cba-menu__link {
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    width: 100%;
+  }
+
+  .cba-menu__submenu {
+    background: #f7f9fb;
+    border: 0;
+    border-top: 1px solid $cba-border;
+    box-shadow: none;
+    display: block;
+    min-width: 0;
+    padding: 0.25rem 0.75rem 0.45rem 1.25rem;
+    position: static;
+    width: 100%;
+  }
+
+  .cba-menu__submenu .cba-menu__item {
+    border: 0;
+  }
+
+  .cba-menu__submenu .cba-menu__link {
+    color: $cba-text;
+    font-size: 14px;
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    text-transform: none;
+  }
+
+  .cba-menu__submenu .cba-menu__link:hover,
+  .cba-menu__submenu .cba-menu__link:focus {
+    background: $cba-white;
+    color: $cba-blue-dark;
+  }
+
+  .cba-menu__submenu .cba-menu__submenu {
+    padding-left: 0.75rem;
+  }
+  .cba-footer__grid,
+  .cba-card-grid,
+  .paragraph--type--card-group .field--name-field-cards,
+  .paragraph--type--service-cards .field--name-field-cards,
+  .cba-stats .field--name-field-stat-items,
+  .paragraph--type--stats-group .field--name-field-stat-items,
+  .cba-text-image .cba-text-image__inner,
+  .paragraph--type--two-column-text-image .field--name-field-content,
+  .paragraph--type--text-image .field--name-field-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 15px;
+  }
+  .cba-branding__logo img {
+    max-height: 60px;
+  }
+  .cba-section,
+  .paragraph {
+    padding: 2rem 0;
+  }
+}

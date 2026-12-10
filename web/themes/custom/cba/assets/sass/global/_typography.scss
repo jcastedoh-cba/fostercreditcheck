@@ -1,0 +1,97 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .heading,
+  .fl-heading,
+  .cba-block__title {
+    color: $cba-blue-dark;
+    font-family: $cba-font-heading;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 1.15rem;
+  }
+
+  .cba-eyebrow {
+    color: $cba-gold;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+// blockquote: emitted at its established library position.
+@mixin blockquote {
+  .cba-site-wrapper blockquote {
+    margin: 1.75rem 0;
+    padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
+    border: 0;
+    border-left: 5px solid $cba-blue;
+    background: $cba-surface-light;
+    color: $cba-ink;
+    font-size: 1.05em;
+    line-height: 1.75;
+    font-style: italic;
+    overflow-wrap: anywhere;
+  }
+
+  .cba-site-wrapper blockquote > :last-child {
+    margin-bottom: 0;
+  }
+
+  .cba-site-wrapper blockquote cite {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.9em;
+    font-style: normal;
+    font-weight: 600;
+  }
+}
+
+// Shared page headings used by Cart, login and other page templates.
+@mixin page-heading {
+  .cba-page-heading {
+    border-bottom: 1px solid var(--cba-border);
+    margin: 0 0 2rem;
+    padding: 2rem 0 1rem;
+  }
+
+  .cba-page-heading h1 {
+    color: var(--cba-blue);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 0;
+    text-transform: none;
+  }
+}

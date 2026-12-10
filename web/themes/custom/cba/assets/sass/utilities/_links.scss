@@ -1,0 +1,3 @@
+// Compatibility entry. Edit global/_links.scss.
+@use "../global/links";
+@include links.styles;

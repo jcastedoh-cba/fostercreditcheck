@@ -1,0 +1,18 @@
+@use "../abstracts/variables" as *;
+
+.cba-testimonial,
+.paragraph--type--testimonial {
+  background: $cba-white;
+  border-left: 6px solid $cba-gold;
+  box-shadow: $cba-shadow;
+  margin-block: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+
+  blockquote,
+  .field--name-field-quote {
+    color: $cba-muted;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-style: italic;
+    margin: 0 0 1rem;
+  }
+}

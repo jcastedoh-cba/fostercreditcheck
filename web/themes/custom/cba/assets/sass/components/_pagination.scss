@@ -1,0 +1,3 @@
+// Compatibility entry; edit global/_pagination.scss instead.
+@use "../global/pagination" as shared;
+@include shared.defaults;

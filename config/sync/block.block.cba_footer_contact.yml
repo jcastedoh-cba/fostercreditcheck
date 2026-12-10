@@ -1,0 +1,23 @@
+uuid: 6915fe82-8381-44f8-9770-2530b8120f92
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:13a97b46-58d0-46b0-8f53-000000000013'
+  module:
+    - block_content
+  theme:
+    - cba
+id: cba_footer_contact
+theme: cba
+region: footer_contact
+weight: 0
+provider: null
+plugin: 'block_content:13a97b46-58d0-46b0-8f53-000000000013'
+settings:
+  id: 'block_content:13a97b46-58d0-46b0-8f53-000000000013'
+  label: Contact
+  label_display: '1'
+  provider: block_content
+  view_mode: full
+visibility: {  }

@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_webform.scss.
+@use "../../paragraphs/webform";
+@include webform.defaults;

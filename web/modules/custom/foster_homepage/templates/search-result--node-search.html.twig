@@ -1,0 +1,14 @@
+<article class="cba-search-result">
+  {% if result.type %}
+    <p class="cba-search-result__type">{{ result.type }}</p>
+  {% endif %}
+  {{ title_prefix }}
+  <h2{{ title_attributes.addClass('cba-search-result__title') }}><a href="{{ url }}">{{ title }}</a></h2>
+  {{ title_suffix }}
+  {% if snippet %}
+    <p{{ content_attributes.addClass('cba-search-result__summary') }}>{{ snippet }}</p>
+  {% endif %}
+  {% if info_split %}
+    <p class="cba-search-result__updated">{{ info }}</p>
+  {% endif %}
+</article>

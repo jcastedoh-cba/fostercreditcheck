@@ -1,0 +1,19 @@
+{# Standard Basic page layout, including the homepage and optional editorial sidebar. #}
+<article{{ attributes.addClass('cba-basic-page', cba_is_front ? 'cba-basic-page--home') }}>
+  {% if cba_has_sidebar %}
+    <div class="cba-basic-page__columns">
+      <div class="cba-basic-page__main">
+        {% if not cba_is_front %}<h1>{{ label }}</h1>{% endif %}
+        {{ cba_page_navigation }}
+        {{ content|without('links', 'field_sidebar_sections') }}
+      </div>
+      <aside class="cba-basic-page__sidebar" aria-label="{{ 'Related information'|t }}">
+        {{ content.field_sidebar_sections }}
+      </aside>
+    </div>
+  {% else %}
+    {% if not cba_is_front %}<h1>{{ label }}</h1>{% endif %}
+        {{ cba_page_navigation }}
+    {{ content|without('links', 'field_sidebar_sections') }}
+  {% endif %}
+</article>

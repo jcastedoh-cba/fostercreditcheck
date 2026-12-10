@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as *;
+
+// framing: emitted at its established library position.
+@mixin framing {
+  .cba-main .simple-styleguide--site-styles {
+    max-width: none;
+  }
+
+  .cba-main .simple-styleguide--site-styles .simple-styleguide--sectionhead {
+    color: $cba-blue;
+    border-top-color: #c9d7e2;
+    border-bottom: 3px solid $cba-blue;
+    margin-top: 3rem;
+  }
+
+  .cba-main .simple-styleguide--site-styles .simple-styleguide code {
+    color: $cba-muted-ink;
+    background: $cba-surface-light;
+    overflow-wrap: anywhere;
+  }
+
+  .cba-main .simple-styleguide--site-styles pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

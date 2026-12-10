@@ -1,0 +1,16 @@
+<dialog class="foster-leaving-notice" data-foster-leaving-notice aria-labelledby="foster-leaving-notice-title" aria-describedby="foster-leaving-notice-instructions">
+  <button class="foster-leaving-notice__close" data-foster-leaving-dismiss type="button" aria-label="{{ 'Close leaving notice'|t }}">
+    <span aria-hidden="true">&times;</span>
+  </button>
+  <h2 id="foster-leaving-notice-title" tabindex="-1" autofocus>{{ 'You are leaving Foster Credit Check'|t }}</h2>
+  <div class="foster-leaving-notice__copy" data-foster-leaving-copy>
+    <p>{{ 'The linked site contains information that has been created, published, maintained, or otherwise posted by institutions or organizations independent of this organization. We do not endorse, approve, certify, or control any linked websites, their sponsors, or any of their policies, activities, products, or services. We do not assume responsibility for the accuracy, completeness, or timeliness of the information contained therein.'|t }}</p>
+    <p>{{ 'Visitors to any linked websites should not use or rely on the information contained therein until they have consulted with an independent financial professional.'|t }}</p>
+    <p id="foster-leaving-notice-instructions">{{ 'Choose Continue to Site to open the linked website in a new tab.'|t }}</p>
+    <p class="foster-leaving-notice__destination"><strong>{{ 'Destination'|t }}</strong> <span data-foster-leaving-host></span></p>
+  </div>
+  <div class="foster-leaving-notice__actions">
+    <a class="cba-component-button" data-foster-leaving-continue target="_blank" rel="noopener noreferrer">{{ 'Continue to Site'|t }}</a>
+    <button class="foster-leaving-notice__cancel" data-foster-leaving-dismiss type="button">{{ 'Cancel'|t }}</button>
+  </div>
+</dialog>

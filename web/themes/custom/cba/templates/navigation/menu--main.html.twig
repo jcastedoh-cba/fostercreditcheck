@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * CBA main menu template.
+ */
+#}
+{% import _self as menus %}
+{{ menus.menu_links(items, attributes.addClass('cba-menu'), 0) }}
+
+{% macro menu_links(items, attributes, menu_level) %}
+  {% import _self as menus %}
+  {% if items %}
+    {% if menu_level == 0 %}
+      <ul{{ attributes }}>
+    {% else %}
+      <ul class="cba-menu__submenu cba-menu__submenu--level-{{ menu_level }}">
+    {% endif %}
+    {% for item in items %}
+      {% set item_title = item.title|render|striptags|trim %}
+      {% if menu_level > 0 or item_title not in ['My Courses', 'My Account'] %}
+      {% set item_classes = [
+        'cba-menu__item',
+        'cba-menu__item--level-' ~ menu_level,
+        item.is_expanded ? 'cba-menu__item--expanded',
+        item.is_collapsed ? 'cba-menu__item--collapsed',
+        item.in_active_trail ? 'cba-menu__item--active-trail'
+      ] %}
+      <li{{ item.attributes.addClass(item_classes) }}>
+        <a href="{{ item.url }}" class="cba-menu__link"{% if menu_level == 0 and item_title == 'Master Trainer' %} data-cba-mt-trigger aria-haspopup="dialog" aria-controls="cba-header-mt-dialog"{% endif %}>
+          {{ item.title }}
+        </a>
+        {% if item.below %}
+          {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
+        {% endif %}
+      </li>
+      {% endif %}
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}

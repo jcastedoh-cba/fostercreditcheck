@@ -1,0 +1,619 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .button,
+  .btn,
+  .fl-button,
+  .wp-block-button__link,
+  input[type="submit"],
+  button[type="submit"] {
+    @include cba-button();
+
+    &:hover,
+    &:focus {
+      background: $cba-blue-dark;
+      border-color: $cba-blue-dark;
+      color: $cba-white !important;
+      transform: translateY(-1px);
+    }
+  }
+
+  .btn-outline,
+  .button-outline,
+  .cba-button-secondary {
+    background: transparent;
+    color: $cba-blue !important;
+
+    &:hover,
+    &:focus {
+      background: $cba-blue;
+      color: $cba-white !important;
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin controls {
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    max-width: 100%;
+    margin-bottom: 0.35rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid $cba-blue;
+    border-radius: 4px;
+    background: $cba-blue;
+    color: $cba-white !important;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: normal;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ):hover,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ):active,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).active {
+    background: $cba-blue-dark;
+    border-color: $cba-blue-dark;
+    color: $cba-white !important;
+    transform: none;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ):focus-visible {
+    outline: 3px solid $cba-focus;
+    outline-offset: 3px;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ):disabled,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    )[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).btn-outline,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).button-outline,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).cba-button-secondary {
+    background: transparent;
+    color: $cba-blue !important;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).btn-outline:hover,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).button-outline:hover,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).cba-button-secondary:hover {
+    background: $cba-blue;
+    color: $cba-white !important;
+  }
+
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).btn-danger,
+  .cba-site-wrapper
+    :is(
+      .button,
+      .btn,
+      input[type="submit"],
+      input[type="button"],
+      input[type="reset"],
+      button[type="submit"]
+    ).button--danger {
+    background: $cba-error;
+    border-color: $cba-error;
+  }
+}
+
+// reduced-motion: emitted at its established library position.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    .cba-site-wrapper
+      :is(
+        .button,
+        .btn,
+        input[type="submit"],
+        input[type="button"],
+        input[type="reset"],
+        button[type="submit"]
+      ) {
+      transition: none;
+    }
+  }
+}
+
+// paragraphs: emitted at its established library position.
+@mixin paragraph-primary {
+  .cba-component-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    background: $cba-component-blue;
+    border: 1px solid $cba-component-blue;
+    border-radius: 3px;
+    color: $cba-white !important;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 0.65rem 1rem;
+    text-decoration: none;
+  }
+
+  .cba-component-button:hover {
+    background: $cba-component-blue-hover;
+    text-decoration: none;
+  }
+
+  .cba-component-button:focus-visible {
+    outline: 3px solid $cba-focus;
+    outline-offset: 3px;
+  }
+}
+
+// paragraphs: emitted at its established library position.
+@mixin webform-actions {
+  .webform-submission-form .form-actions .button,
+  .webform-submission-form .form-actions input[type="submit"],
+  .webform-submission-form .form-actions button {
+    min-height: 48px;
+    margin: 0;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid $cba-component-blue;
+    border-radius: 4px;
+    background: $cba-component-blue;
+    color: $cba-white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .webform-submission-form .form-actions .button:hover {
+    background: $cba-component-blue-hover;
+  }
+
+  .webform-submission-form .form-actions .button:focus-visible {
+    outline: 3px solid $cba-focus;
+    outline-offset: 3px;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin cart-submit {
+  .cart-form .form-submit {
+    background: var(--cba-blue);
+    border: 0;
+    border-radius: 0.25rem;
+    color: $cba-white;
+    font-weight: 700;
+    min-height: 2.65rem;
+    padding: 0.65rem 1.25rem;
+    text-transform: uppercase;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin cart-submit-interaction {
+  .cart-form .form-submit:hover,
+  .cart-form .form-submit:focus {
+    background: var(--cba-blue-bright);
+    color: $cba-white;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin product-purchase {
+  .cba-commerce-product__purchase .button--add-to-cart {
+    background: $cba-white;
+    border: 1px solid var(--cba-green);
+    border-radius: 999px;
+    color: var(--cba-blue) !important;
+    padding: 0.6rem 1.35rem;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin product-purchase-interaction {
+  .cba-commerce-product__purchase .button--add-to-cart:hover,
+  .cba-commerce-product__purchase .button--add-to-cart:focus {
+    background: var(--cba-green);
+    border-color: var(--cba-green);
+    color: $cba-white !important;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin related-purchase {
+  .cba-commerce-product__related-purchase .button--add-to-cart {
+    background: $cba-white;
+    border: 1px solid var(--cba-green);
+    border-radius: 999px;
+    color: var(--cba-blue) !important;
+    padding: 0.5rem 1rem;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin checkout-actions {
+  .cba-checkout__actions .button,
+  .cba-checkout__actions button {
+    background: var(--cba-blue);
+    border: 1px solid var(--cba-blue);
+    border-radius: 0.25rem;
+    color: $cba-white;
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.5rem;
+    text-transform: uppercase;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin checkout-submit-layout {
+  .cba-checkout__actions .form-submit,
+  .cba-checkout__actions button[type="submit"] {
+    margin-left: auto;
+    order: 2;
+  }
+}
+
+// commerce: emitted at its established library position.
+@mixin checkout-interaction {
+  .cba-checkout__actions .button:hover,
+  .cba-checkout__actions .button:focus,
+  .cba-checkout__actions button:hover,
+  .cba-checkout__actions button:focus {
+    background: var(--cba-blue-bright);
+    border-color: var(--cba-blue-bright);
+    color: $cba-white;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin resource-cta {
+  .cba-post-button,
+  .cba-download-button {
+    align-items: center;
+    background: $cba-resource-green;
+    border: 0;
+    border-radius: 6px;
+    color: #111 !important;
+    display: inline-flex;
+    font-size: 1.05rem;
+    font-weight: 600;
+    gap: 0.7rem;
+    justify-content: center;
+    min-height: 3.3rem;
+    padding: 0.75rem 1.35rem;
+    text-decoration: none !important;
+    text-transform: none;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin resource-cta-interaction {
+  .cba-post-button:focus,
+  .cba-post-button:hover,
+  .cba-download-button:focus,
+  .cba-download-button:hover {
+    background: $cba-blue-dark;
+    color: $cba-white !important;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin download-variant {
+  .cba-download-button {
+    background: $cba-download-gold;
+    width: 100%;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin download-icon {
+  .cba-download-button__icon {
+    display: inline-flex;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin download-icon-svg {
+  .cba-download-button__icon svg {
+    fill: none;
+    height: 1.45rem;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+    width: 1.45rem;
+  }
+}
+
+// posts: emitted at its established library position.
+@mixin download-icon-layout {
+  .cba-download-button__icon {
+    align-items: center;
+    display: inline-flex;
+    font-size: 1.25rem;
+    justify-content: center;
+    line-height: 1;
+    width: 1.5rem;
+  }
+}
+
+// profile: emitted at its established library position.
+@mixin account-primary {
+  .cba-account__primary-link,
+  .cba-account .button--primary,
+  .cba-account input[type="submit"].button--primary {
+    align-items: center;
+    background: $cba-blue-dark;
+    border: 1px solid $cba-blue-dark;
+    border-radius: 999px;
+    color: $cba-white !important;
+    display: inline-flex;
+    font-weight: 700;
+    gap: 0.55rem;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1.15rem;
+    text-decoration: none !important;
+  }
+}
+
+// profile: emitted at its established library position.
+@mixin account-primary-interaction {
+  .cba-account__primary-link:focus,
+  .cba-account__primary-link:hover,
+  .cba-account .button--primary:focus,
+  .cba-account .button--primary:hover {
+    background: $cba-blue;
+    border-color: $cba-blue;
+  }
+}
+
+// profile: emitted at its established library position.
+@mixin account-primary-layout {
+  .cba-account__primary-link,
+  .cba-account .button--primary {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin course-resources {
+  .cba-lesson-course-resources__link {
+    background: var(--cba-lms-green);
+    border-radius: 4px;
+    color: #111;
+    display: inline-flex;
+    font-weight: 700;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin course-resources-interaction {
+  .cba-lesson-course-resources__link:hover,
+  .cba-lesson-course-resources__link:focus-visible {
+    background: var(--cba-lms-green-dark);
+    color: $cba-white;
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin course-enrollment {
+  .cba-course-enrollment__button {
+    background: var(--cba-lms-blue);
+    border: 0;
+    border-radius: 4px;
+    color: $cba-white;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    text-transform: uppercase;
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin course-enrollment-interaction {
+  .cba-course-enrollment__button:hover,
+  .cba-course-enrollment__button:focus-visible,
+  .cba-course-enrollment__button.is-enrolled {
+    background: var(--cba-lms-blue-dark);
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin learner-cta {
+  .cba-lms-button {
+    align-items: center;
+    background: var(--cba-lms-green);
+    border: 1px solid var(--cba-lms-green);
+    border-radius: 4px;
+    color: #111;
+    display: inline-flex;
+    font-weight: 600;
+    gap: 0.55rem;
+    justify-content: center;
+    min-height: 2.9rem;
+    min-width: 13rem;
+    padding: 0.7rem 1.25rem;
+    text-decoration: none;
+  }
+}
+
+// lms: emitted at its established library position.
+@mixin learner-cta-interaction {
+  .cba-lms-button:hover,
+  .cba-lms-button:focus-visible {
+    background: #93c84d;
+    color: #111;
+  }
+}
+
+// Hero color variant, keeping the current contrast and hover treatment.
+@mixin hero-light-cta {
+  .cba-paragraph--hero-banner .cba-component-button {
+    background: $cba-white;
+    color: $cba-component-blue !important;
+  }
+}
+
+// Hero color variant, keeping the current contrast and hover treatment.
+@mixin hero-light-cta-hover {
+  .cba-paragraph--hero-banner .cba-component-button:hover {
+    background: $cba-surface-light;
+  }
+}
+
+// Hero color variant, keeping the current contrast and hover treatment.
+@mixin hero-blue-cta {
+  .cba-paragraph--hero-banner.cba-hero-banner--light .cba-component-button {
+    background: $cba-component-blue;
+    color: $cba-white !important;
+  }
+}
+
+// Hero color variant, keeping the current contrast and hover treatment.
+@mixin hero-blue-cta-hover {
+  .cba-paragraph--hero-banner.cba-hero-banner--light
+    .cba-component-button:hover {
+    background: $cba-component-blue-hover;
+  }
+}
+
+// Event registration and filter actions.
+@mixin events-primary {
+  .cba-events__filter-actions button,
+  .cba-event-details__register {
+    display: inline-block;
+    border: 0;
+    border-radius: 3px;
+    padding: 0.8rem 1.4rem;
+    font: inherit;
+    font-weight: 700;
+    background: #00558a;
+    color: $cba-white;
+    text-decoration: none;
+  }
+}

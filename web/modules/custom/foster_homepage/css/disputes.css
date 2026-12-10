@@ -1,0 +1,15 @@
+.foster-disputes__bureaus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.foster-disputes__equifax summary {
+  color: var(--foster-section-link-color);
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.foster-disputes__equifax p {
+  margin-block: 0.5rem 0;
+}

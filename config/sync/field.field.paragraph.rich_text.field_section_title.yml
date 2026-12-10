@@ -1,0 +1,19 @@
+uuid: e759d97f-18fd-4bb3-ad07-fd77fb225662
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_title
+    - paragraphs.paragraphs_type.rich_text
+id: paragraph.rich_text.field_section_title
+field_name: field_section_title
+entity_type: paragraph
+bundle: rich_text
+label: 'Section title'
+description: 'Optional heading above the items.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

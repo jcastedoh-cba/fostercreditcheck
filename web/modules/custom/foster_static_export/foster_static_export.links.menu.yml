@@ -1,0 +1,5 @@
+foster_static_export.generate:
+  title: 'Static site export'
+  description: 'Generate the public static website on demand.'
+  parent: system.admin_config_system
+  route_name: foster_static_export.generate

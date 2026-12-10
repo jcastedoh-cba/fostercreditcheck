@@ -1,0 +1,28 @@
+uuid: 7d62fa4a-ae7f-4ca5-a4d6-a613ab208a6d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item
+    - paragraphs.paragraphs_type.tabs
+    - paragraphs.paragraphs_type.item
+  module:
+    - entity_reference_revisions
+id: paragraph.tabs.field_item
+field_name: field_item
+entity_type: paragraph
+bundle: tabs
+label: Item
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      item: item
+    negate: 0
+    target_bundles_drag_drop: {  }
+field_type: entity_reference_revisions

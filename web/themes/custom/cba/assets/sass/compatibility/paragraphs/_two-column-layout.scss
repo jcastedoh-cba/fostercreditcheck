@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_two-column-layout.scss.
+@use "../../paragraphs/two-column-layout";
+@include two-column-layout.defaults;

@@ -1,0 +1,39 @@
+uuid: edaa7ce5-cd1b-4ca9-9a0f-990a55b6cfda
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_content_sections
+    - node.type.page
+    - paragraphs.paragraphs_type.accordion
+    - paragraphs.paragraphs_type.card_grid
+    - paragraphs.paragraphs_type.hero_banner
+    - paragraphs.paragraphs_type.item
+    - paragraphs.paragraphs_type.rich_text
+    - paragraphs.paragraphs_type.slideshow
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - entity_reference_revisions
+id: node.page.field_content_sections
+field_name: field_content_sections
+entity_type: node
+bundle: page
+label: 'Content Sections'
+description: 'Add and reorder page sections.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      rich_text: rich_text
+      hero_banner: hero_banner
+      accordion: accordion
+      card_grid: card_grid
+      item: item
+      slideshow: slideshow
+      timeline: timeline
+    negate: 0
+field_type: entity_reference_revisions

@@ -1,0 +1,37 @@
+uuid: b2a39395-f0d8-41a6-b302-f300cb82efe6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.card_grid.field_card_design
+    - field.field.paragraph.card_grid.field_card_image_ratio
+    - field.field.paragraph.card_grid.field_item
+    - field.field.paragraph.card_grid.field_section_title
+    - paragraphs.paragraphs_type.card_grid
+  module:
+    - entity_reference_revisions
+    - options
+id: paragraph.card_grid.default
+targetEntityType: paragraph
+bundle: card_grid
+mode: default
+content:
+  field_card_design:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_item:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  field_card_image_ratio: true
+  field_section_title: true

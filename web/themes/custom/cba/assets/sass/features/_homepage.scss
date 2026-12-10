@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as *;
+
+// introduction: emitted at its established library position.
+@mixin introduction {
+  .cba-basic-page--home
+    > .field--name-field-content-sections
+    > .field__item:first-child
+    .cba-item__content {
+    text-align: center;
+  }
+
+  .cba-basic-page--home
+    > .field--name-field-content-sections
+    > .field__item:first-child
+    .cba-item__heading {
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+  }
+
+  .cba-basic-page--home
+    > .field--name-field-content-sections
+    > .field__item:first-child
+    .cba-item__body {
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+}

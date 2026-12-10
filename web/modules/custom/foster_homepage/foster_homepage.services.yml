@@ -1,0 +1,5 @@
+services:
+  foster_homepage.search_route_subscriber:
+    class: Drupal\foster_homepage\Routing\SearchRouteSubscriber
+    tags:
+      - { name: event_subscriber }

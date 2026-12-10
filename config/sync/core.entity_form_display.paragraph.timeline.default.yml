@@ -1,0 +1,54 @@
+uuid: 16601a4f-b6d0-4aec-a1f9-e404df0733cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.timeline.field_body
+    - field.field.paragraph.timeline.field_heading
+    - field.field.paragraph.timeline.field_item
+    - paragraphs.paragraphs_type.timeline
+  module:
+    - paragraphs
+    - text
+id: paragraph.timeline.default
+targetEntityType: paragraph
+bundle: timeline
+mode: default
+content:
+  field_body:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_heading:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_item:
+    type: paragraphs
+    weight: 2
+    region: content
+    settings:
+      title: Step
+      title_plural: Steps
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: item
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

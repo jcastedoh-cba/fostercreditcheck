@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Basic CBA block wrapper.
+ */
+#}
+{% set block_classes = [
+  'cba-block',
+  configuration.provider ? 'cba-block--provider-' ~ configuration.provider|clean_class,
+  plugin_id ? 'cba-block--' ~ plugin_id|clean_class,
+] %}
+<div{{ attributes.addClass(block_classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes.addClass('cba-block__title') }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  <div{{ content_attributes.addClass('cba-block__content') }}>
+    {{ content }}
+  </div>
+</div>

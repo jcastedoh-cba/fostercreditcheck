@@ -1,0 +1,25 @@
+uuid: dc69061c-6e8d-4efa-ae0f-8acd7eae05e7
+langcode: en
+status: true
+dependencies:
+  module:
+    - foster_homepage
+    - system
+  theme:
+    - cba
+id: cba_foster_hero
+theme: cba
+region: hero
+weight: 0
+provider: null
+plugin: foster_homepage_hero
+settings:
+  id: foster_homepage_hero
+  label: 'Homepage hero'
+  label_display: '0'
+  provider: foster_homepage
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '<front>'

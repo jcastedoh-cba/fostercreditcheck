@@ -1,0 +1,3 @@
+// Stable early-cascade adapter. Edit paragraphs/_hero-banner.scss.
+@use "../../paragraphs/hero-banner";
+@include hero-banner.defaults;

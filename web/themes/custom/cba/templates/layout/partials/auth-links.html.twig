@@ -1,0 +1,9 @@
+{# Shared login/reset/register prompts. Inputs: cba_auth_link and cba_register_link. #}
+{% if cba_auth_link %}
+  <p class="cba-auth-link">
+    <a href="{{ cba_auth_link.url }}">{{ cba_auth_link.label }}</a>
+  </p>
+{% endif %}
+{% if cba_register_link %}
+  <p class="cba-auth-link cba-auth-link--register">{{ "Don't have an account?"|t }} {{ cba_register_link }}</p>
+{% endif %}

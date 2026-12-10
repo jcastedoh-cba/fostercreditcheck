@@ -1,0 +1,54 @@
+@use "../abstracts/variables" as *;
+
+// Structural defaults retained for migrated layouts.
+@mixin defaults {
+  .cba-paragraph--webform {
+    background: $cba-soft;
+    border-radius: $cba-radius;
+    margin: 2.5rem auto;
+    max-width: 52rem;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+
+    .webform-submission-form {
+      margin: 0 auto;
+      max-width: 42rem;
+    }
+    .form-actions {
+      margin-top: 1.25rem;
+    }
+  }
+}
+
+// styles: emitted at its established library position.
+@mixin styles {
+  .cba-paragraph--webform {
+    background: $cba-surface-light;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-top: 4px solid $cba-component-blue;
+    border-radius: 0;
+  }
+
+  .cba-paragraph--webform form {
+    max-width: none;
+  }
+
+  .cba-webform__inner {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  .cba-paragraph--webform .webform-submission-form {
+    max-width: none;
+    margin: 0;
+  }
+
+  .cba-paragraph--webform .cba-webform__title {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border: 0;
+    color: $cba-component-blue;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.25;
+  }
+}

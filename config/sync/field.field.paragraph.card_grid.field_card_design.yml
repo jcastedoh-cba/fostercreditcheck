@@ -1,0 +1,23 @@
+uuid: b41e0b94-8598-4d45-a6cb-a5ee88b87f2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_design
+    - paragraphs.paragraphs_type.card_grid
+  module:
+    - options
+id: paragraph.card_grid.field_card_design
+field_name: field_card_design
+entity_type: paragraph
+bundle: card_grid
+label: 'Card Design'
+description: 'Applies to 2, 3, and 6 or more items. One item is vertical; 4 or 5 items use a mixed layout.'
+required: false
+translatable: true
+default_value:
+  -
+    value: vertical
+default_value_callback: ''
+settings: {  }
+field_type: list_string

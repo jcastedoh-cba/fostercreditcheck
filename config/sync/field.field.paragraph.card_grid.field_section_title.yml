@@ -1,0 +1,19 @@
+uuid: 5ffcd390-94c2-4370-80f9-87aac93c385d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_title
+    - paragraphs.paragraphs_type.card_grid
+id: paragraph.card_grid.field_section_title
+field_name: field_section_title
+entity_type: paragraph
+bundle: card_grid
+label: 'Section title'
+description: 'Optional heading above the cards.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
