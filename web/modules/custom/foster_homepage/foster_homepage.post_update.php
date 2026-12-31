@@ -107,3 +107,43 @@ HTML;
     throw $exception;
   }
 }
+
+/**
+ * Points the footer and legacy feedback redirects to the new CBA feedback page.
+ */
+function foster_homepage_post_update_feedback_destination(): void {
+  $previous = 'https://creditbuildersalliance.org/feedback/';
+  $destination = 'https://creditbuildersalliance.org/about-cba/feedback/';
+  $entities = \Drupal::entityTypeManager();
+  $transaction = \Drupal::database()->startTransaction();
+
+  try {
+    $contact = \Drupal::service('entity.repository')
+      ->loadEntityByUuid('block_content', '13a97b46-58d0-46b0-8f53-000000000013');
+    if ($body = $contact?->get('body')->first()) {
+      $document = Html::load($body->value);
+      $links = (new \DOMXPath($document))->query('//a[@href="' . $previous . '"]');
+      if ($links->length) {
+        foreach ($links as $link) {
+          $link->setAttribute('href', $destination);
+        }
+        $body->set('value', Html::serialize($document));
+        $contact->setNewRevision(TRUE);
+        $contact->setRevisionLogMessage('Link to the new CBA feedback page.');
+        $contact->save();
+      }
+    }
+
+    if ($entities->hasDefinition('redirect')) {
+      $redirects = $entities->getStorage('redirect')->loadByProperties(['redirect_redirect.uri' => $previous]);
+      foreach ($redirects as $redirect) {
+        $redirect->get('redirect_redirect')->first()->set('uri', $destination);
+        $redirect->save();
+      }
+    }
+  }
+  catch (\Throwable $exception) {
+    $transaction->rollBack();
+    throw $exception;
+  }
+}

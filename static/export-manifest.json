@@ -92,33 +92,33 @@
         "assets/fa27541a4bad-css_e8VJfMMgX450Nt7-IPFX6tQZESFuN_dOnC1gZjdHfJs.css": "1ce21e30e520e607aa03f4419f8d8f0a13b1c1b080df062fa42ded2c693ceca9",
         "assets/search-index.js": "f193f504d2595d42fc84f9d510ac3c3d3d8144cefd4d13a34dd4f4f8e3e7e974",
         "assets/search.js": "e0e8639eb8c3bb8edb1a898e6ccbfcba4d719a9f2983cafcffc2f2f67b825d49",
-        "connect-with-cras/index.html": "c66196d4d4f3d4b6a06438c2fe81b383e27396c01ad17297e9cc7d39bb857b98",
-        "credit-check-steps/index.html": "f61414e5fe926b9db994ba4b0009bc630252a42c46362a358aa94808b1348585",
-        "credit-freezes/index.html": "4511c6e2f056d83d30a84d57e67a248dcd98b405e84fcde8ad597a4f946d1e1e",
-        "disputes/index.html": "a5ec4123ebb6d90db2698d0909cc4aa34393857f494d00ae2ead54b3060b6cb9",
+        "connect-with-cras/index.html": "bc6c3cbf6ec0f4723f9c21f6eff85c370b3c9a688107509fc5434c6d9b8914ac",
+        "credit-check-steps/index.html": "4a27a6ba15e857904fe71d0ce6e6f8f05dfd7bd5a3f5c8bca22f564eb9f666c7",
+        "credit-freezes/index.html": "db28a5cd68a5f1182ceda0479dfaf332a4af9d538d874b16d9201857c98386dd",
+        "disputes/index.html": "4169f8fb82b2864f4ad08006ed2db3d536c5d21cf6d6df6189bd88d4ea932b28",
         "favicon.ico": "d907918260e30b2d84a0bc4f3a7a63986687bdf862e1231e045e79e84a690c5d",
         "favicon.png": "04e9a5ffa0237994e56ba78339ad16045afc26f6c156f035a334d62913110f25",
-        "feedback-thank-you/index.html": "125aaef913a323598dcafff49a9b482bd2697360febefbe564bdacc53fb34946",
-        "feedback/index.html": "125aaef913a323598dcafff49a9b482bd2697360febefbe564bdacc53fb34946",
+        "feedback-thank-you/index.html": "c6b54efe6cd52f1adc78e0547c5d84d3a04378dbfefdf1535e84e249be6fbd05",
+        "feedback/index.html": "c6b54efe6cd52f1adc78e0547c5d84d3a04378dbfefdf1535e84e249be6fbd05",
         "files/credit-and-my-future.pdf": "aec94640edf7ece9bacb45b8dc94b0676be1c5f7d276b5c229ff4c8b949eb6ee",
         "files/credit-strength-toolkit.pdf": "51736ec23b3f581f9786fe092739a7aafff14dbac87afa66d8b84bb0ea7c15ce",
         "files/dispute-log.pdf": "fff101312e98556bf1ef2b3f288fb96487bfeb85fbe6d5d56c3b5b8c7c42dd7d",
         "files/how-to-get-your-free-credit-report.pdf": "6be8ce0e3fd3d7225b4e3e29519185b309fcdaebec7e0a5b4b028c903cabb1a9",
         "files/protecting-your-identity.pdf": "4268cb8aede3817e21879acd563b9837fdebe1972fbd23f4db88fbffc16f92f8",
         "home/index.html": "38cf5b6f341fe68d8d036f049528db51b6a03f23f587c1f477e7e56f93ff3e08",
-        "identity-theft/index.html": "f359018f88e778af08129491405a2c9629c70199299a8122889bf6c88ede3b9d",
-        "index.html": "57c554338cc175266ba03122bbdd59e5d98cc0fc77eaaf77396c437d1700ab7e",
+        "identity-theft/index.html": "9c57e57ec055805923e5ee050693192d700b6ea5dccbc941fe46903227bcd97d",
+        "index.html": "c81505c0a998b3b7f7f3de98a882ae9478e25e2563ae5b6a9dd71d833d353166",
         "newsletter/index.html": "1c016b5ec9dfc0ccaa7130ed23c51726f11224c948297b9143d5b16cc987f1a8",
         "node/13/index.html": "1c016b5ec9dfc0ccaa7130ed23c51726f11224c948297b9143d5b16cc987f1a8",
-        "node/14/index.html": "125aaef913a323598dcafff49a9b482bd2697360febefbe564bdacc53fb34946",
-        "node/15/index.html": "125aaef913a323598dcafff49a9b482bd2697360febefbe564bdacc53fb34946",
+        "node/14/index.html": "c6b54efe6cd52f1adc78e0547c5d84d3a04378dbfefdf1535e84e249be6fbd05",
+        "node/15/index.html": "c6b54efe6cd52f1adc78e0547c5d84d3a04378dbfefdf1535e84e249be6fbd05",
         "privacy-policy-2/index.html": "58918be45cba9433993f92214d7f820eb4ba0f63ede6d37236798b6a52e28a50",
-        "privacy-policy/index.html": "f864281224fc9110e7d5a2c2e2b4f4756da2aa1bd821500d9e1ce6b08e60a8b6",
-        "redirects.json": "9a29b26c728f69f1f98520bb98ce7a40748f64d19f8ff9266e05d0ccd175dba4",
-        "resources/index.html": "0262192ceac35ed36601662b7b2cfc956f0742672faad4a0ae0fec0555045207",
+        "privacy-policy/index.html": "ffc192e111816a38aa40126e4cbea1a90a10f300f603e1061ba6d7521ee3bea2",
+        "redirects.json": "efa2887a64fa45ed34c4148efee131ed37db5752fb69afffe69fe7f837b8ee78",
+        "resources/index.html": "340b90909d1ca78bdb9bca7f441dde042570e263e6f7ccced028d44f0794b8bd",
         "robots.txt": "f330cbd49972a2d4c90729212e7985c033af03f16947f6f37264a5d586f05eff",
-        "search/index.html": "06aeed1502143f9e91404fea1c27df1b1011fc986d14c013563e91fb28f9a7df",
-        "search/node/help/index.html": "440f2aec5c75d6011df236309143a4a33c4f32fdff5bc3726c8fcd27048044f1",
+        "search/index.html": "8dbfabdb840d819e87809aa76adb69ff893c3f4d5d13fd31f51a39a2e4303154",
+        "search/node/help/index.html": "28c6e6e1deac584ceb9b64effcebc84fde78c87e8662d314eba55a102a5f8fe2",
         "search/node/index.html": "0c67afcbce5d36af22423f025c120055437be5354a4dae571988a2d21c7b06d4",
         "sitemap.xml": "7ff8e784d932e8d5f417826af7c3c7b32c10f0a6583d2b32ce3b822bfaeb14fc"
     },
@@ -531,22 +531,22 @@
         "connect-with-cras/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 27893
+            "size": 27903
         },
         "credit-check-steps/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 24873
+            "size": 24883
         },
         "credit-freezes/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 24599
+            "size": 24609
         },
         "disputes/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 25821
+            "size": 25831
         },
         "favicon.ico": {
             "content_type": "image/x-icon",
@@ -561,12 +561,12 @@
         "feedback-thank-you/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 703
+            "size": 733
         },
         "feedback/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 703
+            "size": 733
         },
         "files/credit-and-my-future.pdf": {
             "content_type": "application/pdf",
@@ -601,12 +601,12 @@
         "identity-theft/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 32773
+            "size": 32783
         },
         "index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 38495
+            "size": 38505
         },
         "newsletter/index.html": {
             "content_type": "text/html; charset=utf-8",
@@ -621,12 +621,12 @@
         "node/14/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 703
+            "size": 733
         },
         "node/15/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 703
+            "size": 733
         },
         "privacy-policy-2/index.html": {
             "content_type": "text/html; charset=utf-8",
@@ -636,17 +636,17 @@
         "privacy-policy/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 28879
+            "size": 28889
         },
         "redirects.json": {
             "content_type": "application/json; charset=utf-8",
             "cache_control": "public, max-age=0, must-revalidate",
-            "size": 1273
+            "size": 1313
         },
         "resources/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 28325
+            "size": 28335
         },
         "robots.txt": {
             "content_type": "text/plain; charset=utf-8",
@@ -656,12 +656,12 @@
         "search/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 20911
+            "size": 20921
         },
         "search/node/help/index.html": {
             "content_type": "text/html; charset=utf-8",
             "cache_control": "public, max-age=300",
-            "size": 20376
+            "size": 20386
         },
         "search/node/index.html": {
             "content_type": "text/html; charset=utf-8",
