@@ -20,6 +20,9 @@ node_modules/
 /scripts/
 /.static-export-*/
 /.static-previous-*/
+/config/sync/.htaccess
+/web/sites/default/default.services.yml
+/web/sites/default/default.settings.php
 /web/sites/*/files/*
 !/web/sites/*/files/.htaccess
 /web/sites/*/private/

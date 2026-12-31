@@ -1,13 +1,24 @@
 .foster-disputes__bureaus {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem;
 }
 
-.foster-disputes__equifax summary {
-  color: var(--foster-section-link-color);
+.foster-disputes__equifax summary.cba-component-button {
   cursor: pointer;
-  inline-size: fit-content;
+}
+
+.foster-disputes__equifax summary.cba-component-button::after {
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  block-size: 0.5rem;
+  content: "";
+  inline-size: 0.5rem;
+  transform: rotate(45deg);
+}
+
+.foster-disputes__equifax[open] summary.cba-component-button::after {
+  transform: rotate(225deg);
 }
 
 .foster-disputes__equifax p {
