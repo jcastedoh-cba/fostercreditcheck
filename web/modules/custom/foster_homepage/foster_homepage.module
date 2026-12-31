@@ -245,6 +245,7 @@ function foster_homepage_preprocess_node(array &$variables): void {
   $uuid = $variables['node']->uuid();
   if ($uuid === FOSTER_CREDIT_REPORT_PAGE_UUID) {
     $variables['attributes']['class'][] = 'foster-guide';
+    $variables['attributes']['class'][] = 'foster-credit-report-review';
     $variables['#attached']['library'][] = 'foster_homepage/guide';
   }
   elseif ($uuid === FOSTER_IDENTITY_THEFT_PAGE_UUID) {
